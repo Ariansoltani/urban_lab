@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد مدیریتی الگوی عملیاتی آزمایشگاه هوشمند شهری | فصل ۴</title>
+
+  <!-- فونت استاندارد و خوانای فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- تنظیمات رنگ‌ها و فونت Tailwind هماهنگ با پالت پژوهشی-مدیریتی فصل ۴ -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#122542',
+              light: '#274B7D',
+            },
+            labTeal: '#0E7490',
+            labEmerald: '#15803D',
+            labPurple: '#5B21B6',
+            labAmber: '#B45309',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* اسکرول‌بار ظریف برای محیط مدیریتی و ارائه */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* انیمیشن ملایم تغییر تب و مودال */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* خط اتصال بصری بین مراحل گردش کار */
+    .tab-btn-active {
+      background-color: #1B365D;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-100 selection:text-navy">
+
+  <!-- اعلان پیام غیرمزاحم (جایگزین alert) -->
+  <div id="toastMessage" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-xl bg-navy px-4 py-3 text-sm text-white shadow-xl border border-white/15 transition-all">
+    <div class="flex items-center gap-2.5">
+      <svg class="w-5 h-5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+      </svg>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- هدر چسبان مدیریتی (Sticky Executive Header) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- عنوان و زیرعنوان -->
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-6 h-6 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-tight leading-snug">
+              داشبورد مدیریتی الگوی عملیاتی آزمایشگاه هوشمند شهری
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
+              خلاصه‌ی اجرایی فصل ۴ | پشتیبان تصمیم‌گیری مبتنی بر شواهد با محوریت همگرایی برنامه‌ریزی و طراحی شهری
+            </p>
+          </div>
+        </div>
+
+        <!-- دکمه نمای تمام‌صفحه و تضمین‌های سه‌گانه -->
+        <div class="flex flex-wrap items-center gap-2 lg:justify-end">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-300/30 px-3 py-1 text-[11px] sm:text-xs font-medium text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            تصمیم نهایی با شهرداری (انسان در حلقه)
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-300/30 px-3 py-1 text-[11px] sm:text-xs font-medium text-sky-100">
+            <span class="w-2 h-2 rounded-full bg-sky-300"></span>
+            فاز ۱ بدون GPU و VR (ریسک حداقلی)
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 border border-purple-300/30 px-3 py-1 text-[11px] sm:text-xs font-medium text-purple-100">
+            <span class="w-2 h-2 rounded-full bg-purple-300"></span>
+            ۱۰۰٪ پشته‌ی متن‌باز و حفظ حریم
+          </span>
+
+          <button id="fullscreenBtn" type="button" onclick="toggleFullscreen()"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition px-3 py-1.5 text-xs font-semibold text-white border border-white/20 mr-auto lg:mr-0">
+            <svg id="fsIconExpand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+            <span id="fsBtnText">نمای تمام‌صفحه ارائه</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نوار ناوبری ۵ تب مدیریتی -->
+    <nav class="bg-white text-slate-700 border-t border-slate-200/80 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar" role="tablist">
+          <button type="button" data-tab="tab1" onclick="switchTab('tab1')"
+            class="tab-btn tab-btn-active whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+            <span>۱. خلاصه مدیریتی و نقشه راه فازی</span>
+          </button>
+          <button type="button" data-tab="tab2" onclick="switchTab('tab2')"
+            class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <span>۲. کاوشگر سبد ۱۹ خدمتی</span>
+          </button>
+          <button type="button" data-tab="tab3" onclick="switchTab('tab3')"
+            class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <span>۳. گردش کار و سناریوی عملی کلان به خرد</span>
+          </button>
+          <button type="button" data-tab="tab4" onclick="switchTab('tab4')"
+            class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <span>۴. حکمرانی، تفاهم‌نامه شهرداری و ساختار ۷ واحدی</span>
+          </button>
+          <button type="button" data-tab="tab5" onclick="switchTab('tab5')"
+            class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+            <span>۵. مدل مالی پایدار، حاکمیت داده و مدیریت ریسک</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- محتوای اصلی داشبورد -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- تب ۱: خلاصه مدیریتی و نقشه راه فازی -->
+    <!-- =================================================================== -->
+    <section id="tab1" class="tab-panel fade-in space-y-6">
+      <!-- انتخابگر تعاملی فاز -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">نقشه‌ی راه استقرار پله‌پله‌ی آزمایشگاه (از پایلوت تا شبکه‌سازی)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              برای مشاهده‌ی نیاز دقیق نیروی انسانی، توافق‌های داده‌ای، سخت‌افزار و شرط گذار هر مرحله، روی فاز مورد نظر کلیک کنید:
+            </p>
+          </div>
+          <span id="phaseHorizonBadge" class="inline-flex items-center rounded-xl bg-sky-50 border border-sky-200 px-3 py-1.5 text-xs font-bold text-labTeal self-start md:self-auto">
+            افق پیشنهادی: تا ۱۴۰۷
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="phaseSelectorGrid">
+          <!-- دکمه‌های انتخاب فاز با JS ساخته و به‌روزرسانی می‌شوند -->
+        </div>
+
+        <!-- ۴ کارت KPI مدیریتی -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4">
+            <div class="flex items-center justify-between text-labEmerald mb-1.5">
+              <span class="text-xs font-bold">خدمات فعال در سبد</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-sm font-extrabold">۱۹</span>
+            </div>
+            <div id="kpiServices" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></div>
+            <p id="kpiServicesSub" class="text-xs text-slate-600 mt-1.5"></p>
+          </div>
+
+          <div class="rounded-2xl border border-sky-200/80 bg-sky-50/40 p-4">
+            <div class="flex items-center justify-between text-labTeal mb-1.5">
+              <span class="text-xs font-bold">نیروی انسانی (معادل تمام‌وقت)</span>
+              <span class="w-8 h-8 rounded-xl bg-sky-100 flex items-center justify-center text-xs font-extrabold">FTE</span>
+            </div>
+            <div id="kpiFTE" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></div>
+            <p id="kpiFTESub" class="text-xs text-slate-600 mt-1.5"></p>
+          </div>
+
+          <div class="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4">
+            <div class="flex items-center justify-between text-labAmber mb-1.5">
+              <span class="text-xs font-bold">توافق‌های داده‌ای لازم</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+              </span>
+            </div>
+            <div id="kpiAgreements" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></div>
+            <p id="kpiAgreementsSub" class="text-xs text-slate-600 mt-1.5"></p>
+          </div>
+
+          <div class="rounded-2xl border border-purple-200/80 bg-purple-50/40 p-4">
+            <div class="flex items-center justify-between text-labPurple mb-1.5">
+              <span class="text-xs font-bold">زیرساخت سخت‌افزاری</span>
+              <span class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+              </span>
+            </div>
+            <div id="kpiHardware" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></div>
+            <p id="kpiHardwareSub" class="text-xs text-slate-600 mt-1.5"></p>
+          </div>
+        </div>
+
+        <!-- خدمات اضافه‌شده در فاز + شرط گذار (Gate) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-5">
+          <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
+            <h3 class="text-xs sm:text-sm font-bold text-navy mb-2.5 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-labEmerald"></span>
+              خدمات فعال یا اضافه‌شده در این فاز
+            </h3>
+            <div id="phaseAddedServices" class="flex flex-wrap gap-2"></div>
+            <p id="phaseCoreQuestion" class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-amber-50/70 border border-amber-300/80 p-4">
+            <h3 class="text-xs sm:text-sm font-bold text-labAmber mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              <span id="gateTitle">شرط گذار به فاز بعد (Gate)</span>
+            </h3>
+            <ul id="phaseGateList" class="space-y-1.5 text-xs text-slate-700 leading-relaxed list-disc list-inside"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمودارهای تحلیلی (Chart.js) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- نمودار رشد فازی خدمات و نیروی انسانی -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-navy">رشد تدریجی خدمات و نیروی انسانی در چهار مرحله</h3>
+              <p class="text-xs text-slate-500 mt-0.5">از هسته‌ی چابک پایلوت (۸.۵ نفر / ۵ خدمت) تا مقیاس شبکه‌ی چندشهری (۲۳ نفر / ۱۹ خدمت)</p>
+            </div>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">بخش ۴-۳-۶ و ۴-۵-۳</span>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="scalingChart"></canvas>
+          </div>
+        </div>
+
+        <!-- نمودار دایره‌ای واقع‌گرایی فنی -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-navy">واقع‌گرایی فنی: تفکیک روش ۱۹ خدمت</h3>
+              <span class="rounded-lg bg-purple-50 text-labPurple px-2.5 py-1 text-[11px] font-bold">نسخه‌ی ابتدایی</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">یادگیری ماشین فقط جایی به کار می‌رود که داده‌ی برچسب‌دار و ارزش تصمیمی دارد.</p>
+            <div class="relative h-52 w-full">
+              <canvas id="methodChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-3 rounded-xl bg-purple-50/70 border border-purple-200 p-3 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-labPurple">پرهیز از فناوری‌زدگی:</strong> در نسخه‌ی ابتدایی تنها <strong>۶ خدمت از ۱۹ خدمت</strong> اساساً مبتنی بر یادگیری ماشین‌اند و روش‌های کلاسیکِ آزمون‌پس‌داده (نحو فضا، CFD و CUSUM) حفظ شده‌اند.
+          </div>
+        </div>
+      </div>
+
+      <!-- نوار ۴ گام ساخت فصل چهارم -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm sm:text-base font-bold text-navy">مسیر علمی تدوین الگوی عملیاتی در فصل چهارم</h3>
+          <span class="text-xs text-slate-500">شفافیت شواهد: الف (مرجع) | ب (ترکیبی) | ج (پیشنهاد پژوهشگر)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-xl border-r-4 border-labTeal bg-slate-50 p-3.5">
+            <div class="text-xs font-extrabold text-labTeal mb-1">گام ۱ | تحلیل تطبیقی و شکاف (۴-۲)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">مقایسه‌ی ۱۰ آزمایشگاه مرجع، استخراج ۱۰ خدمت پایه و عبور از ۴ فیلتر ایران (داده، حقوقی، نهادی، ظرفیت).</p>
+          </div>
+          <div class="rounded-xl border-r-4 border-labEmerald bg-slate-50 p-3.5">
+            <div class="text-xs font-extrabold text-labEmerald mb-1">گام ۲ | سبد ۱۹ خدمتی و فازبندی (۴-۳)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">امتیازدهی با ۴ معیار (آمادگی ۰ تا ۶)، همگرایی دو مقیاس کلان و خرد و زمان‌بندی ۳ فاز تا ۱۴۱۲.</p>
+          </div>
+          <div class="rounded-xl border-r-4 border-labPurple bg-slate-50 p-3.5">
+            <div class="text-xs font-extrabold text-labPurple mb-1">گام ۳ | مشخصات فنی و باز (۴-۴)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">شناسنامه‌ی ۱۵ فیلدی، ۱۶ نوع داده، پشته‌ی متن‌باز، ۴ رده‌ی سخت‌افزار و چک‌لیست انطباق ۸گانه.</p>
+          </div>
+          <div class="rounded-xl border-r-4 border-labAmber bg-slate-50 p-3.5">
+            <div class="text-xs font-extrabold text-labAmber mb-1">گام ۴ | حکمرانی، گردش کار و مالی (۴-۵)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">ساختار ۷ واحدی با اخلاق مستقل، گردش کار ۸ مرحله‌ای (۴ دروازه)، شیوه‌نامه‌ی م۱ و م۸ و مدل مالی سه‌لایه.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- تب ۲: کاوشگر سبد ۱۹ خدمتی -->
+    <!-- =================================================================== -->
+    <section id="tab2" class="tab-panel hidden fade-in space-y-5">
+      <!-- نوار فیلترهای مدیریتی -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">کاوشگر تعاملی سبد ۱۹ خدمتی آزمایشگاه</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">روی هر خدمت کلیک کنید تا شناسنامه‌ی اجرایی، کد داده، ابزار متن‌باز، مالک RACI و ملاحظات اخلاقی آن باز شود.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="serviceCountBadge" class="rounded-xl bg-navy/10 text-navy px-3 py-1.5 text-xs font-bold">نمایش ۱۹ از ۱۹ خدمت</span>
+            <button type="button" onclick="resetServiceFilters()" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition">
+              بازنشانی فیلترها
+            </button>
+          </div>
+        </div>
+
+        <!-- دکمه‌های شاخه -->
+        <div class="flex flex-wrap gap-2" id="branchFilterBtns">
+          <button type="button" data-branch="all" onclick="setBranchFilter('all')" class="branch-pill bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition">همه (۱۹)</button>
+          <button type="button" data-branch="برنامه‌ریزی" onclick="setBranchFilter('برنامه‌ریزی')" class="branch-pill bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-labEmerald rounded-xl px-3.5 py-2 text-xs font-bold transition">برنامه‌ریزی شهری - کلان (۸)</button>
+          <button type="button" data-branch="طراحی" onclick="setBranchFilter('طراحی')" class="branch-pill bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-labPurple rounded-xl px-3.5 py-2 text-xs font-bold transition">طراحی شهری - خرد (۵)</button>
+          <button type="button" data-branch="مشترک" onclick="setBranchFilter('مشترک')" class="branch-pill bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-labTeal rounded-xl px-3.5 py-2 text-xs font-bold transition">زیرساختی و مشترک (۶)</button>
+        </div>
+
+        <!-- دراپ‌داون‌ها و جستجو -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">فیلتر بر اساس فاز استقرار</label>
+            <select id="filterPhase" onchange="renderServices()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-navy focus:bg-white focus:outline-none">
+              <option value="all">همه‌ی فازها</option>
+              <option value="فاز ۱">فاز ۱ (پایلوت تا ۱۴۰۷)</option>
+              <option value="فاز ۲-الف">فاز ۲-الف (بدون توافق جدید)</option>
+              <option value="فاز ۲-ب">فاز ۲-ب (توسعه تا ۱۴۱۰)</option>
+              <option value="فاز ۳">فاز ۳ (بلندمدت تا ۱۴۱۲)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">ماهیت روش (نسخه‌ی ابتدایی)</label>
+            <select id="filterMethod" onchange="renderServices()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-navy focus:bg-white focus:outline-none">
+              <option value="all">همه‌ی روش‌ها</option>
+              <option value="یادگیری ماشین">یادگیری ماشین (۶)</option>
+              <option value="ترکیبی">ترکیبی (۴)</option>
+              <option value="تحلیل کلاسیک">تحلیل کلاسیک (۶)</option>
+              <option value="پلتفرمی">پلتفرمی (۳)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">سطح ریسک اخلاقی</label>
+            <select id="filterRisk" onchange="renderServices()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-navy focus:bg-white focus:outline-none">
+              <option value="all">همه‌ی سطوح ریسک</option>
+              <option value="پایین">پایین (نظارت C)</option>
+              <option value="متوسط">متوسط (دروازه‌ی اخلاقی G)</option>
+              <option value="بالا">بالا (تأیید الزامی اخلاق G)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">جستجو در عنوان، ابزار یا داده</label>
+            <input id="filterSearch" type="text" oninput="renderServices()" placeholder="مثلاً: م۸، انرژی، OpenFOAM، GVI..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-navy focus:bg-white focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- بنر شفافیت علمی -->
+        <div class="rounded-xl bg-amber-50 border border-amber-200/90 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-950 leading-relaxed">
+          <svg class="w-4 h-4 text-labAmber shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          <div>
+            <strong>شفافیت علمی:</strong> بُعد اقتصادی ضعیف‌ترین بُعد سبد است (در شاخه‌ی طراحی خدمت مستقلی ندارد، در فاز ۲ به پیش‌بینی انرژی «م۳» متکی است و ارزش‌گذاری خودکار املاک به دلیل نبود داده‌ی باز مبادلات ملکی به فاز ۳ موکول شده است).
+          </div>
+        </div>
+      </div>
+
+      <!-- شبکه‌ی کارت‌های ۱۹ خدمت -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- با JS رندر می‌شود -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- تب ۳: گردش کار و سناریوی عملی کلان به خرد -->
+    <!-- =================================================================== -->
+    <section id="tab3" class="tab-panel hidden fade-in space-y-6">
+      <!-- بخش الف: گردش کار ۸ مرحله‌ای با ۴ دروازه -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">گردش کار استاندارد ۸ مرحله‌ای و ۴ دروازه‌ی مبتنی بر ریسک</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">هر ۱۹ خدمت از این اسکلت یکسان عبور می‌کنند. روی هر مرحله یا دروازه کلیک کنید تا مسئول، خروجی «پرونده‌ی اجرا» و نقش شهرداری نمایش داده شود.</p>
+          </div>
+          <span class="rounded-xl bg-amber-50 border border-amber-200 text-labAmber px-3 py-1.5 text-xs font-bold self-start">
+            تأیید اخلاقی در ۲ نقطه (دروازه‌ی ۱ و ۴)
+          </span>
+        </div>
+
+        <!-- نمایش تعاملی ۸ مرحله و ۴ دروازه -->
+        <div id="workflowStepsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- با JS ساخته می‌شود -->
+        </div>
+
+        <!-- پنل جزئیات مرحله‌ی انتخاب‌شده -->
+        <div id="workflowDetailPanel" class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-5 transition-all">
+          <!-- با JS پر می‌شود -->
+        </div>
+
+        <!-- ۶ حلقه‌ی بازخورد -->
+        <div class="mt-5 pt-4 border-t border-slate-200">
+          <h3 class="text-xs sm:text-sm font-bold text-navy mb-2.5">۶ حلقه‌ی بازخورد برای بستن چرخه پس از اقدام شهرداری (جدول ۴-۹۸):</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+            <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5">
+              <div class="font-bold text-labTeal">ح۱. مدل (۸ ← ۴)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">بازآموزی هنگام رانش یا خطای پیش‌بینی</div>
+            </div>
+            <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5">
+              <div class="font-bold text-labTeal">ح۲. داده (۸ ← ۳)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">اصلاح پوشش یا خرابی حسگر</div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+              <div class="font-bold text-labAmber">ح۳. مسئله (۸ ← ۱)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">بازگشایی پرونده در صورت حل‌نشدن</div>
+            </div>
+            <div class="rounded-xl bg-purple-50 border border-purple-200 p-2.5">
+              <div class="font-bold text-labPurple">ح۴. اعتبارسنجی (۶ ← ۲/۵)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">بازتعریف دامنه یا سناریو</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+              <div class="font-bold text-labEmerald">ح۵. شهروند (۷/۸ ← م۱۰)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">بازگشت نتیجه برای رفع خستگی مدنی</div>
+            </div>
+            <div class="rounded-xl bg-slate-100 border border-slate-300 p-2.5">
+              <div class="font-bold text-navy">ح۶. دانش (۸ ← مخزن)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">ثبت درس‌آموخته برای تکثیر فاز ۳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ب: سناریوی عینی همگرایی دو مقیاس (م۱ به م۸) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold mb-1">
+              نمایش عینی نوآوری اصلی پژوهش
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-navy">سناریوی عملی همگرایی کلان به خرد: اتصال «م۱» به «م۸» از راه لایه‌ی مشترک</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">چگونه داده‌ی پایش آلودگی سطح منطقه، مستقیم به گزینه‌ی طراحی کالبدی محله و تصمیم شهردار تبدیل می‌شود؟</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="stepScenario(-1)" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition">گام قبل</button>
+            <button type="button" onclick="stepScenario(1)" class="rounded-xl bg-navy hover:bg-navy-light px-3.5 py-2 text-xs font-bold text-white transition">گام بعد ←</button>
+          </div>
+        </div>
+
+        <!-- نوار ۵ گام سناریو -->
+        <div id="scenarioStepperBar" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-5">
+          <!-- با JS ساخته می‌شود -->
+        </div>
+
+        <!-- کارت نمایش زنده‌ی گام فعال سناریو -->
+        <div id="scenarioStageCard" class="rounded-2xl border-2 border-navy/15 bg-gradient-to-l from-slate-50 to-white p-5">
+          <!-- با JS پر می‌شود -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- تب ۴: حکمرانی، تفاهم‌نامه شهرداری و ساختار ۷ واحدی -->
+    <!-- =================================================================== -->
+    <section id="tab4" class="tab-panel hidden fade-in space-y-6">
+      <!-- بخش الف: ۴ رکن حکمرانی (مارپیچ چهارگانه + 4P) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">مدل حکمرانی مشارکتی: مارپیچ چهارگانه و قرارداد 4P</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">الگوی غالب ۷ از ۱۰ آزمایشگاه برتر جهان: رهبری نهاد پژوهشی با شراکت رسمی شهرداری به عنوان شریک مکانی و مالک تصمیم.</p>
+          </div>
+          <div class="rounded-xl bg-navy text-white px-4 py-2 text-xs font-bold shadow-sm">
+            میزبان پیشنهادی: نهاد پژوهشی-نخبگانی + شراکت رسمی دانشگاه + تفاهم‌نامه‌ی نهادی شهرداری
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-labTeal">۱. دانشگاه و نهاد پژوهشی</h3>
+              <span class="rounded-lg bg-sky-100 text-labTeal px-2 py-0.5 text-[10px] font-bold">مردمی-دانشی</span>
+            </div>
+            <p class="text-xs text-slate-700"><strong>نقش:</strong> رهبری علمی، روش، اعتبارسنجی و آموزش نیرو</p>
+            <p class="text-xs text-slate-700"><strong>آورده:</strong> تخصص داده و شهرسازی، دسترسی به پردازش اشتراکی</p>
+            <p class="text-xs text-slate-700"><strong>انتظار:</strong> پروژه، مقاله و حل مسئله‌ی واقعی شهر</p>
+            <p class="text-[11px] text-rose-700 bg-rose-50 rounded-lg p-2"><strong>پیامد غیبت:</strong> فناوری‌زدگی و ضعف اعتبار علمی</p>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-labEmerald">۲. مدیریت شهری (شهرداری)</h3>
+              <span class="rounded-lg bg-emerald-100 text-labEmerald px-2 py-0.5 text-[10px] font-bold">عمومی (Public)</span>
+            </div>
+            <p class="text-xs text-slate-700"><strong>نقش:</strong> شریک مکانی، مالک تصمیم و تأمین‌کننده‌ی داده‌ی اشتراکی</p>
+            <p class="text-xs text-slate-700"><strong>آورده:</strong> پهنه‌ی پایلوت، مدل ساختمانی، لایه‌ی کاربری، مجوز میدانی</p>
+            <p class="text-xs text-slate-700"><strong>انتظار:</strong> شواهد و پیشنهادهای قابل‌استفاده در تصمیم رسمی</p>
+            <p class="text-[11px] text-rose-700 bg-rose-50 rounded-lg p-2"><strong>پیامد غیبت:</strong> ایزوله‌ماندن آزمایشگاه و نبود داده/مجوز</p>
+          </div>
+
+          <div class="rounded-2xl border border-purple-200 bg-purple-50/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-labPurple">۳. صنعت دانش‌بنیان</h3>
+              <span class="rounded-lg bg-purple-100 text-labPurple px-2 py-0.5 text-[10px] font-bold">خصوصی (Private)</span>
+            </div>
+            <p class="text-xs text-slate-700"><strong>نقش:</strong> توسعه‌ی ابزار، نگهداری فنی و تجاری‌سازی خروجی‌ها</p>
+            <p class="text-xs text-slate-700"><strong>آورده:</strong> مهندسی نرم‌افزار و حسگر، سرمایه‌ی مشترک، ابزار بومی</p>
+            <p class="text-xs text-slate-700"><strong>انتظار:</strong> بازار، اعتبار مالیاتی و دسترسی به مسائل واقعی</p>
+            <p class="text-[11px] text-rose-700 bg-rose-50 rounded-lg p-2"><strong>پیامد غیبت:</strong> کندی فنی و ضعف بقای مالی بلندمدت</p>
+          </div>
+
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/30 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-labAmber">۴. جامعه‌ی نخبگانی و مدنی</h3>
+              <span class="rounded-lg bg-amber-100 text-labAmber px-2 py-0.5 text-[10px] font-bold">مردمی (People)</span>
+            </div>
+            <p class="text-xs text-slate-700"><strong>نقش:</strong> مشروعیت‌بخشی، بازخورد و مشارکت در داوری محلی</p>
+            <p class="text-xs text-slate-700"><strong>آورده:</strong> داده‌ی کیفی تجربه‌ی زیسته و نمایندگی محلات</p>
+            <p class="text-xs text-slate-700"><strong>انتظار:</strong> شفافیت و اثر قابل‌مشاهده‌ی مشارکت در محله</p>
+            <p class="text-[11px] text-rose-700 bg-rose-50 rounded-lg p-2"><strong>پیامد غیبت:</strong> خستگی مدنی و بی‌اعتمادی اجتماعی</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ب: چارت سازمانی تعاملی ۷ واحد + هسته‌ی اجرایی -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-navy">چارت سازمانی تعاملی (۷ واحد تخصصی در ۳ لایه)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">روی هر واحد کلیک کنید تا رسالت، نقش‌های کلیدی، خدمات مالک و نیروی انسانی آن (فاز ۱ تا ۳) نمایش داده شود.</p>
+        </div>
+
+        <!-- لایه ۱: حاکمیتی و نظارتی -->
+        <div class="space-y-3">
+          <div class="text-xs font-extrabold text-slate-500">لایه‌ی ۱: حاکمیتی و نظارتی</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button type="button" onclick="selectOrgUnit('steering')" data-org="steering" class="org-btn text-right rounded-2xl border-2 border-navy/25 bg-navy/5 hover:border-navy p-4 transition">
+              <div class="text-xs font-extrabold text-navy">کمیته‌ی راهبری (۴ رکن + ناظر ملی)</div>
+              <p class="text-[11px] text-slate-600 mt-1">تصویب پهنه‌ی پایلوت، اولویت خدمات، مدل مالی و اتصال به سازمان ملی هوش مصنوعی</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('experts')" data-org="experts" class="org-btn text-right rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-navy p-4 transition">
+              <div class="text-xs font-extrabold text-slate-800">پنل خبرگان / هیئت علمی مشورتی</div>
+              <p class="text-[11px] text-slate-600 mt-1">تعیین آستانه‌های عددی (دقت مدل، سهم غیرگرنتی)، اعتبارسنجی و رصد فناوری</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('ethics')" data-org="ethics" class="org-btn text-right rounded-2xl border-2 border-rose-400 bg-rose-50/80 hover:border-rose-600 p-4 transition shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-rose-800">واحد ۷: اخلاق و کیفیت (مستقل)</span>
+                <span class="rounded-md bg-rose-600 text-white px-2 py-0.5 text-[10px] font-bold">حق توقف فوری</span>
+              </div>
+              <p class="text-[11px] text-rose-900/90 mt-1">مستقل از مدیر آزمایشگاه؛ گزارش مستقیم به کمیته‌ی راهبری؛ مالک هیچ خدمتی نیست</p>
+            </button>
+          </div>
+
+          <!-- لایه ۲: مدیریتی -->
+          <div class="text-xs font-extrabold text-slate-500 pt-2">لایه‌ی ۲: هماهنگی و مدیریت اجرایی</div>
+          <div class="grid grid-cols-1">
+            <button type="button" onclick="selectOrgUnit('exec')" data-org="exec" class="org-btn text-right rounded-2xl border-2 border-amber-300 bg-amber-50/50 hover:border-labAmber p-4 transition">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="text-xs sm:text-sm font-extrabold text-labAmber">مدیر آزمایشگاه و هسته‌ی اجرایی (شامل سفیر/رابط ثابت شهرداری)</div>
+                <span class="rounded-lg bg-amber-100 text-labAmber px-2.5 py-1 text-[11px] font-bold self-start">قاعده: مدیر مالک هیچ خدمت فنی نیست</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">زمان‌بندی فازها، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایند پایه برای تعمیم</p>
+            </button>
+          </div>
+
+          <!-- لایه ۳: ۶ واحد عملیاتی -->
+          <div class="text-xs font-extrabold text-slate-500 pt-2">لایه‌ی ۳: شش واحد عملیاتی (دو موتور مشترک + دو بازوی تخصصی + دو واحد واسط)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <button type="button" onclick="selectOrgUnit('data')" data-org="data" class="org-btn text-right rounded-2xl border-2 border-sky-200 bg-white hover:border-labTeal p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labTeal">۱. واحد داده (موتور مشترک)</span>
+                <span class="text-[10px] font-bold bg-sky-50 text-labTeal px-2 py-0.5 rounded-md">مالک م۶</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">حضور اجرایی در ۱۷ از ۱۹ خدمت (گلوگاه اصلی بار)</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('ai')" data-org="ai" class="org-btn text-right rounded-2xl border-2 border-purple-200 bg-white hover:border-labPurple p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labPurple">۲. هسته‌ی تحلیل و هوش مصنوعی</span>
+                <span class="text-[10px] font-bold bg-purple-50 text-labPurple px-2 py-0.5 rounded-md">پشتیبان ۱۵ خدمت</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">ساخت مدل همه‌ی بازوها، اعتبارسنجی مکانی و نسخه‌گذاری</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('planning')" data-org="planning" class="org-btn text-right rounded-2xl border-2 border-emerald-200 bg-white hover:border-labEmerald p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labEmerald">۳. بازوی برنامه‌ریزی شهری</span>
+                <span class="text-[10px] font-bold bg-emerald-50 text-labEmerald px-2 py-0.5 rounded-md">مالک ۸ خدمت</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">تعریف مسئله و تفسیر خروجی در مقیاس شهر و منطقه</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('design')" data-org="design" class="org-btn text-right rounded-2xl border-2 border-purple-200 bg-white hover:border-labPurple p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labPurple">۴. بازوی طراحی شهری</span>
+                <span class="text-[10px] font-bold bg-purple-50 text-labPurple px-2 py-0.5 rounded-md">مالک ۵ خدمت</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">تعریف قیود، ارزیابی گزینه‌های م۸ و مقیاس بلوک/خیابان</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('twin')" data-org="twin" class="org-btn text-right rounded-2xl border-2 border-sky-200 bg-white hover:border-labTeal p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labTeal">۵. واحد همزاد و بصری‌سازی</span>
+                <span class="text-[10px] font-bold bg-sky-50 text-labTeal px-2 py-0.5 rounded-md">مالک ۳ خدمت</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">مدل سه‌بعدی، سناریوسازی و داشبورد تصمیم‌یار</p>
+            </button>
+
+            <button type="button" onclick="selectOrgUnit('livinglab')" data-org="livinglab" class="org-btn text-right rounded-2xl border-2 border-amber-200 bg-white hover:border-labAmber p-3.5 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-labAmber">۶. واحد مشارکت و آزمایشگاه زنده</span>
+                <span class="text-[10px] font-bold bg-amber-50 text-labAmber px-2 py-0.5 rounded-md">مالک ۲ خدمت</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1">ارتباط با شهروند و محله، کارگاه هم‌آفرینی و داوران محلی</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- جعبه‌ی جزئیات واحد انتخاب‌شده -->
+        <div id="orgUnitInspector" class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <!-- با JS پر می‌شود -->
+        </div>
+      </div>
+
+      <!-- بخش ج: مفاد ۸گانه‌ی تفاهم‌نامه‌ی پایلوت با شهرداری -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">مفاد ۸گانه‌ی تفاهم‌نامه‌ی پایلوت با شهرداری (جدول ۴-۸۰)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">شفاف‌سازی دقیق تعهدات متقابل و تضمین‌های حفاظتی برای شهردار و معاونت‌های ذی‌ربط پیش از شروع فاز ۱:</p>
+          </div>
+          <span class="rounded-xl bg-emerald-50 border border-emerald-200 text-labEmerald px-3 py-1 text-xs font-bold self-start">بسته‌شدن نهادی (نه فردی) برای مصونیت از تغییر مدیران</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۱. پهنه‌ی پایلوت</div>
+            <p class="text-xs text-slate-600 leading-relaxed">تعیین مرز پهنه‌ی محدود و واقعی (دارای چالش ملموس و نمایندگی) و حق استفاده‌ی مکتوب برای جلوگیری از بازپس‌گیری ناگهانی.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۲. داده‌ی اشتراکی</div>
+            <p class="text-xs text-slate-600 leading-relaxed">فهرست شفاف مدل ساختمانی و نقشه‌ی پایه‌ی پهنه، طبقه، مدت نگهداری، حدود استفاده و اجازه‌ی پردازش بیرونی داده‌ی غیرحساس.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۳. مجوز میدانی</div>
+            <p class="text-xs text-slate-600 leading-relaxed">استعلام و تسهیل مجوز نصب حسگر محیطی، تصویربرداری سطح خیابان و پرواز پهپاد (در صورت نیاز) پیش از آغاز عملیات.</p>
+          </div>
+          <div class="rounded-xl border border-emerald-300 p-3.5 bg-emerald-50/60">
+            <div class="text-xs font-extrabold text-labEmerald mb-1">۴. مالکیت کامل تصمیم</div>
+            <p class="text-xs text-slate-700 leading-relaxed">شهرداری مالک مطلق تصمیم و اجرای فیزیکی باقی می‌ماند؛ خروجی آزمایشگاه صرفاً «پیشنهاد مستند» است.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۵. مالکیت خروجی و ابزار</div>
+            <p class="text-xs text-slate-600 leading-relaxed">شفافیت مالکیت فکری مدل‌ها و ابزارهای متن‌باز، حق استفاده‌ی رسمی شهرداری و حق انتشار علمی-آماری بی‌خطر.</p>
+          </div>
+          <div class="rounded-xl border border-rose-200 p-3.5 bg-rose-50/50">
+            <div class="text-xs font-extrabold text-rose-800 mb-1">۶. اخلاق و حریم خصوصی</div>
+            <p class="text-xs text-slate-700 leading-relaxed">تبعیت کامل از طبقه‌ی داده‌ی «حساس»، چک‌لیست انطباق ۸گانه و حق بازبینی شهرداری پیش از انتشار عمومی هر خروجی.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۷. تحویل و شاخص اثر</div>
+            <p class="text-xs text-slate-600 leading-relaxed">تعریف «پروژه‌های تحویل‌شده به شهرداری» و «تصمیم رسمی دارای استناد به خروجی» به عنوان معیار اصلی ارزیابی آزمایشگاه.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/70">
+            <div class="text-xs font-extrabold text-navy mb-1">۸. رابط/سفیر ثابت</div>
+            <p class="text-xs text-slate-600 leading-relaxed">تعیین رابط اجرایی ثابت با جانشین در هر دو طرف، جلسه‌ی دوره‌ای و سازوکار شفاف حل اختلاف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- تب ۵: مدل مالی پایدار، حاکمیت داده و مدیریت ریسک -->
+    <!-- =================================================================== -->
+    <section id="tab5" class="tab-panel hidden fade-in space-y-6">
+      <!-- بخش الف: مدل مالی سه‌لایه -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-navy">مدل مالی سه‌لایه: خروج از تله‌ی بودجه‌ی موقت و گرنت پروژه‌ای</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">تجربه‌ی ۶ از ۱۰ آزمایشگاه مرجع نشان داد اتکای صرف به بودجه‌ی پروژه‌ای باعث توقف آزمایشگاه پس از پایان گرنت می‌شود؛ راهکار الگو تفکیک سه لایه‌ی مالی است:</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl border-2 border-navy/20 bg-navy/[0.03] p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block rounded-lg bg-navy text-white px-2.5 py-1 text-[11px] font-bold mb-2">لایه‌ی ۱ | هسته‌ی دائمی (تضمین بقا)</span>
+              <h3 class="text-sm font-extrabold text-navy">پوشش نقش‌های کلیدی چندساله</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">شامل مدیر آزمایشگاه، داده‌بان، دانشمند داده و مسئول مستقل اخلاق. این لایه نباید هرگز به یک گرنت موقت وابسته باشد.</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-800">
+              منبع: نهاد میزبان (غیرنقدی/نقدی)، شهرداری و ردیف پایدار
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block rounded-lg bg-labEmerald text-white px-2.5 py-1 text-[11px] font-bold mb-2">لایه‌ی ۲ | نیروی پروژه‌ای (انعطاف‌پذیر)</span>
+              <h3 class="text-sm font-extrabold text-labEmerald">متناسب با حجم خدمات و پروژه‌ها</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">تأمین تیم‌های تخصصی بازوها و دانشجویان/پژوهشگران همکار برای اجرای خدمات جدید؛ با پایان هر پروژه قابل تعدیل است.</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-emerald-200 text-xs font-semibold text-slate-800">
+              منبع: گرنت رقابتی، قرارداد خدمت شهرداری (پس از شفافیت AISP) و هم‌سرمایه‌گذاری دانش‌بنیان
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/40 p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block rounded-lg bg-labPurple text-white px-2.5 py-1 text-[11px] font-bold mb-2">لایه‌ی ۳ | رشد و زیرساخت سنگین</span>
+              <h3 class="text-sm font-extrabold text-labPurple">بهره‌گیری از ظرفیت قانون ملی ۱۴۰۵</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">استفاده از زیرساخت پردازش اشتراکی ملی (P2)، صندوق ملی توسعه‌ی هوش مصنوعی (ماده‌ی ۱۱) و معافیت گمرکی سخت‌افزار اختصاصی (ماده‌ی ۱۲).</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-purple-200 text-xs font-semibold text-slate-800">
+              منبع: صندوق ملی (ماده‌ی ۱۱)، اعتبار مالیاتی بخش خصوصی و پردازش اشتراکی
+            </div>
+          </div>
+        </div>
+
+        <!-- ۳ کارت تضمین مالی -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-labAmber text-white flex items-center justify-center text-xs font-extrabold shrink-0">٪۳۰</span>
+            <div class="text-xs text-slate-700 leading-relaxed">
+              <strong class="text-labAmber block">شرط گذار به فاز ۲:</strong>
+              دست‌کم ۳۰ درصد بودجه‌ی پایدار در پایان فاز ۲ باید از منابع غیرگرنتی تأمین شود (تأییدشده در نظرسنجی خبرگان).
+            </div>
+          </div>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-labTeal text-white flex items-center justify-center text-xs font-extrabold shrink-0">P2</span>
+            <div class="text-xs text-slate-700 leading-relaxed">
+              <strong class="text-labTeal block">اجاره و اشتراک به جای خرید:</strong>
+              اسکنر لیزری، اتاق CAVE و GPU سنگین خریداری نمی‌شوند؛ از طریق شریک دانشگاهی یا پردازش اشتراکی تأمین می‌شوند.
+            </div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-700 text-white flex items-center justify-center text-xs font-extrabold shrink-0">✕</span>
+            <div class="text-xs text-slate-700 leading-relaxed">
+              <strong class="text-rose-800 block">منع مطلق فروش داده‌ی شهروندی:</strong>
+              داده‌ی شهروندی در هیچ سازوکار درآمدی فروخته نمی‌شود (اجماع ۱۰۰٪ خبرگان در فصل ۵).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ب: حاکمیت داده و استقلال فناورانه -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- ۳ طبقه‌ی داده -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-navy">حاکمیت داده: ۳ طبقه‌ی امنیتی (۱۶ نوع داده)</h3>
+            <span class="rounded-lg bg-rose-100 text-rose-800 px-2.5 py-1 text-[11px] font-bold">L3-5 عمداً حذف شده است</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs font-extrabold text-labEmerald">۱. داده‌ی باز (۶ نوع آماده‌ی فاز ۱)</strong>
+                <span class="text-[11px] text-emerald-700 font-semibold">مجوز باز / تولید آزمایشگاه</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">نقشه‌ی پایه (OSM)، سنجش از دور، مدل ارتفاع جهانی، حسگر محیطی و داده‌ی غیرشخصی. ثبت مجوز، فراداده و نسخه‌گذاری الزامی است.</p>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs font-extrabold text-labAmber">۲. داده‌ی اشتراکی (۷ نوع نیازمند توافق)</strong>
+                <span class="text-[11px] text-amber-800 font-semibold">قرارداد تبادل رسمی</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">مدل ساختمانی، کاربری زمین، مصرف انرژی تجمیعی و جمعیت بلوکی. تابع قرارداد تبادل با حدود استفاده، مدت نگهداری و دسترسی کنترل‌شده.</p>
+            </div>
+
+            <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs font-extrabold text-rose-800">۳. داده‌ی حساس (پیشنهاد حفاظتی الگو)</strong>
+                <span class="text-[11px] text-rose-700 font-semibold">منع خروج از کشور / ابر خارجی</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">تصاویر خیابان پیش از محرمانه‌سازی چهره و پلاک و گزارش‌های فردی. نگهداری در ناحیه‌ی شبکه‌ی جداگانه، رضایت‌گیری آگاهانه و حذف پس از محرمانه‌سازی.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 text-slate-100 p-3 text-xs leading-relaxed">
+            <strong class="text-rose-300">خط قرمز اخلاقی (سیاست ۶ ماده‌ی ۴ سند ملی):</strong> داده‌های فردی، ردیابی مخابراتی، دوربین مداربسته و رخ‌نگاری/اعتبارسنجی اجتماعی (کد L3-5) به‌طور کامل از دامنه‌ی آزمایشگاه کنار گذاشته شده‌اند.
+          </div>
+        </div>
+
+        <!-- ۴ رده‌ی استقلال ابزار -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-navy">استقلال فناورانه: ۴ رده‌ی ابزار و نرم‌افزار</h3>
+            <span class="rounded-lg bg-purple-100 text-labPurple px-2.5 py-1 text-[11px] font-bold">حذف همه‌ی ۱۲ ابزار تجاری مرجع</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="rounded-xl border border-emerald-200 bg-white p-3 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-labEmerald">رده‌ی ۱: متن‌باز و مستقر در داخل (بدون اتصال بیرونی)</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">نمونه: PostgreSQL/PostGIS، QGIS، OpenFOAM، SUMO، FROST</p>
+              </div>
+              <span class="shrink-0 rounded-lg bg-emerald-100 text-labEmerald px-2.5 py-1 text-[11px] font-bold">مجاز از فاز ۱</span>
+            </div>
+
+            <div class="rounded-xl border border-sky-200 bg-white p-3 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-labTeal">رده‌ی ۲: متن‌باز با وابستگی بیرونی (کتابخانه/وزن مدل)</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">نمونه: کتابخانه‌های پایتون، PyTorch، کاشی‌های نمایشی CesiumJS</p>
+              </div>
+              <span class="shrink-0 rounded-lg bg-sky-100 text-labTeal px-2.5 py-1 text-[11px] font-bold">مشروط به آینه‌ی محلی</span>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-white p-3 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-labAmber">رده‌ی ۳: تجاری بدون جایگزین بالغ</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">فقط در مسیر غیربحرانی و صرفاً اتصال از طریق قالب باز (مانند خواندن IFC از سامانه‌ی میزبان)</p>
+              </div>
+              <span class="shrink-0 rounded-lg bg-amber-100 text-labAmber px-2.5 py-1 text-[11px] font-bold">از فاز ۲ (محدود)</span>
+            </div>
+
+            <div class="rounded-xl border border-rose-200 bg-white p-3 flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-rose-800">رده‌ی ۴: سرویس ابری خارجی (خروج داده از کشور)</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">نمونه: پایگاه‌های ابری تجاری (AWS DynamoDB) و فرم‌های رأی‌گیری ابری خارجی</p>
+              </div>
+              <span class="shrink-0 rounded-lg bg-rose-100 text-rose-800 px-2.5 py-1 text-[11px] font-bold">ممنوع برای اشتراکی/حساس</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed">
+            <strong>مرز استانداردهای باز:</strong> خروجی هر خدمت صرفاً با قالب‌های باز (GeoJSON، CityGML، IFC، CSV، OGC SensorThings) تحویل می‌شود تا خطر «قفل فروشنده» به صفر برسد.
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ج: ماتریس تعاملی مدیریت ریسک -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">ماتریس مدیریت ریسک‌های کلیدی و کنترل‌های تعبیه‌شده در الگو</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">پاسخ پیش‌دستانه‌ی الگوی عملیاتی به ۸ تهدید اصلی در کلان‌شهرهای ایران (بخش‌های ۴-۵-۱، ۴-۵-۴ و ۴-۵-۶):</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="riskFilterBtns">
+            <button type="button" onclick="filterRisks('all')" data-riskcat="all" class="risk-cat-btn bg-navy text-white rounded-xl px-3 py-1.5 text-xs font-bold transition">همه (۸)</button>
+            <button type="button" onclick="filterRisks('نهادی و مدیریتی')" data-riskcat="نهادی و مدیریتی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">نهادی و مدیریتی</button>
+            <button type="button" onclick="filterRisks('فنی و تحریم')" data-riskcat="فنی و تحریم" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">فنی و تحریم</button>
+            <button type="button" onclick="filterRisks('حقوقی و اخلاقی')" data-riskcat="حقوقی و اخلاقی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">حقوقی و اخلاقی</button>
+            <button type="button" onclick="filterRisks('مالی')" data-riskcat="مالی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">مالی</button>
+          </div>
+        </div>
+
+        <div id="riskMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- با JS ساخته می‌شود -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر فشرده -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 mt-4 border-t border-slate-200 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500">
+    <div>طرح پژوهشی: طراحی الگوی آزمایشگاه طراحی و برنامه‌ریزی شهری مبتنی بر یادگیری ماشین و هوش مصنوعی (فصل ۴)</div>
+    <div class="mt-1 sm:mt-0">پیشنهاد اجرایی ویژه ارائه به مدیران شهری، شهرداران و کارفرمایان</div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- مودال شناسنامه‌ی اجرایی خدمت (Service Fact Sheet Modal) -->
+  <!-- ===================================================================== -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
+      <!-- هدر مودال -->
+      <div class="sticky top-0 bg-navy text-white px-5 py-4 flex items-start justify-between gap-3 z-10">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalBranchBadge" class="rounded-lg bg-white/15 px-2.5 py-0.5 text-[11px] font-bold"></span>
+            <span id="modalPhaseBadge" class="rounded-lg bg-sky-400/20 text-sky-100 px-2.5 py-0.5 text-[11px] font-bold"></span>
+            <span id="modalRiskBadge" class="rounded-lg px-2.5 py-0.5 text-[11px] font-bold"></span>
+          </div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold"></h3>
+        </div>
+        <button type="button" onclick="closeServiceModal()" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-white transition" aria-label="بستن">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- بدنه مودال -->
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="text-[11px] font-bold text-slate-500 mb-1">مسئله‌ی شهری و تصمیم پشتیبانی‌شده</div>
+          <p id="modalProblem" class="text-slate-800 font-medium leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500">بُعد شهری و شاخص آمادگی</div>
+            <div id="modalDimReadiness" class="font-bold text-navy mt-1"></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500">وضعیت بومی‌سازی در بستر ایران</div>
+            <div id="modalLocStatus" class="font-bold text-slate-800 mt-1"></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500">مالک خدمت در ماتریس RACI</div>
+            <div id="modalOwner" class="font-bold text-labEmerald mt-1"></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500">ماهیت الگوریتم (نسخه‌ی ابتدایی)</div>
+            <div id="modalMethod" class="font-bold text-labPurple mt-1"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3.5">
+            <div class="text-[11px] font-bold text-labTeal mb-1">کدهای داده‌ی ورودی (بخش ۴-۴-۲)</div>
+            <p id="modalData" class="text-slate-800 font-semibold leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-3.5">
+            <div class="text-[11px] font-bold text-labPurple mb-1">پشته‌ی ابزار متن‌باز و استاندارد</div>
+            <p id="modalTools" class="text-slate-800 font-semibold leading-relaxed" dir="auto"></p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3.5">
+          <div class="text-[11px] font-bold text-labAmber mb-1">ملاحظات اخلاقی، حریم خصوصی و الزام اجرایی</div>
+          <p id="modalNote" class="text-slate-800 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-slate-500">اصل حاکم: خروجی صرفاً پشتیبان تصمیم است و مداخله‌ی فیزیکی در دست شهرداری می‌ماند.</span>
+        <button type="button" onclick="closeServiceModal()" class="rounded-xl bg-navy hover:bg-navy-light text-white px-4 py-2 font-bold transition">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- اسکریپت کامل داده‌ها، منطق تعاملی و نمودارها -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // ۱. داده‌های فازی (تب ۱)
+    // =========================================================================
+    const PHASES_DATA = [
+      {
+        id: 'p1',
+        shortTitle: 'فاز ۱: پایلوت کم‌ریسک',
+        horizon: 'تا ۱۴۰۷',
+        services: '۵ خدمت (۳ تحلیلی + ۲ زیرساختی)',
+        servicesSub: 'شروع چابک و کم‌هزینه در یک پهنه‌ی محدود شهری',
+        fte: '۸.۵ نفر',
+        fteSub: 'هسته‌ی کوچک و چندکارکردی (در بازه‌ی ۵ تا ۱۵ نفر ادبیات)',
+        agreements: 'فقط ۱ تفاهم‌نامه با شهرداری',
+        agreementsSub: 'تکیه بر ۶ نوع داده‌ی آماده (باز یا تولید خود آزمایشگاه)',
+        hardware: 'فقط سرور داخلی P0 + حسگر و دوربین',
+        hardwareSub: 'بدون نیاز به GPU، اتاق VR و ابررایانه (ریسک سرمایه‌ای حداقلی)',
+        addedServices: ['م۱: پایش محیط (هوا و صوت)', 'GVI: سنجش سبزینگی پیاده', 'م۹: تحلیل داده‌ی مشارکتی', 'م۶: پلتفرم داده (حداقلی)', 'م۷-الف: همزاد مقیاس محدود (ایستا)'],
+        coreQuestion: 'پرسش محوری فاز ۱: آیا یک حلقه‌ی کوچک از داده‌ی خام تا بازخورد در یک پهنه‌ی محدود شهری به‌درستی کار می‌کند؟',
+        gateTitle: 'شرط گذار از فاز ۱ به فاز ۲ (دروازه‌ی تثبیت)',
+        gates: [
+          'اجرای کامل حداقل یک چرخه‌ی حلقه‌ی کوچک و جریان پایدار داده‌ی م۱',
+          'انجام ممیزی سوگیری و حریم خصوصی (تأیید واحد اخلاق پیش از م۹)',
+          'ارزیابی دوسحطی (ارزش‌افزوده‌ی مفهومی برای مدیر + کاربردپذیری فنی)',
+          'طراحی مدل مالی پایدار با هدف سهم ≥ ۳۰٪ منابع غیرگرنتی در پایان فاز ۲'
+        ]
+      },
+      {
+        id: 'p2a',
+        shortTitle: 'فاز ۲-الف: توسعه بدون توافق جدید',
+        horizon: '۱۴۰۸ تا ۱۴۰۹',
+        services: '۱۱ خدمت (+۶ خدمت جدید)',
+        servicesSub: 'بهره‌برداری از خط لوله‌ی تصاویر و خروجی‌های فاز ۱',
+        fte: '۱۴.۵ نفر',
+        fteSub: 'تبدیل بازوها به تیم‌های کوچک و افزودن مهندس ML و توسعه‌دهنده‌ی وب',
+        agreements: 'بدون نیاز به توافق جدید',
+        agreementsSub: 'تغذیه از داده‌های تولیدی فاز ۱، نحو فضا (مستقل) و سامانه‌ی میزبان',
+        hardware: 'اتصال به سامانه‌ی میزبان + افزایش ذخیره‌سازی',
+        hardwareSub: 'همچنان بار پردازشی سبک؛ بدون خرید ابررایانه یا تجهیزات گران',
+        addedServices: ['م۱۰: بستر مشارکت و روایت‌گری', 'داشبورد تصمیم‌یار بومی', 'ادراک فضا با بینایی ماشین', 'کیفیت کالبدی پیاده‌مداری', 'م۵: مدیریت پیش‌بینانه‌ی دارایی', 'م۴: تحلیل نحو فضا (نسخه‌ی پایه)'],
+        coreQuestion: 'پرسش محوری فاز ۲-الف: چگونه بدون گیر افتادن در توافق‌های بین‌سازمانی، ارزش خروجی‌ها را به سرعت برای شهردار و مردم ملموس کنیم؟',
+        gateTitle: 'شرط گذار از فاز ۲-الف به فاز ۲-ب',
+        gates: [
+          'تکمیل داشبورد تصمیم‌یار فارسی با نمایش بازه‌ی عدم‌قطعیت',
+          'جذب داوران محلی از طریق م۱۰ و ممیزی سوگیری شاخص ثروت در ادراک فضا',
+          'بسته‌شدن تفاهم‌نامه‌های داده‌ای فاز ۲-ب (انرژی، کاربری، جمعیت، هیدرولوژی)',
+          'تعیین تکلیف حقوقی نسبت آزمایشگاه با نظام پروانه‌دهی AISP'
+        ]
+      },
+      {
+        id: 'p2b',
+        shortTitle: 'فاز ۲-ب: تثبیت و تکمیل زنجیره',
+        horizon: 'تا ۱۴۱۰',
+        services: '۱۷ خدمت (پوشش هر ۴ بُعد)',
+        servicesSub: 'تکمیل زنجیره‌ی کلان به خرد و ورود طراحی زاینده (م۸)',
+        fte: '۱۹ نفر',
+        fteSub: 'سنگین‌ترین فاز رشد تیم؛ پوشش بخشی از نیرو با شریک دانشگاهی',
+        agreements: '۵ توافق جدید بین‌سازمانی',
+        agreementsSub: 'انرژی (تجمیعی/ناشناس)، کاربری زمین، جمعیت بلوکی، هیدرولوژی و ترافیک',
+        hardware: 'گره GPU (P1) + پردازش اشتراکی ملی (P2) + دیواره‌ی VR',
+        hardwareSub: 'بار سنگین CFD و یادگیری عمیق روی زیرساخت اشتراکی ملی/دانشگاهی',
+        addedServices: ['م۳: پیش‌بینی مصرف انرژی', 'م۲: شبیه‌سازی اقلیم خرد (CFD)', 'تحلیل دسترس‌پذیری و عدالت فضایی', 'پیش‌بینی تغییر کاربری زمین', 'مخاطرات اقلیمی (نقشه‌ی خطر)', 'م۸: طراحی زاینده (نسخه‌ی ANN)'],
+        coreQuestion: 'پرسش محوری فاز ۲-ب: آیا زنجیره‌ی کامل برنامه‌ریزی کلان به طراحی خرد اجرا شده و مدل مالی از یک گرنت مستقل شده است؟',
+        gateTitle: 'شرط گذار از فاز ۲ به فاز ۳ (دروازه‌ی تعمیم)',
+        gates: [
+          'اجرای کامل زنجیره‌ی کلان به خرد و تحویل حداقل ۱ پروژه‌ی رسمی به شهرداری',
+          'اثبات استقلال مالی از یک گرنت (تحقق سهم ≥ ۳۰٪ منابع غیرگرنتی)',
+          'مستندسازی «فرایند پایه» و «نقاط تغییر» جهت انتقال به شهرهای دیگر',
+          'استقرار توافق چندسازمانی یا نهاد فرانهادی تبادل داده برای همزاد بلادرنگ'
+        ]
+      },
+      {
+        id: 'p3',
+        shortTitle: 'فاز ۳: تعمیم و شبکه‌سازی',
+        horizon: 'تا ۱۴۱۲',
+        services: '۱۹ خدمت + نسخه‌های پیشرفته',
+        servicesSub: 'فعال‌سازی ۲ خدمت دروازه‌بسته و اتصال به شبکه‌ی ملی آزمایشگاه‌ها',
+        fte: '۲۳ نفر',
+        fteSub: 'ساختار بالغ با هیئت شبکه‌ی آزمایشگاهی میان‌شهری',
+        agreements: 'جریان بلادرنگ چندسازمانی و داده‌ی ملکی',
+        agreementsSub: 'استقرار کانکتورهای IDS برای حفظ حاکمیت داده‌ی هر سازمان',
+        hardware: 'گره‌های لبه (E) + همزاد بلادرنگ + P2 گسترده',
+        hardwareSub: 'پردازش لبه‌ای ترافیک بدون ردیابی فردی؛ دسترسی اختیاری به CAVE شریک',
+        addedServices: ['م۷-ب: همزاد بلادرنگ شهری', 'ارزش‌گذاری خودکار املاک', 'ترافیک زنده (م۴ پیشرفته)', 'هشدار زودهنگام سیلاب (GNN)', 'طراحی زاینده‌ی پیشرفته (یادگیری تقویتی)'],
+        coreQuestion: 'پرسش محوری فاز ۳: آیا الگوی آزموده‌شده قابل بافت‌زدایی، تکثیر در شهرهای دیگر و پیوستن به شبکه‌ی ملی است؟',
+        gateTitle: 'معیارهای پایداری و بلوغ شبکه‌ای (افق ۱۴۱۲)',
+        gates: [
+          'دستیابی به سطح بلوغ ۴ در چهار جنبه‌ی استاندارد ISO 37153',
+          'انتقال بسته‌ی تکرار به حداقل ۲ شهر همتا با سفیر محلی',
+          'عضویت رسمی در شبکه‌ی ملی آزمایشگاه‌های هوش مصنوعی (متالب)',
+          'استمرار ممیزی ۶ماهه‌ی مخاطره و بازنگری سالانه‌ی شناسنامه‌ی ابزارها'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ۲. داده‌های کامل ۱۹ خدمت (تب ۲)
+    // =========================================================================
+    const SERVICES_DATA = [
+      {
+        code: 'م۱',
+        title: 'پایش هوشمند کیفیت محیط (هوا و صوت)',
+        branch: 'برنامه‌ریزی',
+        dim: 'زیست‌محیطی (اجتماعی)',
+        readiness: 6,
+        phase: 'فاز ۱',
+        phaseLabel: 'فاز ۱ (پایلوت)',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'یادگیری ماشین',
+        risk: 'پایین',
+        riskCode: 'پایین (نظارت C)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-1 (نقشه‌ی پایه)، L2-1 (سنجش محیطی)',
+        tools: 'LoRaWAN, FROST (SensorThings), scikit-learn, GeoPandas',
+        problem: 'نبود داده‌ی مکانی-زمانی دقیق از آلودگی هوا و صوت برای سیاست‌گذاری و پیشنهاد هدایت ترافیک.',
+        note: 'بالاترین شاخص آمادگی (۶ از ۶) و نقطه‌ی شروع پایلوت؛ حسگر صوتی صرفاً تراز صدا را ثبت می‌کند (بدون ضبط صوت)؛ ممیزی پوشش عادلانه‌ی محلات کم‌درآمد الزامی است.'
+      },
+      {
+        code: 'م۳',
+        title: 'پیش‌بینی و بهینه‌سازی مصرف انرژی',
+        branch: 'برنامه‌ریزی',
+        dim: 'اقتصادی (زیست‌محیطی)',
+        readiness: 5,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'یادگیری ماشین',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L2-1 (هواشناسی)، L2-2 (کنتور و شبکه‌ی انرژی)',
+        tools: 'scikit-learn (پیشرفته: LSTM و یادگیری فدرال)',
+        problem: 'ناهمخوانی زمان و مکان تولید انرژی با الگوی مصرف و هدررفت سرمایه‌گذاری زیرساختی.',
+        note: 'تنها خدمت اقتصادی قابل اجرا تا پایان فاز ۲؛ برای حفظ حریم خصوصی صرفاً از داده‌ی تجمیعی و ناشناس (حداقل ۱۰ خانوار در هر سلول) استفاده می‌شود.'
+      },
+      {
+        code: 'م۴',
+        title: 'تحلیل و پیش‌بینی تحرک و ترافیک',
+        branch: 'برنامه‌ریزی',
+        dim: 'کالبدی (اقتصادی)',
+        readiness: 4,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف (نحو فضا) ← فاز ۳ (زنده)',
+        loc: 'نیازمند بومی‌سازی (زیاد)',
+        method: 'تحلیل کلاسیک',
+        risk: 'پایین',
+        riskCode: 'پایین (فاز ۲) ← متوسط (فاز ۳)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-1 (شبکه‌ی معابر)، L3-1 (ترافیک)، L3-4 (جمعیت)',
+        tools: 'depthmapX, QGIS (پیشرفته: SUMO, GNN)',
+        problem: 'تصمیم‌گیری درباره‌ی اصلاح شبکه‌ی معابر و حمل‌ونقل بدون پیش‌بینی جریان حرکت پیاده و سواره.',
+        note: 'شروع هوشمندانه با تحلیل «نحو فضا» که مستقل از داده‌ی سازمان‌های دیگر است؛ در فاز ۳ شمارش ترافیک صرفاً تجمیعی و در لبه انجام می‌شود (بدون ردیابی فردی).'
+      },
+      {
+        code: 'م۵',
+        title: 'مدیریت پیش‌بینانه‌ی دارایی و زیرساخت',
+        branch: 'برنامه‌ریزی',
+        dim: 'کالبدی (اقتصادی)',
+        readiness: 5,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف',
+        loc: 'قابل انتقال مستقیم (مقیاس میزبان)',
+        method: 'ترکیبی',
+        risk: 'پایین',
+        riskCode: 'پایین (نظارت C)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-3 (مدل BIM/IFC)، L2-4 (تجهیزات BMS)، L3-2 (گزارش کاربر)',
+        tools: 'Python (الگوریتم CUSUM)، ابزار متن‌باز IFC، فرم QR',
+        problem: 'هزینه‌ی سنگین نگهداری تأسیسات و تأخیر در تعمیرات به دلیل نبود اولویت‌بندی پیش‌بینانه.',
+        note: 'آغاز در مقیاس ساختمان‌های نهاد میزبان؛ پایگاه ابری خارجی مرجع (AWS DynamoDB) با PostgreSQL/PostGIS داخلی جایگزین شده است.'
+      },
+      {
+        code: 'ب-۵',
+        title: 'پیش‌بینی تغییر کاربری و رشد شهری',
+        branch: 'برنامه‌ریزی',
+        dim: 'کالبدی (اقتصادی، محیطی)',
+        readiness: 4,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'ترکیبی',
+        risk: 'پایین',
+        riskCode: 'پایین (نظارت C)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-1، L1-4 (کاربری و مجوز)، L1-6 (سنجش از دور)، L3-4',
+        tools: 'اتوماتای سلولی در پایتون، GDAL، QGIS',
+        problem: 'ناتوانی در پیش‌بینی گسترش فضایی شهر، هدایت بازار زمین و مهار پراکنده‌رویی پیش از وقوع.',
+        note: 'ترکیب تصاویر ماهواره‌ای باز با لایه‌ی کاربری زمین شهرداری (نیازمند توافق در فاز ۲-ب).'
+      },
+      {
+        code: 'ب-۶',
+        title: 'تحلیل دسترس‌پذیری و عدالت فضایی',
+        branch: 'برنامه‌ریزی',
+        dim: 'اجتماعی',
+        readiness: 4,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'تحلیل کلاسیک',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-1 (شبکه‌ی معابر)، L3-2 (تجربه‌ی کیفی)، L3-4 (جمعیت)',
+        tools: 'ur-scape, PySAL (خوشه‌بندی SKATER), QGIS',
+        problem: 'توزیع نابرابر خدمات شهری و دشواری دسترسی گروه‌های آسیب‌پذیر مانند سالمندان و ناتوانی در مرئی‌کردن این نابرابری.',
+        note: 'پرکننده‌ی خلأ اجتماعی شاخه‌ی برنامه‌ریزی و هم‌راستا با هدف عدالت اجتماعی سند ملی؛ ترکیب تحلیل شبکه با داده‌ی کیفی موانع کالبدی.'
+      },
+      {
+        code: 'ب-۷',
+        title: 'پیش‌بینی مخاطرات اقلیمی (سیلاب و گرما)',
+        branch: 'برنامه‌ریزی',
+        dim: 'زیست‌محیطی',
+        readiness: 3,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب (نقشه‌ی خطر) ← فاز ۳ (هشدار)',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'ترکیبی',
+        risk: 'پایین',
+        riskCode: 'پایین (فاز ۲) ← متوسط (فاز ۳)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-2 (مدل ارتفاع)، L1-6 (دمای سطح)، L2-3 (هیدرولوژی)',
+        tools: 'QGIS، همپوشانی مکانی و پایتون (پیشرفته: GNN و شبکه‌ی بیزی)',
+        problem: 'خسارت سنگین به زیرساخت‌ها در اثر سیلاب ناگهانی و تشدید جزیره‌ی حرارتی در پهنه‌های بحرانی.',
+        note: 'گام اول مبتنی بر داده‌ی تاریخی و سنجش از دور؛ پهنه‌های بحرانی شناسایی‌شده مستقیماً به خدمت م۲ می‌روند تا مداخله‌ی طراحی آزمون شود.'
+      },
+      {
+        code: 'ب-۸',
+        title: 'ارزش‌گذاری خودکار املاک',
+        branch: 'برنامه‌ریزی',
+        dim: 'اقتصادی',
+        readiness: 3,
+        phase: 'فاز ۳',
+        phaseLabel: 'فاز ۳ (دروازه‌بسته)',
+        loc: 'فاقد زمینه‌ی فعلی',
+        method: 'یادگیری ماشین',
+        risk: 'بالا',
+        riskCode: 'بالا (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی برنامه‌ریزی شهری',
+        data: 'L1-5 (کاداستر و معاملات ملکی)، L3-3 (نمای خیابان)، L3-4',
+        tools: 'scikit-learn (رگرسیون هدونیک + استخراج ویژگی بصری)',
+        problem: 'هزینه‌بر و ناکارآمد بودن ممیزی سنتی املاک و نبود کیفیت بصری محیط در مدل‌های قیمت‌گذاری.',
+        note: 'به دلیل نبود زیست‌بوم داده‌ی باز مبادلات ملکی (L1-5) در کشور، بدون حذف از سبد، به فاز ۳ موکول و مشروط به تأیید حقوقی شده است.'
+      },
+      {
+        code: 'م۲',
+        title: 'شبیه‌سازی اقلیم خرد (باد و آلاینده)',
+        branch: 'طراحی',
+        dim: 'زیست‌محیطی (کالبدی)',
+        readiness: 4,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب',
+        loc: 'قابل انتقال مستقیم',
+        method: 'تحلیل کلاسیک',
+        risk: 'پایین',
+        riskCode: 'پایین (نظارت C)',
+        owner: 'بازوی طراحی شهری',
+        data: 'L1-1، L1-2 (مدل سه‌بعدی)، L1-3، L2-1 (هواشناسی)',
+        tools: 'OpenFOAM (CFD)، OpenCOVER (پیشرفته: مدل جایگزین یادگیرنده)',
+        problem: 'ارزیابی میکروکلیمای باد، ذرات و آسایش حرارتی در طرح‌های توسعه‌ی خرد که با ابزار ایستای دوبعدی ممکن نیست.',
+        note: 'به دلیل نیاز به پردازش سنگین، به جای خرید ابررایانه در آزمایشگاه، روی زیرساخت پردازش اشتراکی ملی یا شریک دانشگاهی (P2) اجرا می‌شود.'
+      },
+      {
+        code: 'م۸',
+        title: 'طراحی زاینده‌ی چیدمان محله',
+        branch: 'طراحی',
+        dim: 'کالبدی (اجتماعی و محیطی فرعی)',
+        readiness: 3,
+        phase: 'فاز ۲-ب',
+        phaseLabel: 'فاز ۲-ب (ANN) ← فاز ۳ (یادگیری تقویتی)',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'یادگیری ماشین',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی طراحی شهری',
+        data: 'L1-1، L1-4 (کاربری)، L3-1 (شدت ترافیک)، L3-4',
+        tools: 'PyTorch, GeoPandas, OpenStreetMap (پیشرفته: GNN/PPO, cGAN)',
+        problem: 'محدودیت شناختی طراح انسانی در سنجش هم‌زمان ده‌ها متغیر کاربری، دسترسی، فرم شهری و پوشش سبز.',
+        note: 'خروجی صرفاً «گزینه‌ی مرجع» است نه تصمیم نهایی؛ مدل حتماً روی بافت شهری ایران آموزش می‌بیند و از نظر بازتولید نابرابری بافت موجود ممیزی می‌شود.'
+      },
+      {
+        code: 'ط-۳',
+        title: 'ادراک فضا با بینایی ماشین (ایمنی درک‌شده)',
+        branch: 'طراحی',
+        dim: 'اجتماعی (کالبدی)',
+        readiness: 5,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'یادگیری ماشین',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی طراحی شهری',
+        data: 'L3-2 (مقایسه‌ی زوجی داوران)، L3-3 (تصاویر سطح خیابان)',
+        tools: 'TrueSkill و v-SVR در پایتون (پیشرفته: CNN با PyTorch)',
+        problem: 'نبود امکان سنجش کمی و ریزمقیاس ایمنی درک‌شده توسط شهروندان در کل شبکه‌ی خیابان‌ها با پیمایش دستی.',
+        note: 'داوران حتماً محلی‌اند (از راه م۱۰)؛ چهره و پلاک در ورودی محرمانه‌سازی می‌شود؛ خروجی باید به عنوان «ابزار تشخیص مسئله» تفسیر شود نه «رتبه‌بندی محلات».'
+      },
+      {
+        code: 'GVI',
+        title: 'سنجش سبزینگی پیاده (نمایه منظر سبز)',
+        branch: 'طراحی',
+        dim: 'زیست‌محیطی',
+        readiness: 5,
+        phase: 'فاز ۱',
+        phaseLabel: 'فاز ۱ (پایلوت)',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'ترکیبی',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی طراحی شهری',
+        data: 'L1-1 (شبکه‌ی معابر)، L3-3 (تصاویر پانورامای خیابان)',
+        tools: 'OpenCV (تقطیع رنگی HSV)، GeoPandas (پیشرفته: تقطیع معنایی)',
+        problem: 'سنجش ماهواره‌ای فقط تاج درختان را از بالا می‌بیند، نه سبزینگی واقعی تجربه‌شده از دید عابر پیاده.',
+        note: 'کم‌ریسک‌ترین نماینده‌ی شاخه‌ی طراحی در فاز ۱؛ خط لوله‌ی واحد تصویربرداری و محرمانه‌سازی در منبع را برای خدمات فاز ۲ آماده می‌کند.'
+      },
+      {
+        code: 'ط-۵',
+        title: 'سنجش کیفیت کالبدی پیاده‌مداری',
+        branch: 'طراحی',
+        dim: 'کالبدی',
+        readiness: 5,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'یادگیری ماشین',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'بازوی طراحی شهری',
+        data: 'L3-3 (تصاویر سطح خیابان از خط لوله‌ی GVI)',
+        tools: 'OpenCV, scikit-learn (ماشین بردار پشتیبان SVM؛ پیشرفته: CNN)',
+        problem: 'شاخص‌های رایج مثل Walk Score فقط فاصله به مقصد را می‌سنجند و کیفیت مسیر پیاده (روشنایی، جدول، مانع) را نمی‌بینند.',
+        note: 'بدون پرداخت هزینه‌ی مجدد داده، از همان خط لوله‌ی واحد تصاویر سطح خیابان GVI تغذیه می‌شود.'
+      },
+      {
+        code: 'م۶',
+        title: 'پلتفرم داده‌ی یکپارچه و محیط آزمون',
+        branch: 'مشترک',
+        dim: 'زیرساختی (همه‌ی ابعاد)',
+        readiness: 3,
+        phase: 'فاز ۱',
+        phaseLabel: 'فاز ۱ (حداقلی) ← فاز ۲ (گسترش)',
+        loc: 'نیازمند بومی‌سازی (زیاد)',
+        method: 'پلتفرمی',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'واحد داده',
+        data: 'پذیرنده‌ی همه‌ی ۱۶ نوع داده در سه لایه',
+        tools: 'PostgreSQL/PostGIS, FROST, IAM, ذخیره‌ساز شیء (فاز ۳: IDS، گراف دانش)',
+        problem: 'سیلوهای داده‌ی پراکنده، نبود زبان مشترک بین سازمان‌ها و نبود محیط امن برای آزمون مداخله پیش از تعمیم.',
+        note: 'با وجود شاخص ۳، به دلیل «استثنای وابستگی» در فاز ۱ با هسته‌ی حداقلی راه‌اندازی می‌شود؛ منطبق با کارکرد «محیط آزمون تنظیم‌گری (Sandbox)» در سند ملی.'
+      },
+      {
+        code: 'م۷-الف',
+        title: 'همزاد دیجیتال مقیاس محدود (و سناریوسازی)',
+        branch: 'مشترک',
+        dim: 'کالبدی (اجتماعی)',
+        readiness: 4,
+        phase: 'فاز ۱',
+        phaseLabel: 'فاز ۱ (ایستا) ← فاز ۲ (نیمه‌بلادرنگ)',
+        loc: 'نیازمند بومی‌سازی (متوسط)',
+        method: 'تحلیل کلاسیک',
+        risk: 'پایین',
+        riskCode: 'پایین (نظارت C)',
+        owner: 'واحد همزاد و بصری‌سازی',
+        data: 'L1-1، L1-2، L1-3 + خروجی سایر خدمات',
+        tools: '3DCityDB, CesiumJS, QGIS (فاز ۲-ب: OpenCOVER؛ فاز ۳: CityScope)',
+        problem: 'ناتوانی در سنجش پیامد مداخله پیش از صرف بودجه و نامفهوم‌بودن جداول فنی برای مدیران و شهروندان.',
+        note: 'حلقه‌ی اصلی اتصال کلان به خرد و بستر اجرای سناریوهای «چه می‌شود اگر»؛ در فاز ۱ کاملاً وب‌محور و بدون نیاز به سخت‌افزار VR.'
+      },
+      {
+        code: 'م۷-ب',
+        title: 'همزاد بلادرنگ شهری (اتصال دوطرفه)',
+        branch: 'مشترک',
+        dim: 'کالبدی',
+        readiness: 3,
+        phase: 'فاز ۳',
+        phaseLabel: 'فاز ۳ (دروازه‌بسته)',
+        loc: 'فاقد زمینه‌ی فعلی',
+        method: 'تحلیل کلاسیک',
+        risk: 'بالا',
+        riskCode: 'بالا (دروازه‌ی اخلاقی G)',
+        owner: 'واحد همزاد و بصری‌سازی',
+        data: 'جریان بلادرنگ چندسازمانی (L1-7، L2-1..4، L3-1)',
+        tools: 'AgentTorch، گراف دانش، کانکتورهای IDS، یادگیری فدرال',
+        problem: 'نبود آگاهی لحظه‌ای از وضعیت کلان‌شهر و اثر آبشاری خرابی یک زیرساخت بر سایر شبکه‌ها.',
+        note: 'وابسته به استقرار نهاد فرانهادی تبادل داده در کشور؛ حتی در فاز ۳ کارکرد اعمال خودکار فیزیکی (اجرا) عمداً غیرفعال نگه داشته می‌شود.'
+      },
+      {
+        code: 'م۹',
+        title: 'تحلیل داده‌ی مشارکتی شهروندان',
+        branch: 'مشترک',
+        dim: 'اجتماعی (کالبدی)',
+        readiness: 5,
+        phase: 'فاز ۱',
+        phaseLabel: 'فاز ۱ (پایلوت)',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'تحلیل کلاسیک',
+        risk: 'بالا',
+        riskCode: 'بالا (تأیید الزامی اخلاق G)',
+        owner: 'واحد مشارکت و آزمایشگاه زنده',
+        data: 'L1-1، L3-2 (داده‌ی مکانی داوطلبانه VGI و تجربه‌ی کیفی)',
+        tools: 'اپ/فرم مشارکتی بومی، QGIS، آمار مکانی (پیشرفته: پردازش متن فارسی)',
+        problem: 'غیبت داده‌ی کیفی و تجربه‌ی زیسته‌ی شهروندان در تحلیل‌های عددی و نادیده‌ماندن گروه‌های کم‌صدا.',
+        note: 'واحد اخلاق باید پیش از فعال‌سازی آن در فاز ۱ تشکیل شود؛ رضایت‌گیری آگاهانه الزامی است و پایش رفتار فردی به‌طور کامل حذف شده است.'
+      },
+      {
+        code: 'م۱۰',
+        title: 'بستر مشارکت شهروندی و روایت‌گری داده',
+        branch: 'مشترک',
+        dim: 'اجتماعی',
+        readiness: 5,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'پلتفرمی',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'واحد مشارکت و آزمایشگاه زنده',
+        data: 'L1-1، L3-2 (ایده‌ها، لایه‌های مکانی و متن توصیفی)',
+        tools: 'وب‌اپ بومی مشارکت و روایت‌گری (جایگزین ابزارهای ابری خارجی)',
+        problem: 'فاصله‌ی ارتباطی میان شهروند و مدیریت شهری و بروز «خستگی مدنی» هنگام بی‌بازخورد ماندن مشارکت.',
+        note: 'پس از تولید نخستین خروجی‌های فاز ۱ (م۱ و GVI) فعال می‌شود تا کانال دوسویه‌ی بازگرداندن نتایج ملموس به محله برقرار گردد.'
+      },
+      {
+        code: 'د-۱',
+        title: 'داشبورد تصمیم‌یار یکپارچه',
+        branch: 'مشترک',
+        dim: 'همه‌ی ابعاد',
+        readiness: 5,
+        phase: 'فاز ۲-الف',
+        phaseLabel: 'فاز ۲-الف',
+        loc: 'نیازمند بومی‌سازی (کم)',
+        method: 'پلتفرمی',
+        risk: 'متوسط',
+        riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+        owner: 'واحد همزاد و بصری‌سازی',
+        data: 'L1-1 + خروجی و شاخص‌های عملکرد سایر خدمات',
+        tools: 'داشبورد وب متن‌باز بومی (پشتیبانی کامل فارسی، تقویم جلالی و نمایش عدم‌قطعیت)',
+        problem: 'پراکندگی خروجی خدمات و دشواری تصمیم‌گیری مدیر شهری از روی داده‌های خام و نامتجانس.',
+        note: 'مقایسه‌ی کنارهمِ پیامد سناریوها همراه با بازه‌ی خطا و توضیح‌پذیری مدل؛ پیشگیری از تفسیر رتبه‌بندی‌گونه‌ی ناعادلانه از محلات.'
+      }
+    ];
+
+    // =========================================================================
+    // ۳. داده‌های گردش کار ۸ مرحله‌ای و ۴ دروازه (تب ۳ - بخش الف)
+    // =========================================================================
+    const WORKFLOW_STEPS = [
+      {
+        num: '۱',
+        title: 'دریافت مسئله و تریاژ ۴گانه',
+        lead: 'واحد مالک خدمت (ثبت و هماهنگی: هسته‌ی اجرایی)',
+        input: 'درخواست شهرداری، یافته‌ی پایش داخلی (مثلاً م۱) یا بازخورد شهروند (م۱۰)',
+        output: 'شناسه‌ی پرونده، برگه‌ی مسئله (مسئله، تصمیم، تصمیم‌گیر، مهلت) و مسیر تریاژ',
+        gate: 'بدون دروازه‌ی رسمی؛ غربال اخلاقی اولیه (رد فوری موارد ممنوع مانند رخ‌نگاری یا اجرای فیزیکی)',
+        municipalityRole: 'طرح مسئله‌ی واقعی و مشخص‌کردن تصمیم رسمی که خروجی باید از آن پشتیبانی کند.',
+        extra: 'مسیرهای تریاژ: الف) اجرای خدمت موجود | ب) زنجیره‌ی چندخدمتی | ج) نامزد جدید (تصمیم کمیته) | د) خارج از دامنه و رد مکتوب.',
+        hasGateAfter: false
+      },
+      {
+        num: '۲',
+        title: 'تعریف دامنه و سطح ریسک',
+        lead: 'واحد مالک خدمت (با مشاوره‌ی اخلاق، حقوقی و شهرداری)',
+        input: 'برگه‌ی مسئله و شناسنامه‌ی ۱۵ فیلدی خدمت',
+        output: 'قرارداد دامنه (پهنه، خدمت، نسخه‌ی الگوریتم، کد داده‌های L، سطح ریسک، شاخص‌ها)',
+        gate: 'دروازه‌ی ۱ (پذیرش دامنه): بررسی نبود مانع بنیادی (✕)، تأمین داده، و «تأیید اخلاقی نخست» پیش از گردآوری داده‌ی ریسک بالا (مثل م۹).',
+        municipalityRole: 'تأیید پهنه‌ی هدف و توافق داده‌ی اشتراکی لازم.',
+        extra: 'تأیید اخلاقی پیش از گردآوری داده مانع هدررفت هزینه و نقض حریم در مرحله‌ی بعد می‌شود.',
+        hasGateAfter: true,
+        gateLabel: 'دروازه‌ی ۱: پذیرش دامنه + تأیید اخلاقی ۱'
+      },
+      {
+        num: '۳',
+        title: 'گردآوری و پاک‌سازی داده',
+        lead: 'واحد داده (با مشارکت واحد مشارکت برای داده‌ی کیفی)',
+        input: 'قرارداد دامنه',
+        output: 'مجموعه‌داده‌ی طبقه‌بندی‌شده (باز/اشتراکی/حساس)، گزارش کیفیت و پوشش فضایی',
+        gate: 'دروازه‌ی ۲ (کیفیت داده): ثبت طبقه و مجوز، فراداده‌ی کامل، محرمانه‌سازی در منبع (چهره و پلاک) و ممیزی پوشش فضایی (تأیید داده‌بان + اخلاق برای داده‌ی حساس).',
+        municipalityRole: 'تحویل داده‌ی اشتراکی طبق تفاهم‌نامه و تسهیل مجوز نصب حسگر یا تصویربرداری.',
+        extra: 'محرمانه‌سازی در دستگاه ثبت یا بلافاصله در ورودی انجام می‌شود تا تصویر خام وارد ناحیه‌ی عمومی نشود.',
+        hasGateAfter: true,
+        gateLabel: 'دروازه‌ی ۲: کیفیت و پوشش داده'
+      },
+      {
+        num: '۴',
+        title: 'مدل‌سازی و اعتبارسنجی فنی',
+        lead: 'هسته‌ی تحلیل و هوش مصنوعی (تفسیر: واحد مالک)',
+        input: 'داده‌ی پاک و پایگاه مدل',
+        output: 'مدل نسخه‌دار، گزارش اعتبارسنجی مکانی، بازه‌ی عدم‌قطعیت و گزارش ممیزی سوگیری',
+        gate: 'دروازه‌ی ۳ (پذیرش مدل): برتری معنادار نسبت به مدل پایه، اعتبارسنجی مکانی (حذف پهنه‌ی کامل در آزمون، آستانه‌ی اولیه‌ی ۸۰٪)، ثبت عدم‌قطعیت و توضیح‌پذیری.',
+        municipalityRole: 'در این مرحله فنی دخالت اجرایی ندارد تا استقلال علمی ارزیابی حفظ شود.',
+        extra: 'اگر مدل پیچیده‌ی یادگیری ماشین نسبت به مدل ساده‌ی کلاسیک ارزش افزوده نشان ندهد، مدل ساده حفظ می‌شود.',
+        hasGateAfter: true,
+        gateLabel: 'دروازه‌ی ۳: پذیرش فنی مدل'
+      },
+      {
+        num: '۵',
+        title: 'سناریوسازی و مرور مقیاس‌گذر',
+        lead: 'واحد همزاد و بصری‌سازی (با دو بازوی برنامه‌ریزی و طراحی)',
+        input: 'مدل پذیرفته‌شده، مدل سه‌بعدی پهنه و خروجی سایر خدمات',
+        output: 'مجموعه‌ی سناریوهای «چه می‌شود اگر» همراه با شاخص‌های پیامد هر گزینه',
+        gate: 'بدون دروازه‌ی رسمی؛ اما در پرونده‌های دو‌مقیاسی، برگزاری نشست مشترک «مرور مقیاس‌گذر» الزامی است.',
+        municipalityRole: 'ارائه‌ی گزینه‌های واقعی سیاست‌گذاری یا پروژه‌های مدنظر برای آزمون مجازی پیش از هزینه.',
+        extra: 'قلب همگرایی سازمانی: دو بازوی برنامه‌ریزی و طراحی کنار هم اثر طرح خرد را بر شاخص کلان می‌سنجند.',
+        hasGateAfter: false
+      },
+      {
+        num: '۶',
+        title: 'اعتبارسنجی با ذی‌نفعان',
+        lead: 'واحد مالک خدمت (همراه با واحد مشارکت و همزاد)',
+        input: 'سناریوها و تجسم سه‌بعدی/بصری',
+        output: 'صورت‌جلسه‌ی کارگاه، ثبت شفاف اختلاف‌نظرها و نسخه‌ی اصلاح‌شده‌ی گزینه‌ها',
+        gate: 'دروازه‌ی ۴ (اخلاق و پذیرش نهایی): تأیید فهم‌پذیری توسط ذی‌نفعان، ثبت بیانیه‌ی «انسان در حلقه»، بازبینی بازشناسی‌پذیری و «تأیید اخلاقی دوم» پیش از انتشار (با حق توقف فوری واحد اخلاق).',
+        municipalityRole: 'حضور کارشناسان و مدیران شهرداری در کارگاه برای راستی‌آزمایی اجرایی و انطباق با ضوابط.',
+        extra: 'اختلاف‌نظر میان ذی‌نفعان پنهان نمی‌شود بلکه به عنوان بخشی از شواهد تصمیم در پرونده ثبت می‌گردد.',
+        hasGateAfter: true,
+        gateLabel: 'دروازه‌ی ۴: اخلاق و پذیرش نهایی'
+      },
+      {
+        num: '۷',
+        title: 'خروجی تصمیم‌یار (تحویل پیشنهاد)',
+        lead: 'واحد مالک خدمت (داشبورد: واحد همزاد)',
+        input: 'سناریوهای تأییدشده در دروازه‌ی ۴',
+        output: 'گزارش نسخه‌دار، داشبورد تصمیم‌یار با بازه‌ی عدم‌قطعیت و ثبت تصمیم رسمی شهرداری',
+        gate: 'حق بازبینی شهرداری پیش از انتشار عمومی (مطابق تفاهم‌نامه‌ی پایلوت)',
+        municipalityRole: 'تصمیم‌گیر نهایی و مجری مطلق مداخله‌ی فیزیکی (آزمایشگاه هیچ اقدام اجرایی انجام نمی‌دهد).',
+        extra: 'همه‌ی خروجی‌ها با برچسب صریح «پیشنهاد» تحویل می‌شوند تا پیشنهاد به حکم تبدیل نشود.',
+        hasGateAfter: false
+      },
+      {
+        num: '۸',
+        title: 'پایش پس از اقدام و بازخورد',
+        lead: 'واحد مالک خدمت (با واحد داده، تحلیل و مشارکت)',
+        input: 'تصمیم یا اقدام اجراشده‌ی شهرداری + جریان پایش مجدد',
+        output: 'گزارش پایش اثر (پیش و پس)، تصمیم بازآموزی یا بستن پرونده، ثبت دانش در مخزن',
+        gate: 'در صورت اقدام‌نکردن شهرداری، پرونده با وضعیت شفاف «بدون اقدام» و دلیل آن ثبت می‌شود.',
+        municipalityRole: 'اطلاع‌رسانی زمان اجرای مداخله برای سنجش اثر واقعی و تداوم پایش.',
+        extra: 'حلقه‌ی سایبری-فیزیکی صرفاً از طریق اقدام شهرداری و پایش مجدد آزمایشگاه بسته می‌شود (۶ حلقه‌ی بازخورد).',
+        hasGateAfter: false
+      }
+    ];
+
+    // =========================================================================
+    // ۴. داده‌های سناریوی عملی کلان به خرد (تب ۳ - بخش ب)
+    // =========================================================================
+    const SCENARIO_STAGES = [
+      {
+        step: 'گام ۱',
+        tag: 'مقیاس کلان | برنامه‌ریزی',
+        service: 'م۱ (پایش محیط) ← م۶ (پلتفرم داده)',
+        title: 'شناسایی پهنه‌های بحرانی آلودگی هوا و صوت',
+        desc: 'حسگرهای کم‌هزینه‌ی LoRaWAN در پهنه‌ی پایلوت، غلظت آلاینده و تراز صوت را برداشت کرده، پس از واسنجی با ایستگاه مرجع و ممیزی پوشش عادلانه، نقشه‌ی پهنه‌های اولویت‌دار را وارد مخزن یکپارچه‌ی م۶ می‌کنند.',
+        flow: 'خروجی کلان: شناسه‌ی پهنه‌ها و بلوک‌های بحرانی با برچسب عدم‌قطعیت',
+        color: 'emerald'
+      },
+      {
+        step: 'گام ۲',
+        tag: 'لایه‌ی مشترک | اتصال دو شاخه',
+        service: 'م۶ + بازوی طراحی (مرور مقیاس‌گذر)',
+        title: 'تبدیل یافته‌ی کلان به قید طراحی محله',
+        desc: 'به جای ارسال گزارش متنی مجزا، لایه‌ی پهنه‌های پرآلودگی با شناسه‌ی یکتای قطعه و معبر از م۶ خوانده شده و در نشست مشترک «مرور مقیاس‌گذر» به عنوان قید طراحی (ضرورت فضای باز، سبز و تعدیل توده در سلول‌های مجاور) وارد مدل م۸ می‌شود.',
+        flow: 'قاعده‌ی اتصال: برنامه‌ریزی شرایط مرزی و قید می‌دهد، نه طرح قطعی',
+        color: 'teal'
+      },
+      {
+        step: 'گام ۳',
+        tag: 'مقیاس خرد | طراحی زاینده و شبیه‌سازی',
+        service: 'م۸ (طراحی زاینده) + م۲ (اقلیم خرد) + م۷-الف (همزاد)',
+        title: 'تولید گزینه‌های چیدمان و آزمون باد و آلاینده پیش از ساخت',
+        desc: 'شبکه‌ی عصبی همسایگی م۸ (آموزش‌دیده روی بافت شهری ایران) چندین گزینه‌ی مرجع چیدمان کاربری و فرم تولید می‌کند. اثر جریان باد و تهویه‌ی آلاینده‌ی گزینه‌های برتر در م۲ (OpenFOAM) سنجیده شده و روی همزاد سه‌بعدی م۷-الف تجسم می‌یابد.',
+        flow: 'خروجی خرد: بسته‌ی گزینه‌های مرجع همراه با اثر اقلیمی و شاخص دسترسی',
+        color: 'purple'
+      },
+      {
+        step: 'گام ۴',
+        tag: 'لایه‌ی مشارکتی | مشروعیت مدنی',
+        service: 'م۹ (داده‌ی مشارکتی) + م۱۰ (بستر مشارکت)',
+        title: 'دریافت بازخورد ساکنان محله و تبدیل به قید اصلاحی',
+        desc: 'گزینه‌های سه‌بعدی در کارگاه هم‌آفرینی با کارشناسان شهرداری و نمایندگان محله نمایش داده می‌شوند. نقاط ناایمن، نیازهای روزمره و دیدگاه ساکنان از طریق م۹ و م۱۰ جمع‌آوری و به عنوان قید تعدیل طرح و ملاحظات اخلاقی (دروازه‌ی ۴) اعمال می‌شوند.',
+        flow: 'پاسخ به خستگی مدنی: شهروند اثر مستقیم نظر خود را در اصلاح گزینه می‌بیند',
+        color: 'amber'
+      },
+      {
+        step: 'گام ۵',
+        tag: 'تصمیم مدیریت شهری | انسان در حلقه',
+        service: 'داشبورد تصمیم‌یار ← شهردار / شورای تصمیم‌گیر',
+        title: 'مقایسه‌ی شفاف گزینه‌ها و تصمیم نهایی توسط شهرداری',
+        desc: 'داشبورد تصمیم‌یار پیامد هر گزینه را روی شاخص‌های کلان (کاهش مواجهه با آلودگی، دسترسی پیاده، سرانه‌ی سبز) کنار هم همراه با بازه‌ی خطا نمایش می‌دهد. تصمیم نهایی و اجرای فیزیکی کاملاً در اختیار شهرداری می‌ماند و پس از اجرا، م۱ اثر واقعی را مجدداً پایش می‌کند.',
+        flow: 'نتیجه‌ی مدیریتی: کاهش ریسک هزینه‌زایی عمرانی پیش از کلنگ‌زنی',
+        color: 'navy'
+      }
+    ];
+
+    // =========================================================================
+    // ۵. داده‌های واحدهای سازمانی (تب ۴)
+    // =========================================================================
+    const ORG_UNITS = {
+      steering: {
+        name: 'کمیته‌ی راهبری (لایه حاکمیتی)',
+        reportTo: 'نهادهای شریک (دانشگاه، شهرداری، صنعت، جامعه مدنی + ناظر سازمان ملی)',
+        mission: 'سیاست‌گذاری کلان آزمایشگاه، انتخاب پهنه‌ی پایلوت، تصویب خدمات، نظارت بر مدل مالی و اتصال به ره‌نگاشت ملی هوش مصنوعی.',
+        roles: 'نمایندگان ارشد ۴ رکن مارپیچ چهارگانه با حق رأی + ناظر ملی',
+        owned: 'تصمیم‌گیر نهایی درباره‌ی پهنه‌ی پایلوت، گسترش خدمات و ورود شریک جدید',
+        staffing: 'فاز ۱: کمیته‌ی کوچک (۴ نماینده + ناظر) | فاز ۲: تکمیل با صنعت و مدنی با حق رأی | فاز ۳: هیئت شبکه‌ی آزمایشگاهی'
+      },
+      experts: {
+        name: 'پنل خبرگان / هیئت علمی مشورتی',
+        reportTo: 'کمیته‌ی راهبری',
+        mission: 'اعتبارسنجی علمی الگو، تعیین آستانه‌های عددی (مانند دقت اولیه‌ی ۸۰٪ و سهم ۳۰٪ غیرگرنتی)، و رصد سالانه‌ی فناوری و سیاست.',
+        roles: 'خبرگان دانشگاهی، شهرسازی، هوش مصنوعی، حقوق فناوری و مدیریت شهری',
+        owned: 'نقش مشورتی و داوری مستقل (بدون درگیری اجرایی)',
+        staffing: 'جلسات فصلی و بازبینی سالانه‌ی شناسنامه‌ها و پشته‌ی نرم‌افزاری'
+      },
+      ethics: {
+        name: 'واحد ۷: اخلاق و کیفیت (مستقل)',
+        reportTo: 'مستقیماً به کمیته‌ی راهبری (نه مدیر آزمایشگاه)',
+        mission: 'ممیزی مستقل، حفاظت از حقوق شهروندان، ارزیابی اثر بر حریم خصوصی (DPIA)، ممیزی سوگیری سه‌گانه و مدیریت رخداد امنیتی.',
+        roles: 'مسئول اخلاق و حریم خصوصی (اصلی/مستقل)، مشاور حقوقی، عضو بیرونی غیرمجری',
+        owned: 'مالک هیچ خدمتی نیست؛ اما در ۱۲ خدمت دروازه‌ی اجباری (G) و در همه‌ی ۱۹ خدمت «اختیار توقف فوری» دارد.',
+        staffing: 'فاز ۱: ۰.۵ معادل تمام‌وقت (پیش از فعال‌سازی م۹ جذب می‌شود) ← فاز ۲ و ۳: ۱ تمام‌وقت + مشاوران'
+      },
+      exec: {
+        name: 'مدیر آزمایشگاه و هسته‌ی اجرایی',
+        reportTo: 'کمیته‌ی راهبری',
+        mission: 'هماهنگی روزمره، زمان‌بندی فازها و شروط عبور، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایند پایه.',
+        roles: 'مدیر آزمایشگاه، کارشناس اجرایی/مالی/مستندسازی، رابط ثابت شهرداری (سفیر)',
+        owned: 'قاعده‌ی کلیدی: مدیر آزمایشگاه مالک هیچ خدمت فنی نیست و بر واحد اخلاق اختیار اداری ندارد.',
+        staffing: 'فاز ۱: ۱.۵ نفر (+ سفیر شهرداری) ← فاز ۳: ۳ نفر (+ سفیران شهرهای همتا)'
+      },
+      data: {
+        name: 'واحد ۱: واحد داده (موتور مشترک)',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'تأمین، حکمرانی، طبقه‌بندی (باز/اشتراکی/حساس)، کنترل کیفیت ورودی، نگهداری شبکه‌ی حسگر، پشته‌ی فنی و ارتباط با پردازش اشتراکی.',
+        roles: 'داده‌بان، مهندس حسگر و اینترنت اشیا، مدیر پایگاه و زیرساخت، مشاور امنیت اطلاعات',
+        owned: 'مالک م۶ (پلتفرم داده)؛ مجری پشتیبان در ۱۷ از ۱۹ خدمت (گلوگاه اصلی بار آزمایشگاه؛ جانشین داده‌بان الزامی است).',
+        staffing: 'فاز ۱: ۱.۵ نفر ← فاز ۲-الف: ۲.۵ نفر ← فاز ۲-ب و ۳: ۳ نفر'
+      },
+      ai: {
+        name: 'واحد ۲: هسته‌ی تحلیل و هوش مصنوعی (موتور مشترک)',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'انتخاب و آموزش الگوریتم، مقایسه با مدل پایه، اعتبارسنجی مکانی، سنجش عدم‌قطعیت، توضیح‌پذیری، پایش رانش و ثبت نسخه‌ی مدل.',
+        roles: 'دانشمند داده، مهندس یادگیری ماشین، تحلیلگر مکانی (GIS/ژئوانفورماتیک)',
+        owned: 'مالک مستقل خدمت نیست؛ مدل‌های تحلیلی همه‌ی بازوها را می‌سازد (حضور در ۱۵ خدمت).',
+        staffing: 'فاز ۱: ۱ نفر ← فاز ۲-الف و ۲-ب: ۳ نفر ← فاز ۳: ۴ نفر'
+      },
+      planning: {
+        name: 'واحد ۳: بازوی برنامه‌ریزی شهری (مقیاس کلان)',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'تعریف مسائل مقیاس شهر و منطقه، تفسیر خروجی مدل‌ها برای مدیران شهرداری و هماهنگی در نشست‌های مرور مقیاس‌گذر.',
+        roles: 'شهرساز و برنامه‌ریز شهری، مشاور محیط‌زیست شهری، مشاور حمل‌ونقل و انرژی',
+        owned: 'مالک ۸ خدمت: م۱، م۳، م۴، م۵، تغییر کاربری، عدالت فضایی، مخاطرات اقلیمی و ارزش‌گذاری املاک.',
+        staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۲ نفر تمام‌وقت + مشاوران بخشی'
+      },
+      design: {
+        name: 'واحد ۴: بازوی طراحی شهری (مقیاس خرد)',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'تعریف قیود و تابع هدف طراحی، ارزیابی کیفی و تعدیل گزینه‌های طراحی زاینده (م۸) و تفسیر سنجش‌های تصویری در مقیاس بلوک و خیابان.',
+        roles: 'طراح شهری، معمار منظر (مشاور)، کارشناس اقلیم و شبیه‌سازی محیطی (CFD)',
+        owned: 'مالک ۵ خدمت: م۲، م۸، ادراک فضا، سنجش سبزینگی پیاده (GVI) و کیفیت کالبدی پیاده‌مداری.',
+        staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۳ نفر (شامل کارشناس اقلیم با مشارکت دانشگاه)'
+      },
+      twin: {
+        name: 'واحد ۵: واحد همزاد دیجیتال و بصری‌سازی',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'ساخت مدل سه‌بعدی پهنه، تجسم لایه‌های خروجی، مدیریت محیط سناریوهای «چه می‌شود اگر»، توسعه‌ی داشبورد تصمیم‌یار و تجربه‌ی VR.',
+        roles: 'مدل‌ساز سه‌بعدی و GIS، توسعه‌دهنده‌ی داشبورد و وب، طراح تجربه‌ی بصری و VR',
+        owned: 'مالک ۳ خدمت مشترک: م۷-الف (همزاد محدود)، م۷-ب (همزاد بلادرنگ) و داشبورد تصمیم‌یار.',
+        staffing: 'فاز ۱: ۱ نفر ← فاز ۲-الف: ۲ نفر ← فاز ۲-ب: ۳ نفر ← فاز ۳: ۴ نفر'
+      },
+      livinglab: {
+        name: 'واحد ۶: واحد مشارکت و آزمایشگاه زنده',
+        reportTo: 'مدیر آزمایشگاه',
+        mission: 'طراحی و اجرای کارگاه‌های هم‌آفرینی، مدیریت اپ مشارکتی و رضایت‌گیری، راهبری شبکه‌ی داوران محلی و بازگرداندن بازخورد به شهروندان.',
+        roles: 'تسهیل‌گر اجتماعی، تحلیلگر داده‌ی کیفی، رابط محله',
+        owned: 'مالک ۲ خدمت مشترک: م۹ (تحلیل داده‌ی مشارکتی) و م۱۰ (بستر مشارکت و روایت‌گری).',
+        staffing: 'فاز ۱: ۱ نفر (پس از استقرار واحد اخلاق) ← فاز ۲: ۲ نفر ← فاز ۳: ۳ نفر'
+      }
+    };
+
+    // =========================================================================
+    // ۶. داده‌های ماتریس ریسک (تب ۵)
+    // =========================================================================
+    const RISKS_DATA = [
+      {
+        title: 'ایزوله‌ماندن از شهرداری و نبود اثر عملی',
+        category: 'نهادی و مدیریتی',
+        severity: 'بالا',
+        origin: 'مانع ۲ ادبیات؛ فیلتر ف۳ (تمرکزگرایی و سیلوها)',
+        control: 'تفاهم‌نامه‌ی پایلوت نهادی، عضویت رسمی شهرداری در کمیته‌ی راهبری، تعیین «سفیر ثابت» از بدنه‌ی شهرداری و شاخص «تصمیم رسمی دارای استناد».'
+      },
+      {
+        title: 'تغییر مدیران شهری و گسست پروژه',
+        category: 'نهادی و مدیریتی',
+        severity: 'بالا',
+        origin: 'انتصاب سیاسی و جابه‌جایی مدیران در کلان‌شهرها',
+        control: 'انعقاد تفاهم‌نامه‌ی چندساله‌ی نهادی (نه شخصی)، تعیین جانشین برای رابط، مستندسازی فرایند پایه و تعریف مکتوب حق استفاده‌ی پهنه.'
+      },
+      {
+        title: 'تمرکز دانش و سیلوی بین‌سازمانی داده',
+        category: 'نهادی و مدیریتی',
+        severity: 'بالا',
+        origin: 'نگاه قدرت‌محور به داده (آسیب‌شناسی ایران)',
+        control: 'فاز ۱ فقط با یک تفاهم‌نامه و ۶ داده‌ی آماده؛ قرارداد تبادل با حدود شفاف؛ شناسنامه‌ی ۱۵ فیلدی و جانشین الزامی برای داده‌بان.'
+      },
+      {
+        title: 'انحراف نقش آزمایشگاه به «مجری» یا فشار برای دور زدن دروازه‌ها',
+        category: 'حقوقی و اخلاقی',
+        severity: 'متوسط تا بالا',
+        origin: 'تقاضای شتاب‌زده‌ی اجرایی در بستر شهرداری',
+        control: 'قید صریح «پشتیبان تصمیم» در تفاهم‌نامه، حذف کارکرد اجرا از همه‌ی شناسنامه‌ها، و اختیار توقف فوری واحد مستقل اخلاق (گزارش به کمیته).'
+      },
+      {
+        title: 'خستگی مدنی، بی‌اعتمادی و نقض حریم خصوصی',
+        category: 'حقوقی و اخلاقی',
+        severity: 'بالا',
+        origin: 'نگرانی از پایش فردی و بی‌بازخوردی مشارکت',
+        control: 'حذف کامل L3-5 و دوربین مداربسته، محرمانه‌سازی چهره و پلاک در منبع، منع فروش داده‌ی شهروندی، و حلقه‌ی بازخورد م۱۰ به محله.'
+      },
+      {
+        title: 'تحریم، نوسان ارز و دشواری تأمین سخت‌افزار و ابزار',
+        category: 'فنی و تحریم',
+        severity: 'بالا',
+        origin: 'فیلتر ف۴ (محدودیت واردات GPU، حسگر و VR)',
+        control: 'فاز ۱ بدون GPU و VR؛ رده‌بندی استقلال ابزار و آینه‌ی محلی؛ مونتاژ داخلی حسگر + قطعه‌ی یدکی؛ سپردن بار سنگین به P2 ملی و معافیت ماده‌ی ۱۲.'
+      },
+      {
+        title: 'وابستگی به یک گرنت و توقف مالی پس از پایلوت',
+        category: 'مالی',
+        severity: 'بالا',
+        origin: 'مانع ۳ ادبیات (تجربه‌ی ۶ از ۱۰ آزمایشگاه مرجع)',
+        control: 'مدل مالی سه‌لایه (تفکیک هسته‌ی دائمی چندساله از لایه‌ی پروژه‌ای)، بهره‌گیری از صندوق ماده‌ی ۱۱، و شرط گذار سهم ≥ ۳۰٪ غیرگرنتی.'
+      },
+      {
+        title: 'تعارض منافع بخش خصوصی با خیر عمومی و شهروند',
+        category: 'مالی',
+        severity: 'متوسط',
+        origin: 'مشارکت شرکت‌های دانش‌بنیان و تجاری‌سازی',
+        control: 'شفافیت مالکیت فکری از ابتدا در قرارداد، حق رأی واحد اخلاق در تعارض منافع، تحویل خروجی با قالب باز و منع مطلق فروش داده‌ی شهروندی.'
+      }
+    ];
+
+    // =========================================================================
+    // ۷. وضعیت برنامه و توابع تعاملی
+    // =========================================================================
+    let activePhaseId = 'p1';
+    let activeBranch = 'all';
+    let activeWorkflowIdx = 0;
+    let activeScenarioIdx = 0;
+    let activeOrgId = 'ethics';
+    let activeRiskCat = 'all';
+    let chartsInitialized = false;
+    let scalingChartInstance = null;
+    let methodChartInstance = null;
+
+    // نمایش پیام کوتاه غیرمزاحم (جایگزین alert)
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3200);
+    }
+
+    // تمام‌صفحه ارائه
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast('مرورگر در این پنجره اجازه‌ی تمام‌صفحه نداد؛ از کلید F11 استفاده کنید.');
+            });
+          } else {
+            showToast('برای نمای تمام‌صفحه ارائه، کلید F11 را فشار دهید.');
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      } catch (err) {
+        showToast('برای نمای تمام‌صفحه ارائه، کلید F11 را فشار دهید.');
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btnTxt = document.getElementById('fsBtnText');
+      if (btnTxt) {
+        btnTxt.textContent = document.fullscreenElement ? 'خروج از تمام‌صفحه' : 'نمای تمام‌صفحه ارائه';
+      }
+    });
+
+    // جابه‌جایی تب‌ها
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('tab-btn-active');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      if (tabId === 'tab1') {
+        setTimeout(() => {
+          if (scalingChartInstance) scalingChartInstance.resize();
+          if (methodChartInstance) methodChartInstance.resize();
+        }, 60);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // رندر تب ۱: انتخابگر فاز و کارت‌های KPI
+    // -------------------------------------------------------------------------
+    function renderPhaseSelector() {
+      const container = document.getElementById('phaseSelectorGrid');
+      container.innerHTML = PHASES_DATA.map(p => {
+        const isActive = p.id === activePhaseId;
+        return `
+          <button type="button" onclick="selectPhase('${p.id}')"
+            class="text-right rounded-2xl p-3.5 border-2 transition-all ${
+              isActive
+                ? 'border-navy bg-navy text-white shadow-md'
+                : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-navy/40 hover:bg-white'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold">${p.shortTitle}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'}">${p.horizon}</span>
+            </div>
+            <div class="text-[11px] mt-1.5 ${isActive ? 'text-sky-100' : 'text-slate-500'}">${p.services} | ${p.fte}</div>
+          </button>
+        `;
+      }).join('');
+
+      const p = PHASES_DATA.find(x => x.id === activePhaseId);
+      document.getElementById('phaseHorizonBadge').textContent = `افق پیشنهادی: ${p.horizon}`;
+      document.getElementById('kpiServices').textContent = p.services;
+      document.getElementById('kpiServicesSub').textContent = p.servicesSub;
+      document.getElementById('kpiFTE').textContent = p.fte;
+      document.getElementById('kpiFTESub').textContent = p.fteSub;
+      document.getElementById('kpiAgreements').textContent = p.agreements;
+      document.getElementById('kpiAgreementsSub').textContent = p.agreementsSub;
+      document.getElementById('kpiHardware').textContent = p.hardware;
+      document.getElementById('kpiHardwareSub').textContent = p.hardwareSub;
+
+      document.getElementById('phaseAddedServices').innerHTML = p.addedServices.map(s => `
+        <span class="inline-flex items-center rounded-xl bg-white border border-emerald-200 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs">
+          ${s}
+        </span>
+      `).join('');
+
+      document.getElementById('phaseCoreQuestion').textContent = p.coreQuestion;
+      document.getElementById('gateTitle').textContent = p.gateTitle;
+      document.getElementById('phaseGateList').innerHTML = p.gates.map(g => `<li>${g}</li>`).join('');
+    }
+
+    function selectPhase(id) {
+      activePhaseId = id;
+      renderPhaseSelector();
+    }
+
+    // مقداردهی نمودارهای Chart.js
+    function initCharts() {
+      if (chartsInitialized) return;
+      try {
+        Chart.defaults.font.family = "'Vazirmatn', Tahoma, system-ui, sans-serif";
+        Chart.defaults.color = '#334155';
+
+        // نمودار ۱: رشد فازی خدمات و FTE
+        const ctx1 = document.getElementById('scalingChart').getContext('2d');
+        scalingChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: ['فاز ۱ (پایلوت)', 'فاز ۲-الف', 'فاز ۲-ب (تثبیت)', 'فاز ۳ (شبکه‌سازی)'],
+            datasets: [
+              {
+                label: 'تعداد خدمات فعال',
+                data: [5, 11, 17, 19],
+                backgroundColor: 'rgba(21, 128, 61, 0.82)',
+                borderColor: '#15803D',
+                borderWidth: 1,
+                borderRadius: 8,
+                order: 2,
+                yAxisID: 'y'
+              },
+              {
+                label: 'نیروی انسانی (معادل تمام‌وقت FTE)',
+                data: [8.5, 14.5, 19, 23],
+                type: 'line',
+                borderColor: '#1B365D',
+                backgroundColor: '#1B365D',
+                borderWidth: 3,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                tension: 0.3,
+                order: 1,
+                yAxisID: 'y'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                rtl: true,
+                labels: { usePointStyle: true, padding: 16, font: { size: 12, weight: '600' } }
+              },
+              tooltip: {
+                rtl: true,
+                textDirection: 'rtl',
+                backgroundColor: '#1B365D',
+                padding: 10,
+                cornerRadius: 10
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 26,
+                grid: { color: '#E2E8F0' },
+                ticks: { stepSize: 5 }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+
+        // نمودار ۲: تفکیک روش ۱۹ خدمت
+        const ctx2 = document.getElementById('methodChart').getContext('2d');
+        methodChartInstance = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: [
+              'یادگیری ماشین (۶ خدمت)',
+              'تحلیل کلاسیک (۶ خدمت)',
+              'ترکیبی (۴ خدمت)',
+              'پلتفرمی (۳ خدمت)'
+            ],
+            datasets: [{
+              data: [6, 6, 4, 3],
+              backgroundColor: ['#5B21B6', '#0E7490', '#15803D', '#B45309'],
+              borderColor: '#FFFFFF',
+              borderWidth: 3,
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: {
+                position: 'right',
+                rtl: true,
+                labels: {
+                  usePointStyle: true,
+                  boxWidth: 10,
+                  padding: 12,
+                  font: { size: 11.5, weight: '600' }
+                }
+              },
+              tooltip: {
+                rtl: true,
+                textDirection: 'rtl',
+                backgroundColor: '#1B365D',
+                padding: 10,
+                cornerRadius: 10
+              }
+            }
+          }
+        });
+
+        chartsInitialized = true;
+      } catch (e) {
+        console.error('Chart initialization error:', e);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // رندر تب ۲: کاوشگر ۱۹ خدمت و مودال شناسنامه
+    // -------------------------------------------------------------------------
+    function setBranchFilter(branch) {
+      activeBranch = branch;
+      document.querySelectorAll('.branch-pill').forEach(btn => {
+        if (btn.dataset.branch === branch) {
+          btn.className = 'branch-pill bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition shadow-sm';
+        } else {
+          btn.className = 'branch-pill bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition';
+        }
+      });
+      renderServices();
+    }
+
+    function resetServiceFilters() {
+      activeBranch = 'all';
+      document.getElementById('filterPhase').value = 'all';
+      document.getElementById('filterMethod').value = 'all';
+      document.getElementById('filterRisk').value = 'all';
+      document.getElementById('filterSearch').value = '';
+      setBranchFilter('all');
+    }
+
+    function getBranchColors(branch) {
+      if (branch === 'برنامه‌ریزی') return { bg: 'bg-emerald-50', text: 'text-labEmerald', border: 'border-emerald-200', bar: 'bg-labEmerald' };
+      if (branch === 'طراحی') return { bg: 'bg-purple-50', text: 'text-labPurple', border: 'border-purple-200', bar: 'bg-labPurple' };
+      return { bg: 'bg-sky-50', text: 'text-labTeal', border: 'border-sky-200', bar: 'bg-labTeal' };
+    }
+
+    function getRiskBadgeStyle(risk) {
+      if (risk === 'پایین') return 'bg-emerald-100 text-emerald-800';
+      if (risk === 'متوسط') return 'bg-amber-100 text-amber-800';
+      return 'bg-rose-100 text-rose-800';
+    }
+
+    function toPersianDigits(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function renderServices() {
+      const phaseVal = document.getElementById('filterPhase').value;
+      const methodVal = document.getElementById('filterMethod').value;
+      const riskVal = document.getElementById('filterRisk').value;
+      const query = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+      const filtered = SERVICES_DATA.filter(s => {
+        if (activeBranch !== 'all' && s.branch !== activeBranch) return false;
+        if (phaseVal !== 'all' && s.phase !== phaseVal && !s.phaseLabel.includes(phaseVal)) return false;
+        if (methodVal !== 'all' && s.method !== methodVal) return false;
+        if (riskVal !== 'all' && s.risk !== riskVal) return false;
+        if (query) {
+          const hay = `${s.code} ${s.title} ${s.tools} ${s.data} ${s.dim} ${s.problem}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('serviceCountBadge').textContent = `نمایش ${toPersianDigits(filtered.length)} از ۱۹ خدمت`;
+
+      const grid = document.getElementById('servicesGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-bold text-slate-700">هیچ خدمتی با این ترکیب فیلتر یافت نشد.</p>
+            <button type="button" onclick="resetServiceFilters()" class="mt-3 rounded-xl bg-navy text-white px-4 py-2 text-xs font-bold">نمایش همه‌ی ۱۹ خدمت</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((s) => {
+        const idx = SERVICES_DATA.indexOf(s);
+        const bc = getBranchColors(s.branch);
+        const pct = Math.round((s.readiness / 6) * 100);
+        return `
+          <article onclick="openServiceModal(${idx})"
+            class="cursor-pointer group bg-white rounded-2xl border border-slate-200/90 hover:border-navy hover:shadow-md transition-all p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-2.5 py-0.5 text-[11px] font-bold">
+                  ${s.code} | ${s.branch}
+                </span>
+                <span class="rounded-lg bg-slate-100 text-slate-700 px-2 py-0.5 text-[11px] font-bold">
+                  ${s.phase}
+                </span>
+              </div>
+
+              <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-navy transition leading-snug">
+                ${s.title}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${s.problem}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+              <!-- نوار شاخص آمادگی -->
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-slate-500 font-medium">شاخص آمادگی</span>
+                  <span class="font-extrabold text-navy">${toPersianDigits(s.readiness)} از ۶</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full ${bc.bar}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <!-- برچسب‌های روش و ریسک -->
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="rounded-md bg-purple-50 text-labPurple px-2 py-0.5 text-[11px] font-bold">${s.method}</span>
+                <span class="rounded-md ${getRiskBadgeStyle(s.risk)} px-2 py-0.5 text-[11px] font-bold">ریسک: ${s.risk}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openServiceModal(idx) {
+      const s = SERVICES_DATA[idx];
+      if (!s) return;
+      document.getElementById('modalTitle').textContent = `${s.code} — ${s.title}`;
+      document.getElementById('modalBranchBadge').textContent = `شاخه: ${s.branch}`;
+      document.getElementById('modalPhaseBadge').textContent = s.phaseLabel;
+
+      const rb = document.getElementById('modalRiskBadge');
+      rb.textContent = `ریسک اخلاقی: ${s.riskCode}`;
+      rb.className = `rounded-lg px-2.5 py-0.5 text-[11px] font-bold ${getRiskBadgeStyle(s.risk)}`;
+
+      document.getElementById('modalProblem').textContent = s.problem;
+      document.getElementById('modalDimReadiness').textContent = `${s.dim} | شاخص آمادگی: ${toPersianDigits(s.readiness)} از ۶`;
+      document.getElementById('modalLocStatus').textContent = s.loc;
+      document.getElementById('modalOwner').textContent = s.owner;
+      document.getElementById('modalMethod').textContent = s.method;
+      document.getElementById('modalData').textContent = s.data;
+      document.getElementById('modalTools').textContent = s.tools;
+      document.getElementById('modalNote').textContent = s.note;
+
+      const modal = document.getElementById('serviceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('serviceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('serviceModal').addEventListener('click', (e) => {
+      if (e.target.id === 'serviceModal') closeServiceModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeServiceModal();
+    });
+
+    // -------------------------------------------------------------------------
+    // رندر تب ۳: گردش کار ۸ مرحله‌ای و سناریوی م۱ به م۸
+    // -------------------------------------------------------------------------
+    function renderWorkflow() {
+      const container = document.getElementById('workflowStepsContainer');
+      container.innerHTML = WORKFLOW_STEPS.map((st, idx) => {
+        const isActive = idx === activeWorkflowIdx;
+        return `
+          <div class="flex flex-col gap-1.5">
+            <button type="button" onclick="selectWorkflowStep(${idx})"
+              class="text-right rounded-2xl border-2 p-3.5 transition-all h-full flex flex-col justify-between ${
+                isActive
+                  ? 'border-navy bg-navy text-white shadow-md'
+                  : 'border-slate-200 bg-white text-slate-800 hover:border-navy/40'
+              }">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
+                  ${st.num}
+                </span>
+                ${st.hasGateAfter ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">دارای دروازه</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold leading-snug">${st.title}</div>
+              ${st.hasGateAfter ? `<div class="mt-2 pt-2 border-t ${isActive ? 'border-white/15 text-amber-200' : 'border-slate-100 text-labAmber'} text-[11px] font-semibold">↳ ${st.gateLabel}</div>` : ''}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const st = WORKFLOW_STEPS[activeWorkflowIdx];
+      document.getElementById('workflowDetailPanel').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+          <h3 class="text-sm sm:text-base font-extrabold text-navy">مرحله‌ی ${st.num}: ${st.title}</h3>
+          <span class="rounded-lg bg-navy/10 text-navy px-3 py-1 text-xs font-bold self-start">سرپرست: ${st.lead}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3">
+            <div class="font-bold text-slate-500 mb-1">ورودی مرحله</div>
+            <p class="text-slate-800 leading-relaxed">${st.input}</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3">
+            <div class="font-bold text-labTeal mb-1">خروجی ثبت‌شده در «پرونده‌ی اجرا»</div>
+            <p class="text-slate-800 leading-relaxed">${st.output}</p>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
+            <div class="font-bold text-labAmber mb-1">معیار عبور دروازه / کنترل</div>
+            <p class="text-slate-800 leading-relaxed">${st.gate}</p>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+            <div class="font-bold text-labEmerald mb-1">نقش شهرداری در این مرحله</div>
+            <p class="text-slate-800 leading-relaxed">${st.municipalityRole}</p>
+          </div>
+        </div>
+        <div class="mt-3 text-xs text-slate-600 bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5 leading-relaxed">
+          <strong class="text-navy">توضیح تکمیلی:</strong> ${st.extra}
+        </div>
+      `;
+    }
+
+    function selectWorkflowStep(idx) {
+      activeWorkflowIdx = idx;
+      renderWorkflow();
+    }
+
+    function renderScenario() {
+      const bar = document.getElementById('scenarioStepperBar');
+      bar.innerHTML = SCENARIO_STAGES.map((sc, i) => {
+        const active = i === activeScenarioIdx;
+        return `
+          <button type="button" onclick="selectScenario(${i})"
+            class="text-right rounded-xl border-2 p-3 transition-all ${
+              active
+                ? 'border-navy bg-navy text-white shadow-sm'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-navy/40'
+            }">
+            <div class="text-[11px] font-bold ${active ? 'text-sky-200' : 'text-slate-500'}">${sc.step} | ${sc.tag}</div>
+            <div class="text-xs font-extrabold mt-1 leading-snug">${sc.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const sc = SCENARIO_STAGES[activeScenarioIdx];
+      document.getElementById('scenarioStageCard').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-block rounded-lg bg-navy/10 text-navy px-2.5 py-1 text-xs font-extrabold">${sc.step} — ${sc.tag}</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2">${sc.title}</h3>
+          </div>
+          <span class="rounded-xl bg-sky-50 border border-sky-200 text-labTeal px-3 py-1.5 text-xs font-bold self-start">
+            خدمات درگیر: ${sc.service}
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-7">${sc.desc}</p>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="text-xs font-bold text-labEmerald flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-labEmerald"></span>
+            ${sc.flow}
+          </div>
+          <span class="text-[11px] text-slate-500">مرحله‌ی ${toPersianDigits(activeScenarioIdx + 1)} از ۵</span>
+        </div>
+      `;
+    }
+
+    function selectScenario(idx) {
+      activeScenarioIdx = idx;
+      renderScenario();
+    }
+
+    function stepScenario(delta) {
+      activeScenarioIdx = (activeScenarioIdx + delta + SCENARIO_STAGES.length) % SCENARIO_STAGES.length;
+      renderScenario();
+    }
+
+    // -------------------------------------------------------------------------
+    // رندر تب ۴: جزئیات واحد سازمانی
+    // -------------------------------------------------------------------------
+    function selectOrgUnit(unitId) {
+      activeOrgId = unitId;
+      document.querySelectorAll('.org-btn').forEach(btn => {
+        if (btn.dataset.org === unitId) {
+          btn.classList.add('ring-2', 'ring-navy', 'ring-offset-2');
+        } else {
+          btn.classList.remove('ring-2', 'ring-navy', 'ring-offset-2');
+        }
+      });
+
+      const u = ORG_UNITS[unitId];
+      document.getElementById('orgUnitInspector').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+          <h3 class="text-sm sm:text-base font-extrabold text-navy">${u.name}</h3>
+          <span class="rounded-lg bg-white border border-slate-300 px-3 py-1 text-xs font-bold text-slate-700 self-start">خط گزارش‌دهی: ${u.reportTo}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3">
+            <div class="font-bold text-slate-500 mb-1">رسالت و وظایف اصلی</div>
+            <p class="text-slate-800 leading-relaxed">${u.mission}</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3">
+            <div class="font-bold text-slate-500 mb-1">نقش‌های کلیدی و تخصص‌ها</div>
+            <p class="text-slate-800 leading-relaxed">${u.roles}</p>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+            <div class="font-bold text-labEmerald mb-1">مالکیت خدمات در ماتریس RACI</div>
+            <p class="text-slate-800 leading-relaxed">${u.owned}</p>
+          </div>
+          <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3">
+            <div class="font-bold text-labTeal mb-1">رشد ظرفیت در فاز ۱ تا ۳</div>
+            <p class="text-slate-800 leading-relaxed">${u.staffing}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // رندر تب ۵: ماتریس ریسک فیلترپذیر
+    // -------------------------------------------------------------------------
+    function filterRisks(cat) {
+      activeRiskCat = cat;
+      document.querySelectorAll('.risk-cat-btn').forEach(btn => {
+        if (btn.dataset.riskcat === cat) {
+          btn.className = 'risk-cat-btn bg-navy text-white rounded-xl px-3 py-1.5 text-xs font-bold transition';
+        } else {
+          btn.className = 'risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition';
+        }
+      });
+
+      const list = cat === 'all' ? RISKS_DATA : RISKS_DATA.filter(r => r.category === cat);
+      document.getElementById('riskMatrixGrid').innerHTML = list.map(r => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-navy">${r.category}</span>
+              <span class="rounded-lg ${r.severity === 'بالا' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'} px-2.5 py-0.5 text-[11px] font-bold">
+                اثر: ${r.severity}
+              </span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900">${r.title}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">منشأ: ${r.origin}</p>
+          </div>
+          <div class="rounded-xl bg-white border border-emerald-200 p-3 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-labEmerald">کنترل تعبیه‌شده در الگو:</strong> ${r.control}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ۸. راه‌اندازی اولیه هنگام بارگذاری صفحه
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPhaseSelector();
+      initCharts();
+      renderServices();
+      renderWorkflow();
+      renderScenario();
+      selectOrgUnit('ethics');
+      filterRisks('all');
+    });
+  </script>
+</body>
+</html>
