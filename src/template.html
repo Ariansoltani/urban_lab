@@ -21,13 +21,13 @@
           },
           colors: {
             navy: {
-              DEFAULT: '#1B365D',
-              dark: '#122542',
-              light: '#274B7D',
+              DEFAULT: '#102A43',
+              dark: '#091627',
+              light: '#1E3A5F',
             },
-            labTeal: '#0E7490',
-            labEmerald: '#15803D',
-            labPurple: '#5B21B6',
+            labTeal: '#0F766E',
+            labEmerald: '#059669',
+            labPurple: '#4338CA',
             labAmber: '#B45309',
           },
         },
@@ -205,15 +205,15 @@
       </header>
 
       <!-- نوار خلاصه دسکتاپ بالای محتوا -->
-      <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b border-slate-200/80 no-print">
+      <div class="hidden lg:flex items-center justify-between px-8 py-4 glass-topbar sticky top-0 z-20 border-b border-slate-200/80 no-print">
         <div>
           <h2 class="text-base font-extrabold text-navy">خلاصه‌ی اجرایی فصل ۴ | پشتیبان تصمیم‌گیری مبتنی بر شواهد</h2>
           <p class="text-xs text-slate-500 mt-0.5">همگرایی برنامه‌ریزی شهری (مقیاس کلان) و طراحی شهری (مقیاس خرد)</p>
         </div>
         <div class="flex items-center gap-2 text-xs font-bold">
-          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
-          <span class="rounded-lg bg-sky-50 text-labTeal border border-sky-200 px-3 py-1">۸ مرحله / ۴ دروازه</span>
-          <span class="rounded-lg bg-purple-50 text-labPurple border border-purple-200 px-3 py-1">افق ۳ فازی تا ۱۴۱۲</span>
+          <span class="rounded-lg bg-teal-50 text-labTeal border border-teal-200 px-3 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
+          <span class="rounded-lg bg-indigo-50 text-labPurple border border-indigo-200 px-3 py-1">۸ مرحله / ۴ ایستگاه</span>
+          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1">افق ۳ فازی تا ۱۴۱۲</span>
         </div>
       </div>
 
@@ -237,45 +237,45 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" id="phaseSelectorGrid"></div>
 
-            <!-- ۴ کارت KPI مدیریتی با ظاهر آرام و خوانا -->
+            <!-- ۴ کارت KPI مدیریتی با ظاهر آرام و هماهنگ -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#15803D]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labEmerald">خدمات فعال در سبد</span>
-                  <span id="kpiServicesNum" class="w-8 h-8 rounded-xl bg-emerald-100 text-labEmerald flex items-center justify-center text-sm font-extrabold">۵</span>
+                  <span id="kpiServicesNum" class="w-9 h-9 rounded-xl bg-emerald-50 text-labEmerald border border-emerald-200/80 flex items-center justify-center text-sm font-extrabold">۵</span>
                 </div>
-                <div id="kpiServices" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiServices" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiServicesSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#0E7490]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labTeal">نیروی انسانی (FTE)</span>
-                  <span class="w-8 h-8 rounded-xl bg-sky-100 text-labTeal flex items-center justify-center text-xs font-extrabold">نفر</span>
+                  <span class="w-9 h-9 rounded-xl bg-teal-50 text-labTeal border border-teal-200/80 flex items-center justify-center text-xs font-extrabold">نفر</span>
                 </div>
-                <div id="kpiFTE" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiFTE" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiFTESub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#B45309]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labAmber">توافق‌های داده‌ای</span>
-                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-labAmber flex items-center justify-center">
+                  <span class="w-9 h-9 rounded-xl bg-amber-50 text-labAmber border border-amber-200/80 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
                   </span>
                 </div>
-                <div id="kpiAgreements" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiAgreements" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiAgreementsSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#5B21B6]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labPurple">زیرساخت سخت‌افزاری</span>
-                  <span class="w-8 h-8 rounded-xl bg-purple-100 text-labPurple flex items-center justify-center">
+                  <span class="w-9 h-9 rounded-xl bg-indigo-50 text-labPurple border border-indigo-200/80 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
                   </span>
                 </div>
-                <div id="kpiHardware" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiHardware" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiHardwareSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
             </div>
@@ -723,7 +723,7 @@
 
       <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-slate-200/80 text-center sm:flex sm:items-center sm:justify-between text-xs sm:text-sm text-slate-500">
         <div>طرح پژوهشی: طراحی الگوی آزمایشگاه طراحی و برنامه‌ریزی شهری مبتنی بر یادگیری ماشین و هوش مصنوعی (فصل ۴)</div>
-        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۱ | پشتیبان تصمیم‌گیری شهری</div>
+        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۳ | پشتیبان تصمیم‌گیری شهری</div>
       </footer>
     </div>
   </div>
@@ -731,7 +731,7 @@
   <!-- مودال شناسنامه‌ی اجرایی خدمت -->
   <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
-      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-start justify-between gap-3 z-10">
+      <div class="sticky top-0 hero-gradient text-white px-6 py-4 flex items-start justify-between gap-3 z-10">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span id="modalBranchBadge" class="rounded-lg bg-white/15 px-2.5 py-0.5 text-xs font-bold"></span>
@@ -797,7 +797,7 @@
   <!-- مودال راهنمای واژه‌ها و کدهای آزمایشگاه -->
   <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
     <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
-      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
+      <div class="sticky top-0 hero-gradient text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
         <div>
           <h3 id="glossaryTitle" class="text-base sm:text-xl font-extrabold">راهنمای ساده واژه‌ها، کدها و مخفف‌ها</h3>
           <p class="text-xs text-sky-200 mt-0.5">توضیح روشن اصطلاحات تخصصی به‌کاررفته در داشبورد آزمایشگاه هوشمند شهری</p>

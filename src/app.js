@@ -143,12 +143,12 @@ function showToast(msg) {
 
 function getBranchColors(branch) {
   if (branch === 'برنامه‌ریزی') {
-    return { bg: 'bg-emerald-50', text: 'text-labEmerald', border: 'border-emerald-200', bar: 'bg-labEmerald' };
+    return { bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200', bar: 'bg-labTeal' };
   }
   if (branch === 'طراحی') {
-    return { bg: 'bg-purple-50', text: 'text-labPurple', border: 'border-purple-200', bar: 'bg-labPurple' };
+    return { bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-200', bar: 'bg-labPurple' };
   }
-  return { bg: 'bg-sky-50', text: 'text-labTeal', border: 'border-sky-200', bar: 'bg-labTeal' };
+  return { bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200', bar: 'bg-sky-600' };
 }
 
 function getRiskBadgeStyle(risk) {
@@ -235,8 +235,8 @@ function renderPhaseSelector() {
       <button type="button" data-phase-id="${escapeHtml(p.id)}"
         class="text-right rounded-2xl p-4 border transition-all ${
           isActive
-            ? 'border-navy bg-navy text-white shadow-md'
-            : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-navy/40 hover:bg-white'
+            ? 'border-labTeal hero-gradient text-white shadow-md'
+            : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-labTeal/50 hover:bg-white'
         }">
         <div class="flex items-center justify-between gap-2">
           <span class="text-sm font-extrabold">${escapeHtml(p.shortTitle)}</span>
@@ -325,7 +325,7 @@ function renderBranchButtons() {
     if (labels[branch]) btn.textContent = labels[branch];
     const isActive = branch === state.activeBranch;
     btn.className = isActive
-      ? 'branch-pill bg-navy text-white rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition shadow-sm'
+      ? 'branch-pill hero-gradient text-white rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition shadow-sm'
       : 'branch-pill bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition';
   });
 }
@@ -336,11 +336,11 @@ function updateServiceViewModeButtons() {
   if (!gridBtn || !tableBtn) return;
   gridBtn.className =
     state.serviceViewMode === 'grid'
-      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      ? 'rounded-lg hero-gradient text-white px-3 py-1 text-xs font-bold transition'
       : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
   tableBtn.className =
     state.serviceViewMode === 'table'
-      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      ? 'rounded-lg hero-gradient text-white px-3 py-1 text-xs font-bold transition'
       : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
 }
 
@@ -424,7 +424,7 @@ function renderServices() {
       const pct = Math.round((s.readiness / 6) * 100);
       return `
         <article tabindex="0" role="button" data-open-service-idx="${idx}"
-          class="cursor-pointer group bg-white card-elevated rounded-2xl border border-slate-200/80 hover:border-navy hover:shadow-lg transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 text-right">
+          class="cursor-pointer group bg-white card-elevated card-interactive rounded-2xl border border-slate-200/80 hover:border-labTeal transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 text-right">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-3 py-1 text-xs font-bold">
@@ -554,8 +554,8 @@ function renderWorkflow() {
           <button type="button" data-workflow-idx="${idx}"
             class="text-right rounded-2xl border p-4 transition-all h-full flex flex-col justify-between gap-2 ${
               isActive
-                ? 'border-navy bg-navy text-white shadow-md'
-                : 'border-slate-200 bg-white text-slate-800 hover:border-navy/40'
+                ? 'border-labTeal hero-gradient text-white shadow-md'
+                : 'border-slate-200 bg-white text-slate-800 hover:border-labTeal/50'
             }">
             <div class="flex items-center justify-between gap-2">
               <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
@@ -626,8 +626,8 @@ function renderScenario() {
         <button type="button" data-scenario-idx="${i}"
           class="text-right rounded-xl border p-3.5 transition-all ${
             active
-              ? 'border-navy bg-navy text-white shadow-sm'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-navy/40'
+              ? 'border-labTeal hero-gradient text-white shadow-sm'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-labTeal/50'
           }">
           <div class="text-xs font-bold ${active ? 'text-sky-200' : 'text-slate-500'}">${escapeHtml(sc.step)}</div>
           <div class="text-xs sm:text-sm font-extrabold mt-1 leading-snug">${escapeHtml(sc.title)}</div>
@@ -920,7 +920,7 @@ function filterRisks(cat) {
   document.querySelectorAll('.risk-cat-btn').forEach((btn) => {
     const isTarget = btn.dataset.riskcat === cat;
     btn.className = isTarget
-      ? 'risk-cat-btn bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition'
+      ? 'risk-cat-btn hero-gradient text-white rounded-xl px-3.5 py-2 text-xs font-bold transition'
       : 'risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition';
   });
 

@@ -7,14 +7,14 @@ let readinessChartInstance = null;
 function getThemeColors(isDark) {
   return {
     text: isDark ? '#cbd5e1' : '#334155',
-    grid: isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.22)',
+    grid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.2)',
     borderCard: isDark ? '#111827' : '#ffffff',
-    lineStroke: isDark ? '#38bdf8' : '#1b365d',
+    lineStroke: isDark ? '#2dd4bf' : '#102a43',
   };
 }
 
 /**
- * Initialize or re-initialize dashboard charts cleanly.
+ * Initialize or re-initialize dashboard charts cleanly with cohesive executive palette.
  * @param {{ phases: any[], services: any[], activePhaseId: string, isDark: boolean }} params
  */
 export function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
@@ -35,15 +35,15 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
     scalingChartInstance = new Chart(scalingCanvas.getContext('2d'), {
       type: 'bar',
       data: {
-        labels: phases.map((p) => p.shortTitle.replace(/^فاز\s*/, 'فاز ')),
+        labels: phases.map((p) => p.shortTitle.split(':')[0].trim()),
         datasets: [
           {
             label: 'تعداد خدمات فعال',
             data: phases.map((p) => p.serviceCount),
             backgroundColor: phases.map((_, i) =>
-              i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
+              i === activeIdx ? 'rgba(15, 118, 110, 0.9)' : 'rgba(15, 118, 110, 0.28)',
             ),
-            borderColor: '#15803D',
+            borderColor: '#0F766E',
             borderWidth: 1.5,
             borderRadius: 10,
             order: 2,
@@ -77,7 +77,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
             titleFont: { size: 13, weight: '700' },
@@ -115,7 +115,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
         datasets: [
           {
             data: methodOrder.map((m) => stats.byMethod[m] || 0),
-            backgroundColor: ['#5B21B6', '#0E7490', '#15803D', '#B45309'],
+            backgroundColor: ['#4338CA', '#0F766E', '#059669', '#D97706'],
             borderColor: theme.borderCard,
             borderWidth: 3,
             hoverOffset: 6,
@@ -135,7 +135,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
             bodyFont: { size: 12.5 },
@@ -155,7 +155,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
           {
             label: 'میانگین شاخص آمادگی (از ۶)',
             data: branches.map((b) => stats.avgReadinessByBranch[b] || 0),
-            backgroundColor: ['rgba(21, 128, 61, 0.85)', 'rgba(91, 33, 182, 0.85)', 'rgba(14, 116, 144, 0.85)'],
+            backgroundColor: ['rgba(15, 118, 110, 0.88)', 'rgba(67, 56, 202, 0.85)', 'rgba(2, 132, 199, 0.85)'],
             borderRadius: 8,
             barThickness: 24,
           },
@@ -170,7 +170,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
           },
@@ -205,7 +205,7 @@ export function highlightPhaseInChart(phases, activePhaseId) {
   if (!scalingChartInstance) return;
   const activeIdx = Math.max(0, phases.findIndex((p) => p.id === activePhaseId));
   scalingChartInstance.data.datasets[0].backgroundColor = phases.map((_, i) =>
-    i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
+    i === activeIdx ? 'rgba(15, 118, 110, 0.9)' : 'rgba(15, 118, 110, 0.28)',
   );
   scalingChartInstance.update('none');
 }

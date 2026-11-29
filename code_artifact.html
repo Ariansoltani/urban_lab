@@ -21,13 +21,13 @@
           },
           colors: {
             navy: {
-              DEFAULT: '#1B365D',
-              dark: '#122542',
-              light: '#274B7D',
+              DEFAULT: '#102A43',
+              dark: '#091627',
+              light: '#1E3A5F',
             },
-            labTeal: '#0E7490',
-            labEmerald: '#15803D',
-            labPurple: '#5B21B6',
+            labTeal: '#0F766E',
+            labEmerald: '#059669',
+            labPurple: '#4338CA',
             labAmber: '#B45309',
           },
         },
@@ -37,37 +37,38 @@
 
   <style>
     :root {
-  --surface-page: #f5f7fb;
+  --surface-page: #f4f7fa;
   --surface-card: #ffffff;
   --surface-subtle: #f8fafc;
-  --surface-muted: #f1f5f9;
-  --surface-rail: #102442;
-  --border-subtle: rgba(15, 23, 42, 0.11);
-  --border-strong: rgba(15, 23, 42, 0.2);
-  --text-primary: #0b1324;
-  --text-secondary: #1e293b;
-  --text-muted: #475569;
-  --brand-navy: #1b365d;
-  --brand-navy-dark: #122542;
-  --brand-teal: #0e7490;
-  --brand-emerald: #15803d;
-  --brand-purple: #5b21b6;
+  --surface-muted: #eef2f6;
+  --surface-rail: #0b192c;
+  --border-subtle: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-heading: #0f172a;
+  --text-body: #1e293b;
+  --text-caption: #475569;
+  --brand-primary: #102a43;
+  --brand-accent: #0f766e;
+  --brand-emerald: #059669;
+  --brand-indigo: #4338ca;
   --brand-amber: #b45309;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -18px rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 30px -20px rgba(16, 42, 67, 0.16);
+  --shadow-hover: 0 8px 24px -12px rgba(15, 118, 110, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 html.dark {
-  --surface-page: #0b1120;
+  --surface-page: #090e1a;
   --surface-card: #111827;
   --surface-subtle: #182235;
   --surface-muted: #1e293b;
-  --surface-rail: #081226;
-  --border-subtle: rgba(148, 163, 184, 0.22);
-  --border-strong: rgba(148, 163, 184, 0.36);
-  --text-primary: #f8fafc;
-  --text-secondary: #e2e8f0;
-  --text-muted: #cbd5e1;
+  --surface-rail: #070d19;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --text-heading: #f8fafc;
+  --text-body: #e2e8f0;
+  --text-caption: #94a3b8;
   --shadow-card: 0 4px 24px -12px rgba(0, 0, 0, 0.72);
+  --shadow-hover: 0 10px 28px -12px rgba(45, 212, 191, 0.18);
 }
 
 html {
@@ -83,7 +84,9 @@ html.font-large {
 body {
   font-family: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
   background-color: var(--surface-page);
-  color: var(--text-primary);
+  background-image: radial-gradient(circle at 85% 0%, rgba(15, 118, 110, 0.06), transparent 36%),
+    radial-gradient(circle at 12% 20%, rgba(67, 56, 202, 0.04), transparent 32%);
+  color: var(--text-body);
   overflow-x: hidden;
   letter-spacing: 0 !important;
   word-spacing: 0.03em;
@@ -91,7 +94,12 @@ body {
   line-height: 1.9;
 }
 
-/* Crisp Persian reading rhythm and weight balance (avoid overly heavy blobby 800 on body/small headers) */
+html.dark body {
+  background-image: radial-gradient(circle at 85% 0%, rgba(45, 212, 191, 0.07), transparent 38%),
+    radial-gradient(circle at 10% 25%, rgba(99, 102, 241, 0.06), transparent 34%);
+  -webkit-font-smoothing: antialiased;
+}
+
 p,
 li,
 dd,
@@ -119,24 +127,31 @@ h2.font-extrabold {
   font-weight: 800;
 }
 
-/* High-contrast slate ink in Light mode so words stay sharp and never look washed out */
-html:not(.dark) .text-slate-500 {
-  color: #334155 !important;
+/* Balanced 3-step ink hierarchy in Light Mode */
+html:not(.dark) .text-slate-900 {
+  color: var(--text-heading) !important;
 }
 
-html:not(.dark) .text-slate-600 {
-  color: #1e293b !important;
-}
-
+html:not(.dark) .text-slate-800,
 html:not(.dark) .text-slate-700 {
-  color: #0f172a !important;
+  color: var(--text-body) !important;
 }
 
-/* Calm surface helpers */
+html:not(.dark) .text-slate-600,
+html:not(.dark) .text-slate-500 {
+  color: var(--text-caption) !important;
+}
+
+/* Elevated surfaces */
 .card-elevated {
   background-color: var(--surface-card);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-card);
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
 }
 
 .surface-inset {
@@ -144,11 +159,20 @@ html:not(.dark) .text-slate-700 {
   border-color: var(--border-subtle);
 }
 
-/* Dark theme harmonization */
-html.dark body {
-  -webkit-font-smoothing: antialiased;
+.glass-topbar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
 }
 
+html.dark .glass-topbar {
+  background: rgba(17, 24, 39, 0.86);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #102a43 0%, #0f4c5c 58%, #0f766e 100%);
+}
+
+/* Dark theme harmonization */
 html.dark .bg-white,
 html.dark .bg-gradient-to-l {
   background: var(--surface-card) !important;
@@ -167,23 +191,23 @@ html.dark .bg-slate-50\/90 {
 html.dark .bg-slate-100,
 html.dark .bg-slate-200 {
   background-color: var(--surface-muted) !important;
-  color: #f1f5f9 !important;
-}
-
-html.dark .text-navy {
-  color: #93c5fd !important;
-}
-
-html.dark .text-slate-900,
-html.dark .text-slate-800 {
-  color: #f8fafc !important;
-}
-
-html.dark .text-slate-700,
-html.dark .text-slate-600 {
   color: #e2e8f0 !important;
 }
 
+html.dark .text-navy {
+  color: #7dd3fc !important;
+}
+
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600,
 html.dark .text-slate-500,
 html.dark .text-slate-400 {
   color: #cbd5e1 !important;
@@ -192,7 +216,7 @@ html.dark .text-slate-400 {
 html.dark .bg-navy\/5,
 html.dark .bg-navy\/10,
 html.dark .bg-navy\/\[0\.03\] {
-  background-color: rgba(56, 189, 248, 0.14) !important;
+  background-color: rgba(45, 212, 191, 0.14) !important;
 }
 
 html.dark .bg-emerald-50,
@@ -200,25 +224,42 @@ html.dark .bg-emerald-50\/40,
 html.dark .bg-emerald-50\/50,
 html.dark .bg-emerald-50\/60,
 html.dark .bg-emerald-50\/70 {
-  background-color: rgba(21, 128, 61, 0.18) !important;
+  background-color: rgba(16, 185, 129, 0.14) !important;
 }
 
 html.dark .bg-emerald-100 {
-  background-color: rgba(21, 128, 61, 0.32) !important;
-  color: #86efac !important;
+  background-color: rgba(16, 185, 129, 0.24) !important;
+  color: #6ee7b7 !important;
 }
 
+html.dark .bg-teal-50,
+html.dark .bg-teal-50\/60,
 html.dark .bg-sky-50,
 html.dark .bg-sky-50\/40,
 html.dark .bg-sky-50\/50,
 html.dark .bg-sky-50\/60,
 html.dark .bg-sky-50\/70 {
-  background-color: rgba(14, 116, 144, 0.2) !important;
+  background-color: rgba(20, 184, 166, 0.14) !important;
 }
 
+html.dark .bg-teal-100,
 html.dark .bg-sky-100 {
-  background-color: rgba(14, 116, 144, 0.32) !important;
-  color: #7dd3fc !important;
+  background-color: rgba(20, 184, 166, 0.25) !important;
+  color: #5eead4 !important;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-purple-50,
+html.dark .bg-purple-50\/40,
+html.dark .bg-purple-50\/50,
+html.dark .bg-purple-50\/70 {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+}
+
+html.dark .bg-indigo-100,
+html.dark .bg-purple-100 {
+  background-color: rgba(99, 102, 241, 0.26) !important;
+  color: #c7d2fe !important;
 }
 
 html.dark .bg-amber-50,
@@ -227,35 +268,23 @@ html.dark .bg-amber-50\/50,
 html.dark .bg-amber-50\/60,
 html.dark .bg-amber-50\/70,
 html.dark .bg-amber-50\/80 {
-  background-color: rgba(180, 83, 9, 0.18) !important;
+  background-color: rgba(245, 158, 11, 0.14) !important;
 }
 
 html.dark .bg-amber-100 {
-  background-color: rgba(180, 83, 9, 0.32) !important;
+  background-color: rgba(245, 158, 11, 0.24) !important;
   color: #fcd34d !important;
-}
-
-html.dark .bg-purple-50,
-html.dark .bg-purple-50\/40,
-html.dark .bg-purple-50\/50,
-html.dark .bg-purple-50\/70 {
-  background-color: rgba(139, 92, 246, 0.18) !important;
-}
-
-html.dark .bg-purple-100 {
-  background-color: rgba(139, 92, 246, 0.3) !important;
-  color: #ddd6fe !important;
 }
 
 html.dark .bg-rose-50,
 html.dark .bg-rose-50\/50,
 html.dark .bg-rose-50\/70,
 html.dark .bg-rose-50\/80 {
-  background-color: rgba(225, 29, 72, 0.18) !important;
+  background-color: rgba(244, 63, 94, 0.15) !important;
 }
 
 html.dark .bg-rose-100 {
-  background-color: rgba(225, 29, 72, 0.32) !important;
+  background-color: rgba(244, 63, 94, 0.26) !important;
   color: #fda4af !important;
 }
 
@@ -265,12 +294,15 @@ html.dark .text-emerald-800 {
   color: #6ee7b7 !important;
 }
 
-html.dark .text-labTeal {
-  color: #67e8f9 !important;
+html.dark .text-labTeal,
+html.dark .text-teal-800,
+html.dark .text-sky-800 {
+  color: #5eead4 !important;
 }
 
-html.dark .text-labPurple {
-  color: #c4b5fd !important;
+html.dark .text-labPurple,
+html.dark .text-indigo-800 {
+  color: #c7d2fe !important;
 }
 
 html.dark .text-labAmber,
@@ -295,27 +327,33 @@ html.dark .border-slate-300 {
 }
 
 html.dark .border-emerald-200,
+html.dark .border-emerald-200\/70,
 html.dark .border-emerald-200\/80,
 html.dark .border-emerald-300 {
-  border-color: rgba(52, 211, 153, 0.34) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
 }
 
+html.dark .border-teal-200,
+html.dark .border-teal-200\/80,
 html.dark .border-sky-200,
 html.dark .border-sky-200\/80 {
-  border-color: rgba(56, 189, 248, 0.34) !important;
+  border-color: rgba(45, 212, 191, 0.3) !important;
 }
 
 html.dark .border-amber-200,
+html.dark .border-amber-200\/70,
 html.dark .border-amber-200\/80,
 html.dark .border-amber-200\/90,
 html.dark .border-amber-300,
 html.dark .border-amber-300\/80 {
-  border-color: rgba(251, 191, 36, 0.34) !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
 }
 
+html.dark .border-indigo-200,
+html.dark .border-indigo-200\/80,
 html.dark .border-purple-200,
 html.dark .border-purple-200\/80 {
-  border-color: rgba(167, 139, 250, 0.34) !important;
+  border-color: rgba(129, 140, 248, 0.32) !important;
 }
 
 html.dark .border-rose-200,
@@ -323,13 +361,13 @@ html.dark .border-rose-200\/70,
 html.dark .border-rose-300,
 html.dark .border-rose-400,
 html.dark .border-rose-500 {
-  border-color: rgba(251, 113, 133, 0.4) !important;
+  border-color: rgba(251, 113, 133, 0.36) !important;
 }
 
 html.dark .border-navy\/15,
 html.dark .border-navy\/20,
 html.dark .border-navy\/25 {
-  border-color: rgba(147, 197, 253, 0.34) !important;
+  border-color: rgba(125, 211, 252, 0.3) !important;
 }
 
 html.dark select,
@@ -370,19 +408,19 @@ html.dark input[type="search"] {
 
 /* App Shell */
 .app-rail {
-  background: linear-gradient(180deg, #162c4e 0%, #0d1d35 100%);
+  background: linear-gradient(180deg, #0f253e 0%, #091627 100%);
 }
 
 .nav-item-active {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(20, 184, 166, 0.16);
   color: #ffffff;
-  box-shadow: inset -3px 0 0 #38bdf8, 0 4px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: inset -3px 0 0 #2dd4bf, 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
 .tab-btn-active {
-  background-color: #1b365d;
+  background: linear-gradient(135deg, #102a43 0%, #0f766e 100%);
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
 }
 
 .fade-in {
@@ -404,7 +442,7 @@ button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid #2dd4bf;
   outline-offset: 2px;
 }
 
@@ -421,6 +459,7 @@ input:focus-visible {
 
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #0f172a !important;
   }
 
@@ -612,15 +651,15 @@ input:focus-visible {
       </header>
 
       <!-- نوار خلاصه دسکتاپ بالای محتوا -->
-      <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b border-slate-200/80 no-print">
+      <div class="hidden lg:flex items-center justify-between px-8 py-4 glass-topbar sticky top-0 z-20 border-b border-slate-200/80 no-print">
         <div>
           <h2 class="text-base font-extrabold text-navy">خلاصه‌ی اجرایی فصل ۴ | پشتیبان تصمیم‌گیری مبتنی بر شواهد</h2>
           <p class="text-xs text-slate-500 mt-0.5">همگرایی برنامه‌ریزی شهری (مقیاس کلان) و طراحی شهری (مقیاس خرد)</p>
         </div>
         <div class="flex items-center gap-2 text-xs font-bold">
-          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
-          <span class="rounded-lg bg-sky-50 text-labTeal border border-sky-200 px-3 py-1">۸ مرحله / ۴ دروازه</span>
-          <span class="rounded-lg bg-purple-50 text-labPurple border border-purple-200 px-3 py-1">افق ۳ فازی تا ۱۴۱۲</span>
+          <span class="rounded-lg bg-teal-50 text-labTeal border border-teal-200 px-3 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
+          <span class="rounded-lg bg-indigo-50 text-labPurple border border-indigo-200 px-3 py-1">۸ مرحله / ۴ ایستگاه</span>
+          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1">افق ۳ فازی تا ۱۴۱۲</span>
         </div>
       </div>
 
@@ -644,45 +683,45 @@ input:focus-visible {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" id="phaseSelectorGrid"></div>
 
-            <!-- ۴ کارت KPI مدیریتی با ظاهر آرام و خوانا -->
+            <!-- ۴ کارت KPI مدیریتی با ظاهر آرام و هماهنگ -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#15803D]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labEmerald">خدمات فعال در سبد</span>
-                  <span id="kpiServicesNum" class="w-8 h-8 rounded-xl bg-emerald-100 text-labEmerald flex items-center justify-center text-sm font-extrabold">۵</span>
+                  <span id="kpiServicesNum" class="w-9 h-9 rounded-xl bg-emerald-50 text-labEmerald border border-emerald-200/80 flex items-center justify-center text-sm font-extrabold">۵</span>
                 </div>
-                <div id="kpiServices" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiServices" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiServicesSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#0E7490]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labTeal">نیروی انسانی (FTE)</span>
-                  <span class="w-8 h-8 rounded-xl bg-sky-100 text-labTeal flex items-center justify-center text-xs font-extrabold">نفر</span>
+                  <span class="w-9 h-9 rounded-xl bg-teal-50 text-labTeal border border-teal-200/80 flex items-center justify-center text-xs font-extrabold">نفر</span>
                 </div>
-                <div id="kpiFTE" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiFTE" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiFTESub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#B45309]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labAmber">توافق‌های داده‌ای</span>
-                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-labAmber flex items-center justify-center">
+                  <span class="w-9 h-9 rounded-xl bg-amber-50 text-labAmber border border-amber-200/80 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
                   </span>
                 </div>
-                <div id="kpiAgreements" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiAgreements" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiAgreementsSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#5B21B6]">
-                <div class="flex items-center justify-between mb-2">
+              <div class="rounded-2xl border border-slate-200/80 bg-white card-elevated p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold text-labPurple">زیرساخت سخت‌افزاری</span>
-                  <span class="w-8 h-8 rounded-xl bg-purple-100 text-labPurple flex items-center justify-center">
+                  <span class="w-9 h-9 rounded-xl bg-indigo-50 text-labPurple border border-indigo-200/80 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
                   </span>
                 </div>
-                <div id="kpiHardware" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <div id="kpiHardware" class="text-base font-bold text-slate-900 leading-snug"></div>
                 <p id="kpiHardwareSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
             </div>
@@ -1130,7 +1169,7 @@ input:focus-visible {
 
       <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-slate-200/80 text-center sm:flex sm:items-center sm:justify-between text-xs sm:text-sm text-slate-500">
         <div>طرح پژوهشی: طراحی الگوی آزمایشگاه طراحی و برنامه‌ریزی شهری مبتنی بر یادگیری ماشین و هوش مصنوعی (فصل ۴)</div>
-        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۱ | پشتیبان تصمیم‌گیری شهری</div>
+        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۳ | پشتیبان تصمیم‌گیری شهری</div>
       </footer>
     </div>
   </div>
@@ -1138,7 +1177,7 @@ input:focus-visible {
   <!-- مودال شناسنامه‌ی اجرایی خدمت -->
   <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
-      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-start justify-between gap-3 z-10">
+      <div class="sticky top-0 hero-gradient text-white px-6 py-4 flex items-start justify-between gap-3 z-10">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span id="modalBranchBadge" class="rounded-lg bg-white/15 px-2.5 py-0.5 text-xs font-bold"></span>
@@ -1204,7 +1243,7 @@ input:focus-visible {
   <!-- مودال راهنمای واژه‌ها و کدهای آزمایشگاه -->
   <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
     <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
-      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
+      <div class="sticky top-0 hero-gradient text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
         <div>
           <h3 id="glossaryTitle" class="text-base sm:text-xl font-extrabold">راهنمای ساده واژه‌ها، کدها و مخفف‌ها</h3>
           <p class="text-xs text-sky-200 mt-0.5">توضیح روشن اصطلاحات تخصصی به‌کاررفته در داشبورد آزمایشگاه هوشمند شهری</p>
@@ -2360,14 +2399,14 @@ let readinessChartInstance = null;
 function getThemeColors(isDark) {
   return {
     text: isDark ? '#cbd5e1' : '#334155',
-    grid: isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.22)',
+    grid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.2)',
     borderCard: isDark ? '#111827' : '#ffffff',
-    lineStroke: isDark ? '#38bdf8' : '#1b365d',
+    lineStroke: isDark ? '#2dd4bf' : '#102a43',
   };
 }
 
 /**
- * Initialize or re-initialize dashboard charts cleanly.
+ * Initialize or re-initialize dashboard charts cleanly with cohesive executive palette.
  * @param {{ phases: any[], services: any[], activePhaseId: string, isDark: boolean }} params
  */
 function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
@@ -2388,15 +2427,15 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
     scalingChartInstance = new Chart(scalingCanvas.getContext('2d'), {
       type: 'bar',
       data: {
-        labels: phases.map((p) => p.shortTitle.replace(/^فاز\s*/, 'فاز ')),
+        labels: phases.map((p) => p.shortTitle.split(':')[0].trim()),
         datasets: [
           {
             label: 'تعداد خدمات فعال',
             data: phases.map((p) => p.serviceCount),
             backgroundColor: phases.map((_, i) =>
-              i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
+              i === activeIdx ? 'rgba(15, 118, 110, 0.9)' : 'rgba(15, 118, 110, 0.28)',
             ),
-            borderColor: '#15803D',
+            borderColor: '#0F766E',
             borderWidth: 1.5,
             borderRadius: 10,
             order: 2,
@@ -2430,7 +2469,7 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
             titleFont: { size: 13, weight: '700' },
@@ -2468,7 +2507,7 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
         datasets: [
           {
             data: methodOrder.map((m) => stats.byMethod[m] || 0),
-            backgroundColor: ['#5B21B6', '#0E7490', '#15803D', '#B45309'],
+            backgroundColor: ['#4338CA', '#0F766E', '#059669', '#D97706'],
             borderColor: theme.borderCard,
             borderWidth: 3,
             hoverOffset: 6,
@@ -2488,7 +2527,7 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
             bodyFont: { size: 12.5 },
@@ -2508,7 +2547,7 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
           {
             label: 'میانگین شاخص آمادگی (از ۶)',
             data: branches.map((b) => stats.avgReadinessByBranch[b] || 0),
-            backgroundColor: ['rgba(21, 128, 61, 0.85)', 'rgba(91, 33, 182, 0.85)', 'rgba(14, 116, 144, 0.85)'],
+            backgroundColor: ['rgba(15, 118, 110, 0.88)', 'rgba(67, 56, 202, 0.85)', 'rgba(2, 132, 199, 0.85)'],
             borderRadius: 8,
             barThickness: 24,
           },
@@ -2523,7 +2562,7 @@ function initDashboardCharts({ phases, services, activePhaseId, isDark }) {
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
-            backgroundColor: '#1B365D',
+            backgroundColor: '#102A43',
             padding: 12,
             cornerRadius: 10,
           },
@@ -2558,7 +2597,7 @@ function highlightPhaseInChart(phases, activePhaseId) {
   if (!scalingChartInstance) return;
   const activeIdx = Math.max(0, phases.findIndex((p) => p.id === activePhaseId));
   scalingChartInstance.data.datasets[0].backgroundColor = phases.map((_, i) =>
-    i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
+    i === activeIdx ? 'rgba(15, 118, 110, 0.9)' : 'rgba(15, 118, 110, 0.28)',
   );
   scalingChartInstance.update('none');
 }
@@ -2715,12 +2754,12 @@ function showToast(msg) {
 
 function getBranchColors(branch) {
   if (branch === 'برنامه‌ریزی') {
-    return { bg: 'bg-emerald-50', text: 'text-labEmerald', border: 'border-emerald-200', bar: 'bg-labEmerald' };
+    return { bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200', bar: 'bg-labTeal' };
   }
   if (branch === 'طراحی') {
-    return { bg: 'bg-purple-50', text: 'text-labPurple', border: 'border-purple-200', bar: 'bg-labPurple' };
+    return { bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-200', bar: 'bg-labPurple' };
   }
-  return { bg: 'bg-sky-50', text: 'text-labTeal', border: 'border-sky-200', bar: 'bg-labTeal' };
+  return { bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200', bar: 'bg-sky-600' };
 }
 
 function getRiskBadgeStyle(risk) {
@@ -2807,8 +2846,8 @@ function renderPhaseSelector() {
       <button type="button" data-phase-id="${escapeHtml(p.id)}"
         class="text-right rounded-2xl p-4 border transition-all ${
           isActive
-            ? 'border-navy bg-navy text-white shadow-md'
-            : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-navy/40 hover:bg-white'
+            ? 'border-labTeal hero-gradient text-white shadow-md'
+            : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-labTeal/50 hover:bg-white'
         }">
         <div class="flex items-center justify-between gap-2">
           <span class="text-sm font-extrabold">${escapeHtml(p.shortTitle)}</span>
@@ -2897,7 +2936,7 @@ function renderBranchButtons() {
     if (labels[branch]) btn.textContent = labels[branch];
     const isActive = branch === state.activeBranch;
     btn.className = isActive
-      ? 'branch-pill bg-navy text-white rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition shadow-sm'
+      ? 'branch-pill hero-gradient text-white rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition shadow-sm'
       : 'branch-pill bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition';
   });
 }
@@ -2908,11 +2947,11 @@ function updateServiceViewModeButtons() {
   if (!gridBtn || !tableBtn) return;
   gridBtn.className =
     state.serviceViewMode === 'grid'
-      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      ? 'rounded-lg hero-gradient text-white px-3 py-1 text-xs font-bold transition'
       : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
   tableBtn.className =
     state.serviceViewMode === 'table'
-      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      ? 'rounded-lg hero-gradient text-white px-3 py-1 text-xs font-bold transition'
       : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
 }
 
@@ -2996,7 +3035,7 @@ function renderServices() {
       const pct = Math.round((s.readiness / 6) * 100);
       return `
         <article tabindex="0" role="button" data-open-service-idx="${idx}"
-          class="cursor-pointer group bg-white card-elevated rounded-2xl border border-slate-200/80 hover:border-navy hover:shadow-lg transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 text-right">
+          class="cursor-pointer group bg-white card-elevated card-interactive rounded-2xl border border-slate-200/80 hover:border-labTeal transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 text-right">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-3 py-1 text-xs font-bold">
@@ -3126,8 +3165,8 @@ function renderWorkflow() {
           <button type="button" data-workflow-idx="${idx}"
             class="text-right rounded-2xl border p-4 transition-all h-full flex flex-col justify-between gap-2 ${
               isActive
-                ? 'border-navy bg-navy text-white shadow-md'
-                : 'border-slate-200 bg-white text-slate-800 hover:border-navy/40'
+                ? 'border-labTeal hero-gradient text-white shadow-md'
+                : 'border-slate-200 bg-white text-slate-800 hover:border-labTeal/50'
             }">
             <div class="flex items-center justify-between gap-2">
               <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
@@ -3198,8 +3237,8 @@ function renderScenario() {
         <button type="button" data-scenario-idx="${i}"
           class="text-right rounded-xl border p-3.5 transition-all ${
             active
-              ? 'border-navy bg-navy text-white shadow-sm'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-navy/40'
+              ? 'border-labTeal hero-gradient text-white shadow-sm'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-labTeal/50'
           }">
           <div class="text-xs font-bold ${active ? 'text-sky-200' : 'text-slate-500'}">${escapeHtml(sc.step)}</div>
           <div class="text-xs sm:text-sm font-extrabold mt-1 leading-snug">${escapeHtml(sc.title)}</div>
@@ -3492,7 +3531,7 @@ function filterRisks(cat) {
   document.querySelectorAll('.risk-cat-btn').forEach((btn) => {
     const isTarget = btn.dataset.riskcat === cat;
     btn.className = isTarget
-      ? 'risk-cat-btn bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition'
+      ? 'risk-cat-btn hero-gradient text-white rounded-xl px-3.5 py-2 text-xs font-bold transition'
       : 'risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition';
   });
 
