@@ -7,7 +7,7 @@ let readinessChartInstance = null;
 function getThemeColors(isDark) {
   return {
     text: isDark ? '#cbd5e1' : '#334155',
-    grid: isDark ? 'rgba(148, 163, 184, 0.16)' : '#e2e8f0',
+    grid: isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.22)',
     borderCard: isDark ? '#111827' : '#ffffff',
     lineStroke: isDark ? '#38bdf8' : '#1b365d',
   };
@@ -22,7 +22,8 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
   const Chart = globalThis.Chart;
   const theme = getThemeColors(isDark);
 
-  Chart.defaults.font.family = "'Vazirmatn', Tahoma, system-ui, sans-serif";
+  Chart.defaults.font.family = "'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif";
+  Chart.defaults.font.size = 12.5;
   Chart.defaults.color = theme.text;
 
   const scalingCanvas = document.getElementById('scalingChart');
@@ -40,11 +41,11 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
             label: 'تعداد خدمات فعال',
             data: phases.map((p) => p.serviceCount),
             backgroundColor: phases.map((_, i) =>
-              i === activeIdx ? 'rgba(21, 128, 61, 0.95)' : 'rgba(21, 128, 61, 0.42)',
+              i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
             ),
             borderColor: '#15803D',
             borderWidth: 1.5,
-            borderRadius: 8,
+            borderRadius: 10,
             order: 2,
             yAxisID: 'y',
           },
@@ -71,14 +72,16 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
           legend: {
             position: 'bottom',
             rtl: true,
-            labels: { usePointStyle: true, padding: 14, font: { size: 11.5, weight: '600' } },
+            labels: { usePointStyle: true, padding: 18, font: { size: 12.5, weight: '600' } },
           },
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
             backgroundColor: '#1B365D',
-            padding: 10,
+            padding: 12,
             cornerRadius: 10,
+            titleFont: { size: 13, weight: '700' },
+            bodyFont: { size: 12.5 },
           },
         },
         scales: {
@@ -88,11 +91,13 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
             grid: { color: theme.grid },
             ticks: {
               stepSize: 5,
+              font: { size: 12 },
               callback: (v) => toPersianDigits(v),
             },
           },
           x: {
             grid: { display: false },
+            ticks: { font: { size: 12 } },
           },
         },
       },
@@ -120,19 +125,20 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '62%',
+        cutout: '64%',
         plugins: {
           legend: {
-            position: 'right',
+            position: 'bottom',
             rtl: true,
-            labels: { usePointStyle: true, boxWidth: 10, padding: 11, font: { size: 11, weight: '600' } },
+            labels: { usePointStyle: true, boxWidth: 10, padding: 14, font: { size: 12, weight: '600' } },
           },
           tooltip: {
             rtl: true,
             textDirection: 'rtl',
             backgroundColor: '#1B365D',
-            padding: 10,
+            padding: 12,
             cornerRadius: 10,
+            bodyFont: { size: 12.5 },
           },
         },
       },
@@ -151,7 +157,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
             data: branches.map((b) => stats.avgReadinessByBranch[b] || 0),
             backgroundColor: ['rgba(21, 128, 61, 0.85)', 'rgba(91, 33, 182, 0.85)', 'rgba(14, 116, 144, 0.85)'],
             borderRadius: 8,
-            barThickness: 22,
+            barThickness: 24,
           },
         ],
       },
@@ -165,7 +171,7 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
             rtl: true,
             textDirection: 'rtl',
             backgroundColor: '#1B365D',
-            padding: 10,
+            padding: 12,
             cornerRadius: 10,
           },
         },
@@ -176,11 +182,13 @@ export function initDashboardCharts({ phases, services, activePhaseId, isDark })
             grid: { color: theme.grid },
             ticks: {
               stepSize: 1,
+              font: { size: 12 },
               callback: (v) => toPersianDigits(v),
             },
           },
           y: {
             grid: { display: false },
+            ticks: { font: { size: 12.5, weight: '600' } },
           },
         },
       },
@@ -197,7 +205,7 @@ export function highlightPhaseInChart(phases, activePhaseId) {
   if (!scalingChartInstance) return;
   const activeIdx = Math.max(0, phases.findIndex((p) => p.id === activePhaseId));
   scalingChartInstance.data.datasets[0].backgroundColor = phases.map((_, i) =>
-    i === activeIdx ? 'rgba(21, 128, 61, 0.95)' : 'rgba(21, 128, 61, 0.42)',
+    i === activeIdx ? 'rgba(21, 128, 61, 0.92)' : 'rgba(21, 128, 61, 0.35)',
   );
   scalingChartInstance.update('none');
 }

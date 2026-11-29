@@ -7,6 +7,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,7 +20,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif'],
+            sans: ['Vazirmatn', 'Segoe UI', 'Tahoma', 'system-ui', 'sans-serif'],
           },
           colors: {
             navy: {
@@ -55,7 +57,7 @@
   <!-- پوسته مدرن داشبورد (سایدبار دسکتاپ + نوار موبایل) -->
   <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- نوار ناوبری کناری دسکتاپ (RTL Right Rail) -->
+    <!-- نوار ناوبری کناری دسکتاپ -->
     <aside class="app-rail hidden lg:flex lg:w-72 lg:flex-col lg:justify-between lg:sticky lg:top-0 lg:h-screen text-white shrink-0 border-l border-white/10 shadow-xl z-30">
       <div class="p-5 space-y-6 overflow-y-auto">
         <!-- هویت و عنوان -->
@@ -66,61 +68,61 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-sm font-extrabold leading-snug text-white">آزمایشگاه هوشمند شهری</h1>
-            <p class="text-[11px] text-sky-200/80 mt-0.5 leading-relaxed">داشبورد الگوی عملیاتی | فصل ۴</p>
+            <h1 class="text-base font-extrabold leading-snug text-white">آزمایشگاه هوشمند شهری</h1>
+            <p class="text-xs text-sky-200/80 mt-0.5 leading-relaxed">داشبورد الگوی عملیاتی | فصل ۴</p>
           </div>
         </div>
 
         <!-- ناوبری ۵ تب -->
         <nav class="space-y-1.5" role="tablist" aria-label="بخش‌های اصلی داشبورد">
           <button type="button" role="tab" data-nav-tab="tab1" data-nav-surface="rail" aria-selected="true"
-            class="nav-item-active w-full text-right rounded-xl px-3.5 py-2.5 text-xs font-bold transition flex items-center justify-between gap-2 hover:bg-white/10">
+            class="nav-item-active w-full text-right rounded-xl px-3.5 py-3 text-[13px] font-bold transition flex items-center justify-between gap-2 hover:bg-white/10">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
               <span>۱. خلاصه و نقشه راه فازی</span>
             </span>
-            <span class="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">۴ فاز</span>
+            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[11px]">۴ فاز</span>
           </button>
 
           <button type="button" role="tab" data-nav-tab="tab2" data-nav-surface="rail" aria-selected="false"
-            class="w-full text-right rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
+            class="w-full text-right rounded-xl px-3.5 py-3 text-[13px] font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
               <span>۲. کاوشگر سبد ۱۹ خدمتی</span>
             </span>
-            <span class="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">۱۹</span>
+            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[11px]">۱۹</span>
           </button>
 
           <button type="button" role="tab" data-nav-tab="tab3" data-nav-surface="rail" aria-selected="false"
-            class="w-full text-right rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
+            class="w-full text-right rounded-xl px-3.5 py-3 text-[13px] font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
               <span>۳. گردش کار و سناریو</span>
             </span>
-            <span class="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">۸ گام</span>
+            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[11px]">۸ گام</span>
           </button>
 
           <button type="button" role="tab" data-nav-tab="tab4" data-nav-surface="rail" aria-selected="false"
-            class="w-full text-right rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
+            class="w-full text-right rounded-xl px-3.5 py-3 text-[13px] font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
               <span>۴. حکمرانی و ساختار ۷ واحدی</span>
             </span>
-            <span class="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">۷ واحد</span>
+            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[11px]">۷ واحد</span>
           </button>
 
           <button type="button" role="tab" data-nav-tab="tab5" data-nav-surface="rail" aria-selected="false"
-            class="w-full text-right rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
+            class="w-full text-right rounded-xl px-3.5 py-3 text-[13px] font-bold text-slate-300 transition flex items-center justify-between gap-2 hover:bg-white/10 hover:text-white">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
               <span>۵. مالی، داده و مدیریت ریسک</span>
             </span>
-            <span class="rounded-md bg-white/15 px-1.5 py-0.5 text-[10px]">۸ ریسک</span>
+            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[11px]">۸ ریسک</span>
           </button>
         </nav>
 
         <!-- تضمین‌های سه‌گانه الگو -->
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2 text-[11px]">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5 text-xs">
           <div class="font-bold text-sky-200 mb-1">اصول حاکم الگوی عملیاتی</div>
           <div class="flex items-center gap-2 text-emerald-200">
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
@@ -137,21 +139,26 @@
         </div>
       </div>
 
-      <!-- ابزارهای پایین سایدبار -->
+      <!-- ابزارهای خوانایی و نمایش -->
       <div class="p-4 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button type="button" data-action="toggle-font-scale"
+          class="col-span-2 rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition flex items-center justify-center gap-2">
+          <span class="font-extrabold text-sky-300">آ+</span>
+          <span data-font-label>اندازه‌ی متن: استاندارد</span>
+        </button>
         <button type="button" data-action="toggle-theme"
-          class="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          class="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
           <span data-theme-label>حالت شب</span>
         </button>
         <button type="button" data-action="print-report"
-          class="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-[11px] font-bold text-white transition flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+          class="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
           <span>چاپ / PDF</span>
         </button>
         <button type="button" data-action="toggle-fullscreen"
-          class="col-span-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 px-3 py-2 text-[11px] font-bold text-sky-100 transition flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+          class="col-span-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 px-3 py-2 text-xs font-bold text-sky-100 transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
           <span data-fs-label>نمای تمام‌صفحه</span>
         </button>
       </div>
@@ -160,18 +167,19 @@
     <!-- ستون محتوای اصلی -->
     <div class="flex-1 min-w-0 flex flex-col">
 
-      <!-- هدر موبایل و تبلت (زیر lg) -->
+      <!-- هدر موبایل و تبلت -->
       <header class="mobile-topbar lg:hidden sticky top-0 z-40 bg-navy text-white shadow-lg border-b border-white/10">
         <div class="px-4 py-3 flex items-center justify-between gap-3">
           <div>
-            <h1 class="text-sm sm:text-base font-extrabold leading-snug">داشبورد آزمایشگاه هوشمند شهری</h1>
-            <p class="text-[11px] text-slate-300">الگوی عملیاتی فصل ۴ | همگرایی برنامه‌ریزی و طراحی</p>
+            <h1 class="text-base font-extrabold leading-snug">آزمایشگاه هوشمند شهری</h1>
+            <p class="text-xs text-slate-300">الگوی عملیاتی فصل ۴</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-action="toggle-theme" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-[11px] font-bold">
+            <button type="button" data-action="toggle-font-scale" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold" title="تغییر اندازه‌ی فونت">آ+</button>
+            <button type="button" data-action="toggle-theme" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold">
               <span data-theme-label>حالت شب</span>
             </button>
-            <button type="button" data-action="toggle-fullscreen" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-[11px] font-bold">
+            <button type="button" data-action="toggle-fullscreen" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold">
               <span data-fs-label>تمام‌صفحه</span>
             </button>
           </div>
@@ -180,178 +188,180 @@
         <nav class="bg-white text-slate-700 border-t border-slate-200/80 px-3 py-2">
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
             <button type="button" role="tab" data-nav-tab="tab1" data-nav-surface="mobile" aria-selected="true"
-              class="tab-btn tab-btn-active whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold transition">۱. نقشه راه فازی</button>
+              class="tab-btn tab-btn-active whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition">۱. نقشه راه فازی</button>
             <button type="button" role="tab" data-nav-tab="tab2" data-nav-surface="mobile" aria-selected="false"
-              class="tab-btn whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">۲. سبد ۱۹ خدمتی</button>
+              class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">۲. سبد ۱۹ خدمتی</button>
             <button type="button" role="tab" data-nav-tab="tab3" data-nav-surface="mobile" aria-selected="false"
-              class="tab-btn whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">۳. گردش کار و سناریو</button>
+              class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">۳. گردش کار و سناریو</button>
             <button type="button" role="tab" data-nav-tab="tab4" data-nav-surface="mobile" aria-selected="false"
-              class="tab-btn whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">۴. حکمرانی و ۷ واحد</button>
+              class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">۴. حکمرانی و ۷ واحد</button>
             <button type="button" role="tab" data-nav-tab="tab5" data-nav-surface="mobile" aria-selected="false"
-              class="tab-btn whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">۵. مالی، داده و ریسک</button>
+              class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">۵. مالی، داده و ریسک</button>
           </div>
         </nav>
       </header>
 
       <!-- نوار خلاصه دسکتاپ بالای محتوا -->
-      <div class="hidden lg:flex items-center justify-between px-6 py-3.5 bg-white border-b border-slate-200/80 no-print">
+      <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b border-slate-200/80 no-print">
         <div>
-          <h2 class="text-sm font-extrabold text-navy">خلاصه‌ی اجرایی فصل ۴ | پشتیبان تصمیم‌گیری مبتنی بر شواهد</h2>
-          <p class="text-xs text-slate-500">محوریت همگرایی برنامه‌ریزی شهری (مقیاس کلان) و طراحی شهری (مقیاس خرد)</p>
+          <h2 class="text-base font-extrabold text-navy">خلاصه‌ی اجرایی فصل ۴ | پشتیبان تصمیم‌گیری مبتنی بر شواهد</h2>
+          <p class="text-xs text-slate-500 mt-0.5">همگرایی برنامه‌ریزی شهری (مقیاس کلان) و طراحی شهری (مقیاس خرد)</p>
         </div>
-        <div class="flex items-center gap-2 text-[11px] font-bold">
-          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-2.5 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
-          <span class="rounded-lg bg-sky-50 text-labTeal border border-sky-200 px-2.5 py-1">۸ مرحله / ۴ دروازه</span>
-          <span class="rounded-lg bg-purple-50 text-labPurple border border-purple-200 px-2.5 py-1">افق ۳ فازی تا ۱۴۱۲</span>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1">۱۹ خدمت بومی‌سازی‌شده</span>
+          <span class="rounded-lg bg-sky-50 text-labTeal border border-sky-200 px-3 py-1">۸ مرحله / ۴ دروازه</span>
+          <span class="rounded-lg bg-purple-50 text-labPurple border border-purple-200 px-3 py-1">افق ۳ فازی تا ۱۴۱۲</span>
         </div>
       </div>
 
       <!-- بدنه اصلی داشبورد -->
-      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
 
         <!-- تب ۱: خلاصه مدیریتی و نقشه راه فازی -->
-        <section id="tab1" class="tab-panel fade-in space-y-6">
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <section id="tab1" class="tab-panel fade-in space-y-7">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">نقشه‌ی راه استقرار پله‌پله‌ی آزمایشگاه (از پایلوت تا شبکه‌سازی)</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  برای مشاهده‌ی نیاز دقیق نیروی انسانی، توافق‌های داده‌ای، سخت‌افزار و شرط گذار هر مرحله، روی فاز مورد نظر کلیک کنید:
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">نقشه‌ی راه استقرار پله‌پله‌ی آزمایشگاه</h2>
+                <p class="text-sm text-slate-600 mt-1">
+                  هر فاز را انتخاب کنید تا ظرفیت تیم، توافق‌های داده‌ای، زیرساخت و شرایط گذار به مرحله‌ی بعد را ببینید:
                 </p>
               </div>
-              <span id="phaseHorizonBadge" class="inline-flex items-center rounded-xl bg-sky-50 border border-sky-200 px-3 py-1.5 text-xs font-bold text-labTeal self-start md:self-auto">
+              <span id="phaseHorizonBadge" class="inline-flex items-center rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-1.5 text-xs font-bold text-labTeal self-start md:self-auto">
                 افق پیشنهادی: تا ۱۴۰۷
               </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5" id="phaseSelectorGrid"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" id="phaseSelectorGrid"></div>
 
-            <!-- ۴ کارت KPI مدیریتی -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
-              <div class="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4">
-                <div class="flex items-center justify-between text-labEmerald mb-1.5">
-                  <span class="text-xs font-bold">خدمات فعال در سبد</span>
-                  <span id="kpiServicesNum" class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-sm font-extrabold">۵</span>
+            <!-- ۴ کارت KPI مدیریتی با ظاهر آرام و خوانا -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#15803D]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-labEmerald">خدمات فعال در سبد</span>
+                  <span id="kpiServicesNum" class="w-8 h-8 rounded-xl bg-emerald-100 text-labEmerald flex items-center justify-center text-sm font-extrabold">۵</span>
                 </div>
-                <div id="kpiServices" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></div>
-                <p id="kpiServicesSub" class="text-xs text-slate-600 mt-1.5"></p>
+                <div id="kpiServices" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <p id="kpiServicesSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-sky-200/80 bg-sky-50/40 p-4">
-                <div class="flex items-center justify-between text-labTeal mb-1.5">
-                  <span class="text-xs font-bold">نیروی انسانی (معادل تمام‌وقت)</span>
-                  <span class="w-8 h-8 rounded-xl bg-sky-100 flex items-center justify-center text-xs font-extrabold">FTE</span>
+              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#0E7490]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-labTeal">نیروی انسانی (FTE)</span>
+                  <span class="w-8 h-8 rounded-xl bg-sky-100 text-labTeal flex items-center justify-center text-xs font-extrabold">نفر</span>
                 </div>
-                <div id="kpiFTE" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></div>
-                <p id="kpiFTESub" class="text-xs text-slate-600 mt-1.5"></p>
+                <div id="kpiFTE" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <p id="kpiFTESub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4">
-                <div class="flex items-center justify-between text-labAmber mb-1.5">
-                  <span class="text-xs font-bold">توافق‌های داده‌ای لازم</span>
-                  <span class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center">
+              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#B45309]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-labAmber">توافق‌های داده‌ای</span>
+                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-labAmber flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
                   </span>
                 </div>
-                <div id="kpiAgreements" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></div>
-                <p id="kpiAgreementsSub" class="text-xs text-slate-600 mt-1.5"></p>
+                <div id="kpiAgreements" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <p id="kpiAgreementsSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
 
-              <div class="rounded-2xl border border-purple-200/80 bg-purple-50/40 p-4">
-                <div class="flex items-center justify-between text-labPurple mb-1.5">
-                  <span class="text-xs font-bold">زیرساخت سخت‌افزاری</span>
-                  <span class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center">
+              <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5 border-t-4 border-t-[#5B21B6]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-labPurple">زیرساخت سخت‌افزاری</span>
+                  <span class="w-8 h-8 rounded-xl bg-purple-100 text-labPurple flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
                   </span>
                 </div>
-                <div id="kpiHardware" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></div>
-                <p id="kpiHardwareSub" class="text-xs text-slate-600 mt-1.5"></p>
+                <div id="kpiHardware" class="text-base font-extrabold text-slate-900 leading-snug"></div>
+                <p id="kpiHardwareSub" class="text-xs sm:text-[13px] text-slate-600 mt-2"></p>
               </div>
             </div>
 
             <!-- خدمات اضافه‌شده + شرط گذار -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-5">
-              <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-xs sm:text-sm font-bold text-navy flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-labEmerald"></span>
-                    خدمات فعال یا اضافه‌شده در این فاز
-                  </h3>
-                  <span class="text-[11px] text-slate-500">برای شناسنامه‌ی کامل روی هر خدمت کلیک کنید</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 rounded-2xl bg-slate-50/80 border border-slate-200/80 p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-navy flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-labEmerald"></span>
+                      خدمات فعال یا اضافه‌شده در این فاز
+                    </h3>
+                    <span class="text-xs text-slate-500">برای دیدن شناسنامه کلیک کنید</span>
+                  </div>
+                  <div id="phaseAddedServices" class="flex flex-wrap gap-2.5"></div>
                 </div>
-                <div id="phaseAddedServices" class="flex flex-wrap gap-2"></div>
-                <p id="phaseCoreQuestion" class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-200 leading-relaxed"></p>
+                <p id="phaseCoreQuestion" class="text-sm text-slate-700 pt-3.5 border-t border-slate-200/80 leading-relaxed font-medium"></p>
               </div>
 
-              <div class="lg:col-span-5 rounded-2xl bg-amber-50/70 border border-amber-300/80 p-4">
-                <h3 class="text-xs sm:text-sm font-bold text-labAmber mb-2 flex items-center gap-2">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              <div class="lg:col-span-5 rounded-2xl bg-amber-50/60 border border-amber-200/90 p-5">
+                <h3 class="text-sm sm:text-base font-extrabold text-labAmber mb-3 flex items-center gap-2">
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                   <span id="gateTitle">شرط گذار به فاز بعد (Gate)</span>
                 </h3>
-                <ul id="phaseGateList" class="space-y-1.5 text-xs text-slate-700 leading-relaxed list-disc list-inside"></ul>
+                <ul id="phaseGateList" class="space-y-2.5 text-sm text-slate-700"></ul>
               </div>
             </div>
           </div>
 
           <!-- نمودارهای تحلیلی -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-              <div class="flex items-center justify-between mb-3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="text-sm sm:text-base font-bold text-navy">رشد تدریجی خدمات و نیروی انسانی در چهار مرحله</h3>
-                  <p class="text-xs text-slate-500 mt-0.5">از هسته‌ی چابک پایلوت (۸.۵ نفر / ۵ خدمت) تا مقیاس شبکه‌ی چندشهری (۲۳ نفر / ۱۹ خدمت)</p>
+                  <h3 class="text-base font-extrabold text-navy">رشد تدریجی خدمات و نیروی انسانی در چهار مرحله</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1">از هسته‌ی چابک پایلوت (۸.۵ نفر / ۵ خدمت) تا مقیاس شبکه‌ی چندشهری (۲۳ نفر / ۱۹ خدمت)</p>
                 </div>
-                <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">بخش ۴-۳-۶ و ۴-۵-۳</span>
+                <span class="shrink-0 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">بخش ۴-۳-۶ و ۴-۵-۳</span>
               </div>
-              <div class="relative h-64 sm:h-72 w-full">
+              <div class="relative h-72 w-full">
                 <canvas id="scalingChart"></canvas>
               </div>
             </div>
 
-            <div class="lg:col-span-5 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between">
+            <div class="lg:col-span-5 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-sm sm:text-base font-bold text-navy">واقع‌گرایی فنی: تفکیک روش ۱۹ خدمت</h3>
-                  <span class="rounded-lg bg-purple-50 text-labPurple px-2.5 py-1 text-[11px] font-bold">نسخه‌ی ابتدایی</span>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h3 class="text-base font-extrabold text-navy">واقع‌گرایی فنی: تفکیک روش ۱۹ خدمت</h3>
+                  <span class="rounded-lg bg-purple-50 text-labPurple px-2.5 py-1 text-xs font-bold">نسخه‌ی ابتدایی</span>
                 </div>
-                <p class="text-xs text-slate-500 mb-3">یادگیری ماشین فقط جایی به کار می‌رود که داده‌ی برچسب‌دار و ارزش تصمیمی دارد.</p>
-                <div class="relative h-52 w-full">
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">یادگیری ماشین فقط جایی به کار می‌رود که داده‌ی برچسب‌دار و ارزش تصمیمی دارد.</p>
+                <div class="relative h-60 w-full">
                   <canvas id="methodChart"></canvas>
                 </div>
               </div>
-              <div class="mt-3 rounded-xl bg-purple-50/70 border border-purple-200 p-3 text-xs text-slate-700 leading-relaxed">
-                <strong class="text-labPurple">پرهیز از فناوری‌زدگی:</strong> در نسخه‌ی ابتدایی تنها <strong>۶ خدمت از ۱۹ خدمت</strong> اساساً مبتنی بر یادگیری ماشین‌اند و روش‌های کلاسیکِ آزمون‌پس‌داده (نحو فضا، CFD و CUSUM) حفظ شده‌اند.
+              <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="text-labPurple">پرهیز از فناوری‌زدگی:</strong> در نسخه‌ی ابتدایی تنها <strong>۶ خدمت از ۱۹ خدمت</strong> مبتنی بر یادگیری ماشین‌اند و روش‌های کلاسیکِ آزمون‌پس‌داده (نحو فضا، CFD و CUSUM) حفظ شده‌اند.
               </div>
             </div>
           </div>
 
           <!-- نمودار آمادگی بر اساس شاخه + مسیر ۴ گام -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-4 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-              <h3 class="text-sm font-bold text-navy mb-1">میانگین شاخص آمادگی به تفکیک شاخه</h3>
-              <p class="text-xs text-slate-500 mb-3">ارزیابی بر مبنای ۴ معیار در مقیاس ۰ تا ۶</p>
-              <div class="relative h-44 w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6">
+              <h3 class="text-base font-extrabold text-navy mb-1">میانگین شاخص آمادگی</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mb-4">ارزیابی بر مبنای ۴ معیار در مقیاس ۰ تا ۶</p>
+              <div class="relative h-48 w-full">
                 <canvas id="readinessChart"></canvas>
               </div>
             </div>
 
-            <div class="lg:col-span-8 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
+            <div class="lg:col-span-8 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <h3 class="text-sm sm:text-base font-bold text-navy">مسیر علمی تدوین الگوی عملیاتی در فصل چهارم</h3>
+                <h3 class="text-base font-extrabold text-navy">مسیر علمی تدوین الگوی عملیاتی در فصل چهارم</h3>
                 <span class="text-xs text-slate-500">شفافیت شواهد: الف (مرجع) | ب (ترکیبی) | ج (پیشنهاد پژوهشگر)</span>
               </div>
-              <div id="fourStepsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+              <div id="fourStepsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </div>
           </div>
         </section>
 
         <!-- تب ۲: کاوشگر سبد ۱۹ خدمتی -->
-        <section id="tab2" class="tab-panel hidden fade-in space-y-5">
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 space-y-4">
+        <section id="tab2" class="tab-panel hidden fade-in space-y-6">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">کاوشگر تعاملی سبد ۱۹ خدمتی آزمایشگاه</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">روی هر خدمت کلیک کنید تا شناسنامه‌ی اجرایی، کد داده، ابزار متن‌باز، مالک RACI و ملاحظات اخلاقی آن باز شود.</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">کاوشگر تعاملی سبد ۱۹ خدمتی آزمایشگاه</h2>
+                <p class="text-sm text-slate-600 mt-1">روی هر خدمت کلیک کنید تا شناسنامه‌ی اجرایی ۱۵ فیلدی، کد داده، ابزار متن‌باز و ملاحظات اخلاقی آن باز شود.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <span id="serviceCountBadge" class="rounded-xl bg-navy/10 text-navy px-3 py-1.5 text-xs font-bold">نمایش ۱۹ از ۱۹ خدمت</span>
@@ -359,10 +369,10 @@
                   <button type="button" id="viewModeGridBtn" data-action="view-grid">کارتی</button>
                   <button type="button" id="viewModeTableBtn" data-action="view-table">جدولی</button>
                 </div>
-                <button type="button" data-action="export-csv" class="rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-bold text-labEmerald transition">
+                <button type="button" data-action="export-csv" class="rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-1.5 text-xs font-bold text-labEmerald transition">
                   خروجی CSV
                 </button>
-                <button type="button" id="btnResetFilters" data-action="reset-filters" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition">
+                <button type="button" id="btnResetFilters" data-action="reset-filters" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition">
                   بازنشانی
                 </button>
               </div>
@@ -375,10 +385,10 @@
               <button type="button" data-branch="مشترک" class="branch-pill">زیرساختی و مشترک (۶)</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               <div>
-                <label for="filterPhase" class="block text-[11px] font-bold text-slate-500 mb-1">فیلتر فاز استقرار</label>
-                <select id="filterPhase" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800">
+                <label for="filterPhase" class="block text-xs font-bold text-slate-600 mb-1.5">فاز استقرار</label>
+                <select id="filterPhase" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800">
                   <option value="all">همه‌ی فازها</option>
                   <option value="فاز ۱">فاز ۱ (پایلوت تا ۱۴۰۷)</option>
                   <option value="فاز ۲-الف">فاز ۲-الف (بدون توافق جدید)</option>
@@ -388,8 +398,8 @@
               </div>
 
               <div>
-                <label for="filterMethod" class="block text-[11px] font-bold text-slate-500 mb-1">ماهیت روش</label>
-                <select id="filterMethod" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800">
+                <label for="filterMethod" class="block text-xs font-bold text-slate-600 mb-1.5">ماهیت روش</label>
+                <select id="filterMethod" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800">
                   <option value="all">همه‌ی روش‌ها</option>
                   <option value="یادگیری ماشین">یادگیری ماشین (۶)</option>
                   <option value="ترکیبی">ترکیبی (۴)</option>
@@ -399,8 +409,8 @@
               </div>
 
               <div>
-                <label for="filterRisk" class="block text-[11px] font-bold text-slate-500 mb-1">سطح ریسک اخلاقی</label>
-                <select id="filterRisk" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800">
+                <label for="filterRisk" class="block text-xs font-bold text-slate-600 mb-1.5">ریسک اخلاقی</label>
+                <select id="filterRisk" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800">
                   <option value="all">همه‌ی سطوح ریسک</option>
                   <option value="پایین">پایین (نظارت C)</option>
                   <option value="متوسط">متوسط (دروازه‌ی اخلاقی G)</option>
@@ -409,8 +419,8 @@
               </div>
 
               <div>
-                <label for="filterSort" class="block text-[11px] font-bold text-slate-500 mb-1">مرتب‌سازی</label>
-                <select id="filterSort" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800">
+                <label for="filterSort" class="block text-xs font-bold text-slate-600 mb-1.5">مرتب‌سازی</label>
+                <select id="filterSort" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800">
                   <option value="default">ترتیب سبد</option>
                   <option value="readiness-desc">بیشترین آمادگی</option>
                   <option value="readiness-asc">کمترین آمادگی</option>
@@ -420,14 +430,14 @@
               </div>
 
               <div>
-                <label for="filterSearch" class="block text-[11px] font-bold text-slate-500 mb-1">جستجو در عنوان، ابزار یا داده</label>
-                <input id="filterSearch" type="search" placeholder="مثلاً: م۸، انرژی، OpenFOAM، GVI..."
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800" />
+                <label for="filterSearch" class="block text-xs font-bold text-slate-600 mb-1.5">جستجوی سریع</label>
+                <input id="filterSearch" type="search" placeholder="م۸، انرژی، OpenFOAM، GVI..."
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm text-slate-800" />
               </div>
             </div>
 
-            <div class="rounded-xl bg-amber-50 border border-amber-200/90 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-950 leading-relaxed">
-              <svg class="w-4 h-4 text-labAmber shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200 px-4 py-3 flex items-start gap-3 text-sm text-amber-950 leading-relaxed">
+              <svg class="w-5 h-5 text-labAmber shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
               <div>
                 <strong>شفافیت علمی:</strong> بُعد اقتصادی ضعیف‌ترین بُعد سبد است (در شاخه‌ی طراحی خدمت مستقلی ندارد، در فاز ۲ به پیش‌بینی انرژی «م۳» متکی است و ارزش‌گذاری خودکار املاک به دلیل نبود داده‌ی باز مبادلات ملکی به فاز ۳ موکول شده است).
               </div>
@@ -438,170 +448,170 @@
         </section>
 
         <!-- تب ۳: گردش کار و سناریوی عملی کلان به خرد -->
-        <section id="tab3" class="tab-panel hidden fade-in space-y-6">
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+        <section id="tab3" class="tab-panel hidden fade-in space-y-7">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">گردش کار استاندارد ۸ مرحله‌ای و ۴ دروازه‌ی مبتنی بر ریسک</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">هر ۱۹ خدمت از این اسکلت یکسان عبور می‌کنند. روی هر مرحله کلیک کنید تا مسئول، خروجی «پرونده‌ی اجرا» و نقش شهرداری نمایش داده شود.</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">گردش کار استاندارد ۸ مرحله‌ای و ۴ دروازه‌ی مبتنی بر ریسک</h2>
+                <p class="text-sm text-slate-600 mt-1">هر ۱۹ خدمت از این مسیر یکسان عبور می‌کنند. روی هر مرحله کلیک کنید تا مسئول، خروجی «پرونده‌ی اجرا» و نقش شهرداری نمایش داده شود.</p>
               </div>
-              <span class="rounded-xl bg-amber-50 border border-amber-200 text-labAmber px-3 py-1.5 text-xs font-bold self-start">
+              <span class="rounded-xl bg-amber-50 border border-amber-200 text-labAmber px-3.5 py-1.5 text-xs font-bold self-start">
                 تأیید اخلاقی در ۲ نقطه (دروازه‌ی ۱ و ۴)
               </span>
             </div>
 
-            <div id="workflowStepsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-            <div id="workflowDetailPanel" class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-5 transition-all"></div>
+            <div id="workflowStepsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+            <div id="workflowDetailPanel" class="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 sm:p-6 transition-all"></div>
 
-            <div class="mt-5 pt-4 border-t border-slate-200">
-              <h3 class="text-xs sm:text-sm font-bold text-navy mb-2.5">۶ حلقه‌ی بازخورد برای بستن چرخه پس از اقدام شهرداری (جدول ۴-۹۸):</h3>
-              <div id="feedbackLoopsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+            <div class="pt-4 border-t border-slate-200/80">
+              <h3 class="text-sm font-extrabold text-navy mb-3">۶ حلقه‌ی بازخورد برای بستن چرخه پس از اقدام شهرداری (جدول ۴-۹۸):</h3>
+              <div id="feedbackLoopsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
           </div>
 
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <span class="inline-block rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold mb-1">
+                <span class="inline-block rounded-lg bg-emerald-50 text-labEmerald border border-emerald-200 px-3 py-1 text-xs font-bold mb-2">
                   نمایش عینی نوآوری اصلی پژوهش
                 </span>
-                <h2 class="text-base sm:text-lg font-bold text-navy">سناریوی عملی همگرایی کلان به خرد: اتصال «م۱» به «م۸» از راه لایه‌ی مشترک</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">چگونه داده‌ی پایش آلودگی سطح منطقه، مستقیم به گزینه‌ی طراحی کالبدی محله و تصمیم شهردار تبدیل می‌شود؟ (پشتیبانی از کلیدهای جهت‌نما ← و →)</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">سناریوی عملی همگرایی کلان به خرد: اتصال «م۱» به «م۸»</h2>
+                <p class="text-sm text-slate-600 mt-1">چگونه داده‌ی پایش آلودگی سطح منطقه، مستقیم به گزینه‌ی طراحی کالبدی محله و تصمیم شهردار تبدیل می‌شود؟ (پشتیبانی از کلیدهای ← و →)</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-action="scenario-prev" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition">گام قبل</button>
-                <button type="button" data-action="scenario-next" class="rounded-xl bg-navy hover:bg-navy-light px-3.5 py-2 text-xs font-bold text-white transition">گام بعد ←</button>
+                <button type="button" data-action="scenario-prev" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-700 transition">گام قبل</button>
+                <button type="button" data-action="scenario-next" class="rounded-xl bg-navy hover:bg-navy-light px-4 py-2 text-xs font-bold text-white transition">گام بعد ←</button>
               </div>
             </div>
 
-            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4">
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
               <div id="scenarioProgressBar" class="h-full rounded-full bg-labEmerald transition-all duration-300" style="width: 20%"></div>
             </div>
 
-            <div id="scenarioStepperBar" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-5"></div>
-            <div id="scenarioStageCard" class="rounded-2xl border-2 border-navy/15 bg-gradient-to-l from-slate-50 to-white p-5"></div>
+            <div id="scenarioStepperBar" class="grid grid-cols-1 sm:grid-cols-5 gap-3"></div>
+            <div id="scenarioStageCard" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6"></div>
           </div>
         </section>
 
         <!-- تب ۴: حکمرانی، تفاهم‌نامه شهرداری و ساختار ۷ واحدی -->
-        <section id="tab4" class="tab-panel hidden fade-in space-y-6">
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+        <section id="tab4" class="tab-panel hidden fade-in space-y-7">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">مدل حکمرانی مشارکتی: مارپیچ چهارگانه و قرارداد 4P</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">الگوی غالب ۷ از ۱۰ آزمایشگاه برتر جهان: رهبری نهاد پژوهشی با شراکت رسمی شهرداری به عنوان شریک مکانی و مالک تصمیم.</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">مدل حکمرانی مشارکتی: مارپیچ چهارگانه و قرارداد 4P</h2>
+                <p class="text-sm text-slate-600 mt-1">الگوی غالب ۷ از ۱۰ آزمایشگاه برتر جهان: رهبری نهاد پژوهشی با شراکت رسمی شهرداری به عنوان شریک مکانی و مالک تصمیم.</p>
               </div>
-              <div class="rounded-xl bg-navy text-white px-4 py-2 text-xs font-bold shadow-sm">
-                میزبان پیشنهادی: نهاد پژوهشی-نخبگانی + شراکت رسمی دانشگاه + تفاهم‌نامه‌ی نهادی شهرداری
+              <div class="rounded-xl bg-navy text-white px-4 py-2.5 text-xs font-bold shadow-sm self-start lg:self-auto">
+                میزبان پیشنهادی: نهاد پژوهشی-نخبگانی + شراکت رسمی دانشگاه + تفاهم‌نامه‌ی شهرداری
               </div>
             </div>
 
-            <div id="quadrupleHelixGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            <div id="quadrupleHelixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
           </div>
 
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="mb-4">
-              <h2 class="text-base sm:text-lg font-bold text-navy">چارت سازمانی تعاملی (۷ واحد تخصصی در ۳ لایه)</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">روی هر واحد کلیک کنید تا رسالت، نقش‌های کلیدی، خدمات مالک (با لینک مستقیم شناسنامه) و نیروی انسانی آن نمایش داده شود.</p>
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-navy">چارت سازمانی تعاملی (۷ واحد تخصصی در ۳ لایه)</h2>
+              <p class="text-sm text-slate-600 mt-1">روی هر واحد کلیک کنید تا رسالت، نقش‌های کلیدی، خدمات مالک (با لینک مستقیم شناسنامه) و نیروی انسانی آن نمایش داده شود.</p>
             </div>
 
-            <div class="space-y-3">
+            <div class="space-y-4">
               <div class="text-xs font-extrabold text-slate-500">لایه‌ی ۱: حاکمیتی و نظارتی</div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <button type="button" data-org="steering" class="org-btn text-right rounded-2xl border-2 border-navy/25 bg-navy/5 hover:border-navy p-4 transition">
-                  <div class="text-xs font-extrabold text-navy">کمیته‌ی راهبری (۴ رکن + ناظر ملی)</div>
-                  <p class="text-[11px] text-slate-600 mt-1">تصویب پهنه‌ی پایلوت، اولویت خدمات، مدل مالی و اتصال به سازمان ملی هوش مصنوعی</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                <button type="button" data-org="steering" class="org-btn text-right rounded-2xl border border-slate-200 bg-slate-50/80 hover:border-navy p-4 transition">
+                  <div class="text-sm font-extrabold text-navy">کمیته‌ی راهبری (۴ رکن + ناظر ملی)</div>
+                  <p class="text-xs text-slate-600 mt-1.5">تصویب پهنه‌ی پایلوت، اولویت خدمات، مدل مالی و اتصال به سازمان ملی هوش مصنوعی</p>
                 </button>
 
-                <button type="button" data-org="experts" class="org-btn text-right rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-navy p-4 transition">
-                  <div class="text-xs font-extrabold text-slate-800">پنل خبرگان / هیئت علمی مشورتی</div>
-                  <p class="text-[11px] text-slate-600 mt-1">تعیین آستانه‌های عددی (دقت مدل، سهم غیرگرنتی)، اعتبارسنجی و رصد فناوری</p>
+                <button type="button" data-org="experts" class="org-btn text-right rounded-2xl border border-slate-200 bg-slate-50/80 hover:border-navy p-4 transition">
+                  <div class="text-sm font-extrabold text-slate-800">پنل خبرگان / هیئت علمی مشورتی</div>
+                  <p class="text-xs text-slate-600 mt-1.5">تعیین آستانه‌های عددی (دقت مدل، سهم غیرگرنتی)، اعتبارسنجی و رصد فناوری</p>
                 </button>
 
-                <button type="button" data-org="ethics" class="org-btn text-right rounded-2xl border-2 border-rose-400 bg-rose-50/80 hover:border-rose-600 p-4 transition shadow-sm">
+                <button type="button" data-org="ethics" class="org-btn text-right rounded-2xl border border-rose-300 bg-rose-50/70 hover:border-rose-500 p-4 transition">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-rose-800">واحد ۷: اخلاق و کیفیت (مستقل)</span>
-                    <span class="rounded-md bg-rose-600 text-white px-2 py-0.5 text-[10px] font-bold">حق توقف فوری</span>
+                    <span class="text-sm font-extrabold text-rose-800">واحد ۷: اخلاق و کیفیت (مستقل)</span>
+                    <span class="rounded-md bg-rose-600 text-white px-2 py-0.5 text-xs font-bold">حق توقف فوری</span>
                   </div>
-                  <p class="text-[11px] text-rose-900/90 mt-1">مستقل از مدیر آزمایشگاه؛ گزارش مستقیم به کمیته‌ی راهبری؛ مالک هیچ خدمتی نیست</p>
+                  <p class="text-xs text-rose-900/90 mt-1.5">مستقل از مدیر آزمایشگاه؛ گزارش مستقیم به کمیته‌ی راهبری؛ مالک هیچ خدمتی نیست</p>
                 </button>
               </div>
 
-              <div class="text-xs font-extrabold text-slate-500 pt-2">لایه‌ی ۲: هماهنگی و مدیریت اجرایی</div>
+              <div class="text-xs font-extrabold text-slate-500 pt-1">لایه‌ی ۲: هماهنگی و مدیریت اجرایی</div>
               <div class="grid grid-cols-1">
-                <button type="button" data-org="exec" class="org-btn text-right rounded-2xl border-2 border-amber-300 bg-amber-50/50 hover:border-labAmber p-4 transition">
+                <button type="button" data-org="exec" class="org-btn text-right rounded-2xl border border-amber-300 bg-amber-50/50 hover:border-labAmber p-4 transition">
                   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <div class="text-xs sm:text-sm font-extrabold text-labAmber">مدیر آزمایشگاه و هسته‌ی اجرایی (شامل سفیر/رابط ثابت شهرداری)</div>
-                    <span class="rounded-lg bg-amber-100 text-labAmber px-2.5 py-1 text-[11px] font-bold self-start">قاعده: مدیر مالک هیچ خدمت فنی نیست</span>
+                    <div class="text-sm font-extrabold text-labAmber">مدیر آزمایشگاه و هسته‌ی اجرایی (شامل سفیر/رابط ثابت شهرداری)</div>
+                    <span class="rounded-lg bg-amber-100 text-labAmber px-3 py-1 text-xs font-bold self-start">قاعده: مدیر مالک هیچ خدمت فنی نیست</span>
                   </div>
-                  <p class="text-xs text-slate-600 mt-1">زمان‌بندی فازها، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایند پایه برای تعمیم</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1.5">زمان‌بندی فازها، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایند پایه برای تعمیم</p>
                 </button>
               </div>
 
-              <div class="text-xs font-extrabold text-slate-500 pt-2">لایه‌ی ۳: شش واحد عملیاتی (دو موتور مشترک + دو بازوی تخصصی + دو واحد واسط)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <button type="button" data-org="data" class="org-btn text-right rounded-2xl border-2 border-sky-200 bg-white hover:border-labTeal p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labTeal">۱. واحد داده (موتور مشترک)</span>
-                    <span class="text-[10px] font-bold bg-sky-50 text-labTeal px-2 py-0.5 rounded-md">مالک م۶</span>
+              <div class="text-xs font-extrabold text-slate-500 pt-1">لایه‌ی ۳: شش واحد عملیاتی (دو موتور مشترک + دو بازوی تخصصی + دو واحد واسط)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <button type="button" data-org="data" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labTeal p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labTeal">۱. واحد داده (موتور مشترک)</span>
+                    <span class="text-xs font-bold bg-sky-50 text-labTeal px-2.5 py-0.5 rounded-md">مالک م۶</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">حضور اجرایی در ۱۷ از ۱۹ خدمت (گلوگاه اصلی بار)</p>
+                  <p class="text-xs text-slate-600 mt-1.5">حضور اجرایی در ۱۷ از ۱۹ خدمت (گلوگاه اصلی بار)</p>
                 </button>
 
-                <button type="button" data-org="ai" class="org-btn text-right rounded-2xl border-2 border-purple-200 bg-white hover:border-labPurple p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labPurple">۲. هسته‌ی تحلیل و هوش مصنوعی</span>
-                    <span class="text-[10px] font-bold bg-purple-50 text-labPurple px-2 py-0.5 rounded-md">پشتیبان ۱۵ خدمت</span>
+                <button type="button" data-org="ai" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labPurple p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labPurple">۲. هسته‌ی تحلیل و هوش مصنوعی</span>
+                    <span class="text-xs font-bold bg-purple-50 text-labPurple px-2.5 py-0.5 rounded-md">پشتیبان ۱۵ خدمت</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">ساخت مدل همه‌ی بازوها، اعتبارسنجی مکانی و نسخه‌گذاری</p>
+                  <p class="text-xs text-slate-600 mt-1.5">ساخت مدل همه‌ی بازوها، اعتبارسنجی مکانی و نسخه‌گذاری</p>
                 </button>
 
-                <button type="button" data-org="planning" class="org-btn text-right rounded-2xl border-2 border-emerald-200 bg-white hover:border-labEmerald p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labEmerald">۳. بازوی برنامه‌ریزی شهری</span>
-                    <span class="text-[10px] font-bold bg-emerald-50 text-labEmerald px-2 py-0.5 rounded-md">مالک ۸ خدمت</span>
+                <button type="button" data-org="planning" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labEmerald p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labEmerald">۳. بازوی برنامه‌ریزی شهری</span>
+                    <span class="text-xs font-bold bg-emerald-50 text-labEmerald px-2.5 py-0.5 rounded-md">مالک ۸ خدمت</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">تعریف مسئله و تفسیر خروجی در مقیاس شهر و منطقه</p>
+                  <p class="text-xs text-slate-600 mt-1.5">تعریف مسئله و تفسیر خروجی در مقیاس شهر و منطقه</p>
                 </button>
 
-                <button type="button" data-org="design" class="org-btn text-right rounded-2xl border-2 border-purple-200 bg-white hover:border-labPurple p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labPurple">۴. بازوی طراحی شهری</span>
-                    <span class="text-[10px] font-bold bg-purple-50 text-labPurple px-2 py-0.5 rounded-md">مالک ۵ خدمت</span>
+                <button type="button" data-org="design" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labPurple p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labPurple">۴. بازوی طراحی شهری</span>
+                    <span class="text-xs font-bold bg-purple-50 text-labPurple px-2.5 py-0.5 rounded-md">مالک ۵ خدمت</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">تعریف قیود، ارزیابی گزینه‌های م۸ و مقیاس بلوک/خیابان</p>
+                  <p class="text-xs text-slate-600 mt-1.5">تعریف قیود، ارزیابی گزینه‌های م۸ و مقیاس بلوک/خیابان</p>
                 </button>
 
-                <button type="button" data-org="twin" class="org-btn text-right rounded-2xl border-2 border-sky-200 bg-white hover:border-labTeal p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labTeal">۵. واحد همزاد و بصری‌سازی</span>
-                    <span class="text-[10px] font-bold bg-sky-50 text-labTeal px-2 py-0.5 rounded-md">مالک ۳ خدمت</span>
+                <button type="button" data-org="twin" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labTeal p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labTeal">۵. واحد همزاد و بصری‌سازی</span>
+                    <span class="text-xs font-bold bg-sky-50 text-labTeal px-2.5 py-0.5 rounded-md">مالک ۳ خدمت</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">مدل سه‌بعدی، سناریوسازی و داشبورد تصمیم‌یار</p>
+                  <p class="text-xs text-slate-600 mt-1.5">مدل سه‌بعدی، سناریوسازی و داشبورد تصمیم‌یار</p>
                 </button>
 
-                <button type="button" data-org="livinglab" class="org-btn text-right rounded-2xl border-2 border-amber-200 bg-white hover:border-labAmber p-3.5 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-labAmber">۶. واحد مشارکت و آزمایشگاه زنده</span>
-                    <span class="text-[10px] font-bold bg-amber-50 text-labAmber px-2 py-0.5 rounded-md">مالک ۲ خدمت</span>
+                <button type="button" data-org="livinglab" class="org-btn text-right rounded-2xl border border-slate-200 bg-white hover:border-labAmber p-4 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-labAmber">۶. واحد مشارکت و آزمایشگاه زنده</span>
+                    <span class="text-xs font-bold bg-amber-50 text-labAmber px-2.5 py-0.5 rounded-md">مالک ۲ خدمت</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-1">ارتباط با شهروند و محله، کارگاه هم‌آفرینی و داوران محلی</p>
+                  <p class="text-xs text-slate-600 mt-1.5">ارتباط با شهروند و محله، کارگاه هم‌آفرینی و داوران محلی</p>
                 </button>
               </div>
             </div>
 
-            <div id="orgUnitInspector" class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-4"></div>
+            <div id="orgUnitInspector" class="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-5 sm:p-6"></div>
           </div>
 
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">چک‌لیست آمادگی مفاد ۸گانه‌ی تفاهم‌نامه‌ی پایلوت با شهرداری (جدول ۴-۸۰)</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">بسته‌شدن نهادی (نه فردی) برای مصونیت از تغییر مدیران؛ پیشرفت شما در مرورگر ذخیره می‌شود.</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">چک‌لیست آمادگی مفاد ۸گانه‌ی تفاهم‌نامه‌ی پایلوت با شهرداری (جدول ۴-۸۰)</h2>
+                <p class="text-sm text-slate-600 mt-1">بسته‌شدن نهادی (نه فردی) برای مصونیت از تغییر مدیران؛ پیشرفت شما در مرورگر ذخیره می‌شود.</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span id="mouProgressText" class="rounded-xl bg-emerald-50 border border-emerald-200 text-labEmerald px-3 py-1.5 text-xs font-bold">آمادگی تفاهم‌نامه: ۰ از ۸ بند</span>
-                <button type="button" data-action="reset-mou" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition">بازنشانی</button>
+                <span id="mouProgressText" class="rounded-xl bg-emerald-50 border border-emerald-200 text-labEmerald px-3.5 py-1.5 text-xs font-bold">آمادگی تفاهم‌نامه: ۰ از ۸ بند</span>
+                <button type="button" data-action="reset-mou" class="rounded-xl border border-slate-300 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition">بازنشانی</button>
               </div>
             </div>
 
@@ -609,48 +619,48 @@
               <div id="mouProgressBar" class="h-full rounded-full bg-labEmerald transition-all duration-300" style="width: 0%"></div>
             </div>
 
-            <div id="mouClausesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+            <div id="mouClausesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
         </section>
 
         <!-- تب ۵: مدل مالی پایدار، حاکمیت داده و مدیریت ریسک -->
-        <section id="tab5" class="tab-panel hidden fade-in space-y-6">
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 space-y-4">
+        <section id="tab5" class="tab-panel hidden fade-in space-y-7">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-navy">مدل مالی سه‌لایه: خروج از تله‌ی بودجه‌ی موقت و گرنت پروژه‌ای</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">تجربه‌ی ۶ از ۱۰ آزمایشگاه مرجع نشان داد اتکای صرف به بودجه‌ی پروژه‌ای باعث توقف آزمایشگاه پس از پایان گرنت می‌شود؛ راهکار الگو تفکیک سه لایه‌ی مالی است:</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-navy">مدل مالی سه‌لایه: خروج از تله‌ی بودجه‌ی موقت و گرنت پروژه‌ای</h2>
+              <p class="text-sm text-slate-600 mt-1">تجربه‌ی ۶ از ۱۰ آزمایشگاه مرجع نشان داد اتکای صرف به بودجه‌ی پروژه‌ای باعث توقف آزمایشگاه پس از پایان گرنت می‌شود؛ راهکار الگو تفکیک سه لایه‌ی مالی است:</p>
             </div>
 
-            <div id="financialLayersGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
-            <div id="financialGuaranteesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            <div id="financialLayersGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+            <div id="financialGuaranteesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
             <!-- شبیه‌ساز شرط گذار ۳۰ درصد غیرگرنتی -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                  <h3 class="text-xs sm:text-sm font-extrabold text-navy">شبیه‌ساز ترکیب بودجه و آزمون شرط گذار «≥ ۳۰٪ منابع غیرگرنتی»</h3>
-                  <p class="text-[11px] text-slate-500">سهم فرضی هر منبع را جابه‌جا کنید تا پایداری مالی در پایان فاز ۲ سنجیده شود:</p>
+                  <h3 class="text-sm sm:text-base font-extrabold text-navy">شبیه‌ساز ترکیب بودجه و آزمون شرط گذار «≥ ۳۰٪ منابع غیرگرنتی»</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">سهم فرضی هر منبع را جابه‌جا کنید تا پایداری مالی در پایان فاز ۲ سنجیده شود:</p>
                 </div>
-                <span id="simResultBadge" class="rounded-xl bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-extrabold">سهم غیرگرنتی: ۵۵٪</span>
+                <span id="simResultBadge" class="rounded-xl bg-emerald-100 text-emerald-800 px-3.5 py-1.5 text-xs sm:text-sm font-extrabold">سهم غیرگرنتی: ۵۵٪</span>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
                 <div>
-                  <div class="flex justify-between font-bold mb-1">
+                  <div class="flex justify-between font-bold mb-1.5">
                     <span class="text-navy">میزبان و شهرداری (غیرگرنتی)</span>
                     <span id="simHostVal" class="text-navy">۳۵ واحد</span>
                   </div>
                   <input id="simHostPct" type="range" min="0" max="100" value="35" class="w-full accent-[#1B365D] cursor-pointer" />
                 </div>
                 <div>
-                  <div class="flex justify-between font-bold mb-1">
+                  <div class="flex justify-between font-bold mb-1.5">
                     <span class="text-labEmerald">قرارداد خدمت و خصوصی (غیرگرنتی)</span>
                     <span id="simPrivateVal" class="text-labEmerald">۲۰ واحد</span>
                   </div>
                   <input id="simPrivatePct" type="range" min="0" max="100" value="20" class="w-full accent-[#15803D] cursor-pointer" />
                 </div>
                 <div>
-                  <div class="flex justify-between font-bold mb-1">
+                  <div class="flex justify-between font-bold mb-1.5">
                     <span class="text-labAmber">گرنت رقابتی و پروژه‌ای</span>
                     <span id="simGrantVal" class="text-labAmber">۴۵ واحد</span>
                   </div>
@@ -658,125 +668,125 @@
                 </div>
               </div>
 
-              <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
                 <div id="simResultBar" class="h-full rounded-full bg-labEmerald transition-all" style="width: 55%"></div>
               </div>
-              <p id="simResultText" class="text-xs font-semibold text-slate-700"></p>
+              <p id="simResultText" class="text-sm font-semibold text-slate-700"></p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-6 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm sm:text-base font-bold text-navy">حاکمیت داده: ۳ طبقه‌ی امنیتی (۱۶ نوع داده)</h3>
-                <span class="rounded-lg bg-rose-100 text-rose-800 px-2.5 py-1 text-[11px] font-bold">L3-5 عمداً حذف شده است</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-navy">حاکمیت داده: ۳ طبقه‌ی امنیتی (۱۶ نوع داده)</h3>
+                <span class="rounded-lg bg-rose-100 text-rose-800 px-3 py-1 text-xs font-bold">L3-5 عمداً حذف شده است</span>
               </div>
-              <div id="dataTiersGrid" class="space-y-2.5"></div>
-              <div class="rounded-xl bg-slate-900 text-slate-100 p-3 text-xs leading-relaxed">
+              <div id="dataTiersGrid" class="space-y-3"></div>
+              <div class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm leading-relaxed">
                 <strong class="text-rose-300">خط قرمز اخلاقی (سیاست ۶ ماده‌ی ۴ سند ملی):</strong> داده‌های فردی، ردیابی مخابراتی، دوربین مداربسته و رخ‌نگاری/اعتبارسنجی اجتماعی (کد L3-5) به‌طور کامل از دامنه‌ی آزمایشگاه کنار گذاشته شده‌اند.
               </div>
             </div>
 
-            <div class="lg:col-span-6 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm sm:text-base font-bold text-navy">استقلال فناورانه: ۴ رده‌ی ابزار و نرم‌افزار</h3>
-                <span class="rounded-lg bg-purple-100 text-labPurple px-2.5 py-1 text-[11px] font-bold">حذف همه‌ی ۱۲ ابزار تجاری مرجع</span>
+            <div class="lg:col-span-6 bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-navy">استقلال فناورانه: ۴ رده‌ی ابزار و نرم‌افزار</h3>
+                <span class="rounded-lg bg-purple-100 text-labPurple px-3 py-1 text-xs font-bold">حذف همه‌ی ۱۲ ابزار تجاری مرجع</span>
               </div>
-              <div id="techTiersGrid" class="space-y-2.5"></div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed">
+              <div id="techTiersGrid" class="space-y-3"></div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
                 <strong>مرز استانداردهای باز:</strong> خروجی هر خدمت صرفاً با قالب‌های باز (GeoJSON، CityGML، IFC، CSV، OGC SensorThings) تحویل می‌شود تا خطر «قفل فروشنده» به صفر برسد.
               </div>
             </div>
           </div>
 
-          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div class="bg-white card-elevated rounded-2xl border border-slate-200/80 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">ماتریس مدیریت ریسک‌های کلیدی و کنترل‌های تعبیه‌شده در الگو</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">پاسخ پیش‌دستانه‌ی الگوی عملیاتی به ۸ تهدید اصلی در کلان‌شهرهای ایران (بخش‌های ۴-۵-۱، ۴-۵-۴ و ۴-۵-۶):</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy">ماتریس مدیریت ریسک‌های کلیدی و کنترل‌های تعبیه‌شده در الگو</h2>
+                <p class="text-sm text-slate-600 mt-1">پاسخ پیش‌دستانه‌ی الگوی عملیاتی به ۸ تهدید اصلی در کلان‌شهرهای ایران (بخش‌های ۴-۵-۱، ۴-۵-۴ و ۴-۵-۶):</p>
               </div>
-              <div class="flex flex-wrap gap-1.5" id="riskFilterBtns">
-                <button type="button" data-riskcat="all" class="risk-cat-btn bg-navy text-white rounded-xl px-3 py-1.5 text-xs font-bold transition">همه (۸)</button>
-                <button type="button" data-riskcat="نهادی و مدیریتی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">نهادی و مدیریتی</button>
-                <button type="button" data-riskcat="فنی و تحریم" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">فنی و تحریم</button>
-                <button type="button" data-riskcat="حقوقی و اخلاقی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">حقوقی و اخلاقی</button>
-                <button type="button" data-riskcat="مالی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition">مالی</button>
+              <div class="flex flex-wrap gap-2" id="riskFilterBtns">
+                <button type="button" data-riskcat="all" class="risk-cat-btn bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition">همه (۸)</button>
+                <button type="button" data-riskcat="نهادی و مدیریتی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition">نهادی و مدیریتی</button>
+                <button type="button" data-riskcat="فنی و تحریم" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition">فنی و تحریم</button>
+                <button type="button" data-riskcat="حقوقی و اخلاقی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition">حقوقی و اخلاقی</button>
+                <button type="button" data-riskcat="مالی" class="risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition">مالی</button>
               </div>
             </div>
-            <div id="riskMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            <div id="riskMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
         </section>
       </main>
 
-      <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 mt-2 border-t border-slate-200/80 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500">
+      <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-slate-200/80 text-center sm:flex sm:items-center sm:justify-between text-xs sm:text-sm text-slate-500">
         <div>طرح پژوهشی: طراحی الگوی آزمایشگاه طراحی و برنامه‌ریزی شهری مبتنی بر یادگیری ماشین و هوش مصنوعی (فصل ۴)</div>
-        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۰ ماژولار | پشتیبان تصمیم‌گیری شهری</div>
+        <div class="mt-1 sm:mt-0">نسخه‌ی ۲.۱ | پشتیبان تصمیم‌گیری شهری</div>
       </footer>
     </div>
   </div>
 
   <!-- مودال شناسنامه‌ی اجرایی خدمت -->
   <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
-      <div class="sticky top-0 bg-navy text-white px-5 py-4 flex items-start justify-between gap-3 z-10">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
+      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-start justify-between gap-3 z-10">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span id="modalBranchBadge" class="rounded-lg bg-white/15 px-2.5 py-0.5 text-[11px] font-bold"></span>
-            <span id="modalPhaseBadge" class="rounded-lg bg-sky-400/20 text-sky-100 px-2.5 py-0.5 text-[11px] font-bold"></span>
-            <span id="modalRiskBadge" class="rounded-lg px-2.5 py-0.5 text-[11px] font-bold"></span>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalBranchBadge" class="rounded-lg bg-white/15 px-2.5 py-0.5 text-xs font-bold"></span>
+            <span id="modalPhaseBadge" class="rounded-lg bg-sky-400/20 text-sky-100 px-2.5 py-0.5 text-xs font-bold"></span>
+            <span id="modalRiskBadge" class="rounded-lg px-2.5 py-0.5 text-xs font-bold"></span>
           </div>
-          <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold"></h3>
+          <h3 id="modalTitle" class="text-base sm:text-xl font-extrabold"></h3>
         </div>
         <button type="button" id="btnCloseModalTop" data-action="close-modal" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-white transition" aria-label="بستن">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-          <div class="text-[11px] font-bold text-slate-500 mb-1">مسئله‌ی شهری و تصمیم پشتیبانی‌شده</div>
-          <p id="modalProblem" class="text-slate-800 font-medium leading-relaxed"></p>
+      <div class="p-6 space-y-5 text-sm leading-relaxed">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">مسئله‌ی شهری و تصمیم پشتیبانی‌شده</div>
+          <p id="modalProblem" class="text-slate-800 font-medium leading-8"></p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-slate-200 p-3">
-            <div class="text-[11px] font-bold text-slate-500">بُعد شهری و شاخص آمادگی</div>
-            <div id="modalDimReadiness" class="font-bold text-navy mt-1"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">بُعد شهری و شاخص آمادگی</div>
+            <div id="modalDimReadiness" class="font-bold text-navy mt-1.5"></div>
           </div>
-          <div class="rounded-xl border border-slate-200 p-3">
-            <div class="text-[11px] font-bold text-slate-500">وضعیت بومی‌سازی در بستر ایران</div>
-            <div id="modalLocStatus" class="font-bold text-slate-800 mt-1"></div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">وضعیت بومی‌سازی در بستر ایران</div>
+            <div id="modalLocStatus" class="font-bold text-slate-800 mt-1.5"></div>
           </div>
-          <div class="rounded-xl border border-slate-200 p-3">
-            <div class="text-[11px] font-bold text-slate-500">مالک خدمت در ماتریس RACI</div>
-            <div id="modalOwner" class="font-bold text-labEmerald mt-1"></div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">مالک خدمت در ماتریس RACI</div>
+            <div id="modalOwner" class="font-bold text-labEmerald mt-1.5"></div>
           </div>
-          <div class="rounded-xl border border-slate-200 p-3">
-            <div class="text-[11px] font-bold text-slate-500">ماهیت الگوریتم (نسخه‌ی ابتدایی)</div>
-            <div id="modalMethod" class="font-bold text-labPurple mt-1"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3.5">
-            <div class="text-[11px] font-bold text-labTeal mb-1">کدهای داده‌ی ورودی (بخش ۴-۴-۲)</div>
-            <p id="modalData" class="text-slate-800 font-semibold leading-relaxed"></p>
-          </div>
-          <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-3.5">
-            <div class="text-[11px] font-bold text-labPurple mb-1">پشته‌ی ابزار متن‌باز و استاندارد</div>
-            <p id="modalTools" class="text-slate-800 font-semibold leading-relaxed" dir="auto"></p>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">ماهیت الگوریتم (نسخه‌ی ابتدایی)</div>
+            <div id="modalMethod" class="font-bold text-labPurple mt-1.5"></div>
           </div>
         </div>
 
-        <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3.5">
-          <div class="text-[11px] font-bold text-labAmber mb-1">ملاحظات اخلاقی، حریم خصوصی و الزام اجرایی</div>
-          <p id="modalNote" class="text-slate-800 leading-relaxed"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-labTeal mb-1.5">کدهای داده‌ی ورودی (بخش ۴-۴-۲)</div>
+            <p id="modalData" class="text-slate-800 font-semibold leading-7"></p>
+          </div>
+          <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-4">
+            <div class="text-xs font-bold text-labPurple mb-1.5">پشته‌ی ابزار متن‌باز و استاندارد</div>
+            <p id="modalTools" class="text-slate-800 font-semibold leading-7" dir="auto"></p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4">
+          <div class="text-xs font-bold text-labAmber mb-1.5">ملاحظات اخلاقی، حریم خصوصی و الزام اجرایی</div>
+          <p id="modalNote" class="text-slate-800 leading-8"></p>
         </div>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
         <span class="text-slate-500">اصل حاکم: خروجی صرفاً پشتیبان تصمیم است و مداخله‌ی فیزیکی در دست شهرداری می‌ماند.</span>
-        <button type="button" id="btnCloseModalBottom" data-action="close-modal" class="rounded-xl bg-navy hover:bg-navy-light text-white px-4 py-2 font-bold transition">بستن</button>
+        <button type="button" id="btnCloseModalBottom" data-action="close-modal" class="rounded-xl bg-navy hover:bg-navy-light text-white px-5 py-2 font-bold transition">بستن</button>
       </div>
     </div>
   </div>

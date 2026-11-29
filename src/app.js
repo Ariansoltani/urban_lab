@@ -27,6 +27,7 @@ import {
 
 const STORAGE_KEYS = {
   theme: 'urbanLab_theme',
+  fontScale: 'urbanLab_fontScale',
   viewMode: 'urbanLab_serviceView',
   mouChecks: 'urbanLab_mouChecklist',
 };
@@ -44,6 +45,7 @@ const state = {
   activeOrgId: 'ethics',
   activeRiskCat: 'all',
   isDark: false,
+  isLargeFont: false,
   mouChecked: {},
   simHost: 35,
   simPrivate: 20,
@@ -53,48 +55,56 @@ const state = {
 
 const TONE_CLASSES = {
   teal: {
-    card: 'border-sky-200 bg-sky-50/40',
-    borderRight: 'border-labTeal bg-slate-50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-sky-200 bg-sky-50/50',
+    borderRight: 'border-labTeal bg-slate-50/80',
     title: 'text-labTeal',
     badge: 'bg-sky-100 text-labTeal',
   },
   emerald: {
-    card: 'border-emerald-200 bg-emerald-50/40',
-    borderRight: 'border-labEmerald bg-slate-50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-emerald-200 bg-emerald-50/50',
+    borderRight: 'border-labEmerald bg-slate-50/80',
     title: 'text-labEmerald',
     badge: 'bg-emerald-100 text-labEmerald',
   },
   purple: {
-    card: 'border-purple-200 bg-purple-50/40',
-    borderRight: 'border-labPurple bg-slate-50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-purple-200 bg-purple-50/50',
+    borderRight: 'border-labPurple bg-slate-50/80',
     title: 'text-labPurple',
     badge: 'bg-purple-100 text-labPurple',
   },
   amber: {
-    card: 'border-amber-200 bg-amber-50/40',
-    borderRight: 'border-labAmber bg-slate-50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-amber-200 bg-amber-50/50',
+    borderRight: 'border-labAmber bg-slate-50/80',
     title: 'text-labAmber',
     badge: 'bg-amber-100 text-labAmber',
   },
   navy: {
-    card: 'border-navy/20 bg-navy/[0.03]',
-    borderRight: 'border-navy bg-slate-50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-navy/20 bg-navy/[0.03]',
+    borderRight: 'border-navy bg-slate-50/80',
     title: 'text-navy',
     badge: 'bg-navy text-white',
   },
   rose: {
-    card: 'border-rose-200 bg-rose-50/50',
+    card: 'border-slate-200 bg-white',
+    inset: 'border-rose-200 bg-rose-50/50',
     borderRight: 'border-rose-600 bg-rose-50',
     title: 'text-rose-800',
     badge: 'bg-rose-100 text-rose-800',
   },
   sky: {
-    card: 'border-sky-200 bg-sky-50',
+    card: 'border-sky-200 bg-sky-50/60',
+    inset: 'border-sky-200 bg-sky-50/60',
     title: 'text-labTeal',
     badge: 'bg-sky-100 text-labTeal',
   },
   slate: {
-    card: 'border-slate-300 bg-slate-100',
+    card: 'border-slate-200 bg-slate-50/80',
+    inset: 'border-slate-200 bg-slate-50/80',
     title: 'text-navy',
     badge: 'bg-slate-200 text-slate-800',
   },
@@ -156,6 +166,16 @@ function applyTheme(isDark) {
   updateChartTheme(state.isDark);
 }
 
+function applyFontScale(isLarge) {
+  state.isLargeFont = Boolean(isLarge);
+  document.documentElement.classList.toggle('font-large', state.isLargeFont);
+  writeStorage(STORAGE_KEYS.fontScale, state.isLargeFont ? 'large' : 'standard');
+  document.querySelectorAll('[data-font-label]').forEach((el) => {
+    el.textContent = state.isLargeFont ? 'اندازه‌ی متن: درشت' : 'اندازه‌ی متن: استاندارد';
+  });
+  setTimeout(() => resizeCharts(), 50);
+}
+
 function toggleFullscreen() {
   try {
     if (!document.fullscreenElement) {
@@ -212,16 +232,16 @@ function renderPhaseSelector() {
     const isActive = p.id === state.activePhaseId;
     return `
       <button type="button" data-phase-id="${escapeHtml(p.id)}"
-        class="text-right rounded-2xl p-3.5 border-2 transition-all ${
+        class="text-right rounded-2xl p-4 border transition-all ${
           isActive
             ? 'border-navy bg-navy text-white shadow-md'
             : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-navy/40 hover:bg-white'
         }">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-extrabold">${escapeHtml(p.shortTitle)}</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'}">${escapeHtml(p.horizon)}</span>
+          <span class="text-sm font-extrabold">${escapeHtml(p.shortTitle)}</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${escapeHtml(p.horizon)}</span>
         </div>
-        <div class="text-[11px] mt-1.5 ${isActive ? 'text-sky-100' : 'text-slate-500'}">${escapeHtml(p.services)} | ${escapeHtml(p.fte)}</div>
+        <div class="text-xs mt-2 ${isActive ? 'text-sky-100' : 'text-slate-500'}">${escapeHtml(p.services)} • ${escapeHtml(p.fte)}</div>
       </button>
     `;
   }).join('');
@@ -243,9 +263,9 @@ function renderPhaseSelector() {
       (s) => `
       <button type="button" data-open-service-code="${escapeHtml(s.code)}"
         title="مشاهده‌ی شناسنامه‌ی ${escapeHtml(s.code)}"
-        class="inline-flex items-center gap-1.5 rounded-xl bg-white border border-emerald-200 hover:border-labEmerald hover:bg-emerald-50 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm transition">
+        class="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200 hover:border-labEmerald hover:bg-emerald-50/70 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-800 shadow-sm transition">
         <span>${escapeHtml(s.label)}</span>
-        <svg class="w-3.5 h-3.5 text-labEmerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+        <svg class="w-4 h-4 text-labEmerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
       </button>
     `,
     )
@@ -253,7 +273,16 @@ function renderPhaseSelector() {
 
   document.getElementById('phaseCoreQuestion').textContent = p.coreQuestion;
   document.getElementById('gateTitle').textContent = p.gateTitle;
-  document.getElementById('phaseGateList').innerHTML = p.gates.map((g) => `<li>${escapeHtml(g)}</li>`).join('');
+  document.getElementById('phaseGateList').innerHTML = p.gates
+    .map(
+      (g, idx) => `
+      <li class="flex items-start gap-2.5">
+        <span class="w-5 h-5 rounded-full bg-amber-100 text-labAmber flex items-center justify-center text-xs font-extrabold shrink-0 mt-1">${toPersianDigits(idx + 1)}</span>
+        <span>${escapeHtml(g)}</span>
+      </li>
+    `,
+    )
+    .join('');
 
   highlightPhaseInChart(PHASES_DATA, state.activePhaseId);
 }
@@ -264,9 +293,9 @@ function renderFourSteps() {
   container.innerHTML = FOUR_CHAPTER_STEPS.map((item) => {
     const tone = TONE_CLASSES[item.tone] || TONE_CLASSES.teal;
     return `
-      <div class="rounded-xl border-r-4 ${tone.borderRight} p-3.5">
-        <div class="text-xs font-extrabold ${tone.title} mb-1">${escapeHtml(item.step)}</div>
-        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
+      <div class="rounded-xl border border-slate-200/80 border-r-4 ${tone.borderRight} p-4">
+        <div class="text-sm font-extrabold ${tone.title} mb-1.5">${escapeHtml(item.step)}</div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
       </div>
     `;
   }).join('');
@@ -295,8 +324,8 @@ function renderBranchButtons() {
     if (labels[branch]) btn.textContent = labels[branch];
     const isActive = branch === state.activeBranch;
     btn.className = isActive
-      ? 'branch-pill bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition shadow-sm'
-      : 'branch-pill bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition';
+      ? 'branch-pill bg-navy text-white rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition shadow-sm'
+      : 'branch-pill bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition';
   });
 }
 
@@ -306,12 +335,12 @@ function updateServiceViewModeButtons() {
   if (!gridBtn || !tableBtn) return;
   gridBtn.className =
     state.serviceViewMode === 'grid'
-      ? 'rounded-lg bg-navy text-white px-2.5 py-1 text-xs font-bold transition'
-      : 'rounded-lg text-slate-600 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold transition';
+      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
   tableBtn.className =
     state.serviceViewMode === 'table'
-      ? 'rounded-lg bg-navy text-white px-2.5 py-1 text-xs font-bold transition'
-      : 'rounded-lg text-slate-600 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold transition';
+      ? 'rounded-lg bg-navy text-white px-3 py-1 text-xs font-bold transition'
+      : 'rounded-lg text-slate-600 hover:bg-slate-200 px-3 py-1 text-xs font-bold transition';
 }
 
 function renderServices() {
@@ -331,8 +360,8 @@ function renderServices() {
     grid.className = 'grid grid-cols-1';
     grid.innerHTML = `
       <div class="bg-white card-elevated rounded-2xl border border-slate-200 p-10 text-center">
-        <p class="text-sm font-bold text-slate-700">هیچ خدمتی با این ترکیب فیلتر یافت نشد.</p>
-        <button type="button" data-action="reset-filters" class="mt-3 rounded-xl bg-navy text-white px-4 py-2 text-xs font-bold">
+        <p class="text-base font-bold text-slate-700">هیچ خدمتی با این ترکیب فیلتر یافت نشد.</p>
+        <button type="button" data-action="reset-filters" class="mt-4 rounded-xl bg-navy text-white px-5 py-2.5 text-sm font-bold">
           نمایش همه‌ی ${toPersianDigits(SERVICES_DATA.length)} خدمت
         </button>
       </div>
@@ -344,16 +373,16 @@ function renderServices() {
     grid.className = 'bg-white card-elevated rounded-2xl border border-slate-200/90 overflow-hidden';
     grid.innerHTML = `
       <div class="overflow-x-auto">
-        <table class="w-full text-right text-xs">
-          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+        <table class="w-full text-right text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold text-xs">
             <tr>
-              <th class="px-4 py-3">کد و عنوان خدمت</th>
-              <th class="px-3 py-3">شاخه</th>
-              <th class="px-3 py-3">فاز</th>
-              <th class="px-3 py-3">آمادگی</th>
-              <th class="px-3 py-3">روش</th>
-              <th class="px-3 py-3">ریسک</th>
-              <th class="px-3 py-3">مالک RACI</th>
+              <th class="px-5 py-3.5">کد و عنوان خدمت</th>
+              <th class="px-3.5 py-3.5">شاخه</th>
+              <th class="px-3.5 py-3.5">فاز</th>
+              <th class="px-3.5 py-3.5">آمادگی</th>
+              <th class="px-3.5 py-3.5">روش</th>
+              <th class="px-3.5 py-3.5">ریسک</th>
+              <th class="px-3.5 py-3.5">مالک RACI</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200/70">
@@ -363,18 +392,18 @@ function renderServices() {
                 const bc = getBranchColors(s.branch);
                 return `
                   <tr data-open-service-idx="${idx}" class="cursor-pointer hover:bg-slate-50/90 transition">
-                    <td class="px-4 py-3">
+                    <td class="px-5 py-3.5">
                       <div class="font-extrabold text-slate-900">${escapeHtml(s.code)} — ${escapeHtml(s.title)}</div>
-                      <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(s.problem)}</div>
+                      <div class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHtml(s.problem)}</div>
                     </td>
-                    <td class="px-3 py-3 whitespace-nowrap">
-                      <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-2 py-0.5 text-[11px] font-bold">${escapeHtml(s.branch)}</span>
+                    <td class="px-3.5 py-3.5 whitespace-nowrap">
+                      <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-2.5 py-1 text-xs font-bold">${escapeHtml(s.branch)}</span>
                     </td>
-                    <td class="px-3 py-3 whitespace-nowrap font-semibold text-slate-700">${escapeHtml(s.phase)}</td>
-                    <td class="px-3 py-3 whitespace-nowrap font-extrabold text-navy">${toPersianDigits(s.readiness)} / ۶</td>
-                    <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-md bg-purple-50 text-labPurple px-2 py-0.5 text-[11px] font-bold">${escapeHtml(s.method)}</span></td>
-                    <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-md ${getRiskBadgeStyle(s.risk)} px-2 py-0.5 text-[11px] font-bold">${escapeHtml(s.risk)}</span></td>
-                    <td class="px-3 py-3 text-slate-700">${escapeHtml(s.owner)}</td>
+                    <td class="px-3.5 py-3.5 whitespace-nowrap font-semibold text-slate-700 text-xs">${escapeHtml(s.phase)}</td>
+                    <td class="px-3.5 py-3.5 whitespace-nowrap font-extrabold text-navy">${toPersianDigits(s.readiness)} / ۶</td>
+                    <td class="px-3.5 py-3.5 whitespace-nowrap"><span class="rounded-md bg-purple-50 text-labPurple px-2.5 py-1 text-xs font-bold">${escapeHtml(s.method)}</span></td>
+                    <td class="px-3.5 py-3.5 whitespace-nowrap"><span class="rounded-md ${getRiskBadgeStyle(s.risk)} px-2.5 py-1 text-xs font-bold">${escapeHtml(s.risk)}</span></td>
+                    <td class="px-3.5 py-3.5 text-slate-700 text-xs">${escapeHtml(s.owner)}</td>
                   </tr>
                 `;
               })
@@ -386,7 +415,7 @@ function renderServices() {
     return;
   }
 
-  grid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+  grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
   grid.innerHTML = filtered
     .map((s) => {
       const idx = SERVICES_DATA.indexOf(s);
@@ -394,37 +423,40 @@ function renderServices() {
       const pct = Math.round((s.readiness / 6) * 100);
       return `
         <article tabindex="0" role="button" data-open-service-idx="${idx}"
-          class="cursor-pointer group bg-white card-elevated rounded-2xl border border-slate-200/90 hover:border-navy hover:shadow-md transition-all p-4 flex flex-col justify-between text-right">
+          class="cursor-pointer group bg-white card-elevated rounded-2xl border border-slate-200/80 hover:border-navy hover:shadow-lg transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 text-right">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-2.5 py-0.5 text-[11px] font-bold">
-                ${escapeHtml(s.code)} | ${escapeHtml(s.branch)}
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="rounded-lg ${bc.bg} ${bc.text} border ${bc.border} px-3 py-1 text-xs font-bold">
+                ${escapeHtml(s.code)} • ${escapeHtml(s.branch)}
               </span>
-              <span class="rounded-lg bg-slate-100 text-slate-700 px-2 py-0.5 text-[11px] font-bold">
+              <span class="rounded-lg bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">
                 ${escapeHtml(s.phase)}
               </span>
             </div>
 
-            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-navy transition leading-snug">
+            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-navy transition leading-snug">
               ${escapeHtml(s.title)}
             </h3>
-            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(s.problem)}</p>
+            <p class="text-sm text-slate-600 mt-2 leading-7">${escapeHtml(s.problem)}</p>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+          <div class="pt-4 border-t border-slate-100 space-y-3">
             <div>
-              <div class="flex items-center justify-between text-[11px] mb-1">
-                <span class="text-slate-500 font-medium">شاخص آمادگی</span>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">شاخص آمادگی و مالک: <strong class="text-slate-700">${escapeHtml(s.owner)}</strong></span>
                 <span class="font-extrabold text-navy">${toPersianDigits(s.readiness)} از ۶</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div class="h-full rounded-full ${bc.bar}" style="width: ${pct}%"></div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-0.5">
-              <span class="rounded-md bg-purple-50 text-labPurple px-2 py-0.5 text-[11px] font-bold">${escapeHtml(s.method)}</span>
-              <span class="rounded-md ${getRiskBadgeStyle(s.risk)} px-2 py-0.5 text-[11px] font-bold">ریسک: ${escapeHtml(s.risk)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg bg-purple-50 text-labPurple px-2.5 py-1 text-xs font-bold">${escapeHtml(s.method)}</span>
+                <span class="rounded-lg ${getRiskBadgeStyle(s.risk)} px-2.5 py-1 text-xs font-bold">ریسک: ${escapeHtml(s.risk)}</span>
+              </div>
+              <span class="text-xs font-bold text-navy group-hover:translate-x-[-2px] transition">شناسنامه‌ی کامل ←</span>
             </div>
           </div>
         </article>
@@ -444,7 +476,7 @@ function openServiceModal(idx) {
 
   const rb = document.getElementById('modalRiskBadge');
   rb.textContent = `ریسک اخلاقی: ${s.riskCode}`;
-  rb.className = `rounded-lg px-2.5 py-0.5 text-[11px] font-bold ${getRiskBadgeStyle(s.risk)}`;
+  rb.className = `rounded-lg px-2.5 py-0.5 text-xs font-bold ${getRiskBadgeStyle(s.risk)}`;
 
   document.getElementById('modalProblem').textContent = s.problem;
   document.getElementById('modalDimReadiness').textContent = `${s.dim} | شاخص آمادگی: ${toPersianDigits(s.readiness)} از ۶`;
@@ -482,21 +514,21 @@ function renderWorkflow() {
     container.innerHTML = WORKFLOW_STEPS.map((st, idx) => {
       const isActive = idx === state.activeWorkflowIdx;
       return `
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col">
           <button type="button" data-workflow-idx="${idx}"
-            class="text-right rounded-2xl border-2 p-3.5 transition-all h-full flex flex-col justify-between ${
+            class="text-right rounded-2xl border p-4 transition-all h-full flex flex-col justify-between gap-2 ${
               isActive
                 ? 'border-navy bg-navy text-white shadow-md'
                 : 'border-slate-200 bg-white text-slate-800 hover:border-navy/40'
             }">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
                 ${escapeHtml(st.num)}
               </span>
-              ${st.hasGateAfter ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">دارای دروازه</span>` : ''}
+              ${st.hasGateAfter ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">دارای دروازه</span>` : ''}
             </div>
-            <div class="text-xs sm:text-sm font-extrabold leading-snug">${escapeHtml(st.title)}</div>
-            ${st.hasGateAfter ? `<div class="mt-2 pt-2 border-t ${isActive ? 'border-white/15 text-amber-200' : 'border-slate-100 text-labAmber'} text-[11px] font-semibold">↳ ${escapeHtml(st.gateLabel)}</div>` : ''}
+            <div class="text-sm font-extrabold leading-snug">${escapeHtml(st.title)}</div>
+            ${st.hasGateAfter ? `<div class="pt-2 border-t ${isActive ? 'border-white/15 text-amber-200' : 'border-slate-100 text-labAmber'} text-xs font-semibold">↳ ${escapeHtml(st.gateLabel)}</div>` : ''}
           </button>
         </div>
       `;
@@ -507,29 +539,29 @@ function renderWorkflow() {
   const detail = document.getElementById('workflowDetailPanel');
   if (detail && st) {
     detail.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
-        <h3 class="text-sm sm:text-base font-extrabold text-navy">مرحله‌ی ${escapeHtml(st.num)}: ${escapeHtml(st.title)}</h3>
-        <span class="rounded-lg bg-navy/10 text-navy px-3 py-1 text-xs font-bold self-start">سرپرست: ${escapeHtml(st.lead)}</span>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
+        <h3 class="text-base sm:text-lg font-extrabold text-navy">مرحله‌ی ${escapeHtml(st.num)}: ${escapeHtml(st.title)}</h3>
+        <span class="rounded-xl bg-navy/10 text-navy px-3.5 py-1.5 text-xs sm:text-sm font-bold self-start">سرپرست: ${escapeHtml(st.lead)}</span>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="rounded-xl bg-white border border-slate-200 p-3">
-          <div class="font-bold text-slate-500 mb-1">ورودی مرحله</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl bg-white border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">ورودی مرحله</div>
           <p class="text-slate-800 leading-relaxed">${escapeHtml(st.input)}</p>
         </div>
-        <div class="rounded-xl bg-white border border-slate-200 p-3">
-          <div class="font-bold text-labTeal mb-1">خروجی ثبت‌شده در «پرونده‌ی اجرا»</div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4">
+          <div class="text-xs font-bold text-labTeal mb-1.5">خروجی ثبت‌شده در «پرونده‌ی اجرا»</div>
           <p class="text-slate-800 leading-relaxed">${escapeHtml(st.output)}</p>
         </div>
-        <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
-          <div class="font-bold text-labAmber mb-1">معیار عبور دروازه / کنترل</div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-4">
+          <div class="text-xs font-bold text-labAmber mb-1.5">معیار عبور دروازه / کنترل</div>
           <p class="text-slate-800 leading-relaxed">${escapeHtml(st.gate)}</p>
         </div>
-        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
-          <div class="font-bold text-labEmerald mb-1">نقش شهرداری در این مرحله</div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
+          <div class="text-xs font-bold text-labEmerald mb-1.5">نقش شهرداری در این مرحله</div>
           <p class="text-slate-800 leading-relaxed">${escapeHtml(st.municipalityRole)}</p>
         </div>
       </div>
-      <div class="mt-3 text-xs text-slate-600 bg-white rounded-xl border border-slate-200/80 px-3.5 py-2.5 leading-relaxed">
+      <div class="mt-4 text-sm text-slate-700 bg-white rounded-xl border border-slate-200/80 px-4 py-3 leading-relaxed">
         <strong class="text-navy">توضیح تکمیلی:</strong> ${escapeHtml(st.extra)}
       </div>
     `;
@@ -540,9 +572,9 @@ function renderWorkflow() {
     loops.innerHTML = FEEDBACK_LOOPS.map((lp) => {
       const tone = TONE_CLASSES[lp.tone] || TONE_CLASSES.sky;
       return `
-        <div class="rounded-xl border ${tone.card} p-2.5">
-          <div class="font-bold ${tone.title}">${escapeHtml(lp.code)}</div>
-          <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(lp.desc)}</div>
+        <div class="rounded-xl border ${tone.inset} p-3.5">
+          <div class="text-xs sm:text-sm font-extrabold ${tone.title}">${escapeHtml(lp.code)}</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(lp.desc)}</div>
         </div>
       `;
     }).join('');
@@ -556,13 +588,13 @@ function renderScenario() {
       const active = i === state.activeScenarioIdx;
       return `
         <button type="button" data-scenario-idx="${i}"
-          class="text-right rounded-xl border-2 p-3 transition-all ${
+          class="text-right rounded-xl border p-3.5 transition-all ${
             active
               ? 'border-navy bg-navy text-white shadow-sm'
               : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-navy/40'
           }">
-          <div class="text-[11px] font-bold ${active ? 'text-sky-200' : 'text-slate-500'}">${escapeHtml(sc.step)} | ${escapeHtml(sc.tag)}</div>
-          <div class="text-xs font-extrabold mt-1 leading-snug">${escapeHtml(sc.title)}</div>
+          <div class="text-xs font-bold ${active ? 'text-sky-200' : 'text-slate-500'}">${escapeHtml(sc.step)}</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-1 leading-snug">${escapeHtml(sc.title)}</div>
         </button>
       `;
     }).join('');
@@ -580,7 +612,7 @@ function renderScenario() {
       .map(
         (c) => `
         <button type="button" data-open-service-code="${escapeHtml(c)}"
-          class="rounded-lg bg-white border border-sky-200 hover:border-navy px-2.5 py-1 text-[11px] font-bold text-navy transition">
+          class="rounded-xl bg-white border border-sky-200 hover:border-navy px-3 py-1.5 text-xs font-bold text-navy transition">
           مشاهده‌ی شناسنامه‌ی ${escapeHtml(c)}
         </button>
       `,
@@ -590,21 +622,21 @@ function renderScenario() {
     card.innerHTML = `
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
         <div>
-          <span class="inline-block rounded-lg bg-navy/10 text-navy px-2.5 py-1 text-xs font-extrabold">${escapeHtml(sc.step)} — ${escapeHtml(sc.tag)}</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2">${escapeHtml(sc.title)}</h3>
+          <span class="inline-block rounded-lg bg-navy/10 text-navy px-3 py-1 text-xs font-extrabold">${escapeHtml(sc.step)} — ${escapeHtml(sc.tag)}</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2.5">${escapeHtml(sc.title)}</h3>
         </div>
-        <span class="rounded-xl bg-sky-50 border border-sky-200 text-labTeal px-3 py-1.5 text-xs font-bold self-start">
+        <span class="rounded-xl bg-sky-50 border border-sky-200 text-labTeal px-3.5 py-1.5 text-xs sm:text-sm font-bold self-start">
           خدمات درگیر: ${escapeHtml(sc.service)}
         </span>
       </div>
-      <p class="text-xs sm:text-sm text-slate-700 leading-7">${escapeHtml(sc.desc)}</p>
-      <div class="mt-3 flex flex-wrap gap-2">${relatedButtons}</div>
-      <div class="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="text-xs font-bold text-labEmerald flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-labEmerald"></span>
+      <p class="text-sm sm:text-[15px] text-slate-700 leading-8">${escapeHtml(sc.desc)}</p>
+      <div class="mt-4 flex flex-wrap gap-2">${relatedButtons}</div>
+      <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="text-xs sm:text-sm font-bold text-labEmerald flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-labEmerald shrink-0"></span>
           ${escapeHtml(sc.flow)}
         </div>
-        <span class="text-[11px] text-slate-500">مرحله‌ی ${toPersianDigits(state.activeScenarioIdx + 1)} از ${toPersianDigits(SCENARIO_STAGES.length)}</span>
+        <span class="text-xs font-semibold text-slate-500">مرحله‌ی ${toPersianDigits(state.activeScenarioIdx + 1)} از ${toPersianDigits(SCENARIO_STAGES.length)}</span>
       </div>
     `;
   }
@@ -616,15 +648,15 @@ function renderGovernance() {
     helixGrid.innerHTML = QUADRUPLE_HELIX.map((q) => {
       const tone = TONE_CLASSES[q.tone] || TONE_CLASSES.teal;
       return `
-        <div class="rounded-2xl border ${tone.card} p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold ${tone.title}">${escapeHtml(q.title)}</h3>
-            <span class="rounded-lg ${tone.badge} px-2 py-0.5 text-[10px] font-bold">${escapeHtml(q.badge)}</span>
+        <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+            <h3 class="text-base font-extrabold ${tone.title}">${escapeHtml(q.title)}</h3>
+            <span class="rounded-lg ${tone.badge} px-2.5 py-1 text-xs font-bold">${escapeHtml(q.badge)}</span>
           </div>
-          <p class="text-xs text-slate-700"><strong>نقش:</strong> ${escapeHtml(q.role)}</p>
-          <p class="text-xs text-slate-700"><strong>آورده:</strong> ${escapeHtml(q.contribution)}</p>
-          <p class="text-xs text-slate-700"><strong>انتظار:</strong> ${escapeHtml(q.expectation)}</p>
-          <p class="text-[11px] text-rose-700 bg-rose-50 rounded-lg p-2"><strong>پیامد غیبت:</strong> ${escapeHtml(q.absenceImpact)}</p>
+          <p class="text-sm text-slate-700"><strong>نقش:</strong> ${escapeHtml(q.role)}</p>
+          <p class="text-sm text-slate-700"><strong>آورده:</strong> ${escapeHtml(q.contribution)}</p>
+          <p class="text-sm text-slate-700"><strong>انتظار:</strong> ${escapeHtml(q.expectation)}</p>
+          <p class="text-xs sm:text-sm text-rose-700 bg-rose-50/80 border border-rose-200/70 rounded-xl p-3"><strong>پیامد غیبت:</strong> ${escapeHtml(q.absenceImpact)}</p>
         </div>
       `;
     }).join('');
@@ -653,7 +685,7 @@ function selectOrgUnit(unitId) {
     .map(
       (code) => `
       <button type="button" data-open-service-code="${escapeHtml(code)}"
-        class="rounded-lg bg-white border border-emerald-200 hover:border-navy px-2.5 py-1 text-[11px] font-bold text-navy transition">
+        class="rounded-lg bg-white border border-emerald-200 hover:border-navy px-3 py-1 text-xs font-bold text-navy transition">
         ${escapeHtml(code)}
       </button>
     `,
@@ -661,26 +693,26 @@ function selectOrgUnit(unitId) {
     .join('');
 
   inspector.innerHTML = `
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
-      <h3 class="text-sm sm:text-base font-extrabold text-navy">${escapeHtml(u.name)}</h3>
-      <span class="rounded-lg bg-white border border-slate-300 px-3 py-1 text-xs font-bold text-slate-700 self-start">خط گزارش‌دهی: ${escapeHtml(u.reportTo)}</span>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
+      <h3 class="text-base sm:text-lg font-extrabold text-navy">${escapeHtml(u.name)}</h3>
+      <span class="rounded-xl bg-white border border-slate-300 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 self-start">خط گزارش‌دهی: ${escapeHtml(u.reportTo)}</span>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-      <div class="rounded-xl bg-white border border-slate-200 p-3">
-        <div class="font-bold text-slate-500 mb-1">رسالت و وظایف اصلی</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+      <div class="rounded-xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500 mb-1.5">رسالت و وظایف اصلی</div>
         <p class="text-slate-800 leading-relaxed">${escapeHtml(u.mission)}</p>
       </div>
-      <div class="rounded-xl bg-white border border-slate-200 p-3">
-        <div class="font-bold text-slate-500 mb-1">نقش‌های کلیدی و تخصص‌ها</div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500 mb-1.5">نقش‌های کلیدی و تخصص‌ها</div>
         <p class="text-slate-800 leading-relaxed">${escapeHtml(u.roles)}</p>
       </div>
-      <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
-        <div class="font-bold text-labEmerald mb-1">مالکیت خدمات در ماتریس RACI</div>
+      <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
+        <div class="text-xs font-bold text-labEmerald mb-1.5">مالکیت خدمات در ماتریس RACI</div>
         <p class="text-slate-800 leading-relaxed">${escapeHtml(u.owned)}</p>
-        ${serviceLinks ? `<div class="mt-2 flex flex-wrap gap-1.5">${serviceLinks}</div>` : ''}
+        ${serviceLinks ? `<div class="mt-3 flex flex-wrap gap-2">${serviceLinks}</div>` : ''}
       </div>
-      <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3">
-        <div class="font-bold text-labTeal mb-1">رشد ظرفیت در فاز ۱ تا ۳</div>
+      <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-4">
+        <div class="text-xs font-bold text-labTeal mb-1.5">رشد ظرفیت در فاز ۱ تا ۳</div>
         <p class="text-slate-800 leading-relaxed">${escapeHtml(u.staffing)}</p>
       </div>
     </div>
@@ -707,17 +739,17 @@ function renderMouChecklist() {
     }
 
     return `
-      <label class="cursor-pointer rounded-xl border ${wrapperStyle} p-3.5 flex flex-col justify-between gap-2 transition hover:border-navy/50">
+      <label class="cursor-pointer rounded-2xl border ${wrapperStyle} p-4 sm:p-5 flex flex-col justify-between gap-3 transition hover:border-navy/50">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold ${titleStyle}">${escapeHtml(c.title)}</span>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-extrabold ${titleStyle}">${escapeHtml(c.title)}</span>
             <input type="checkbox" data-mou-id="${escapeHtml(c.id)}" ${checked ? 'checked' : ''}
-              class="w-4 h-4 accent-[#15803D] rounded cursor-pointer" />
+              class="w-4 h-4 accent-[#15803D] rounded cursor-pointer shrink-0" />
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(c.desc)}</p>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(c.desc)}</p>
         </div>
-        <span class="text-[10px] font-bold ${checked ? 'text-labEmerald' : 'text-slate-400'}">
-          ${checked ? '✓ تایید آمادگی برای پایلوت' : 'در انتظار تایید/تنظیم'}
+        <span class="text-xs font-bold ${checked ? 'text-labEmerald' : 'text-slate-400'}">
+          ${checked ? '✓ تایید آمادگی برای پایلوت' : 'در انتظار تایید / تنظیم'}
         </span>
       </label>
     `;
@@ -738,13 +770,13 @@ function renderFinanceAndGovernance() {
     layersGrid.innerHTML = FINANCIAL_LAYERS.map((l) => {
       const tone = TONE_CLASSES[l.tone] || TONE_CLASSES.navy;
       return `
-        <div class="rounded-2xl border-2 ${tone.card} p-4 flex flex-col justify-between">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between gap-4">
           <div>
-            <span class="inline-block rounded-lg ${tone.badge} px-2.5 py-1 text-[11px] font-bold mb-2">${escapeHtml(l.badge)}</span>
-            <h3 class="text-sm font-extrabold ${tone.title}">${escapeHtml(l.title)}</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(l.desc)}</p>
+            <span class="inline-block rounded-lg ${tone.badge} px-3 py-1 text-xs font-bold mb-2.5">${escapeHtml(l.badge)}</span>
+            <h3 class="text-base font-extrabold ${tone.title}">${escapeHtml(l.title)}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(l.desc)}</p>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-200/80 text-xs font-semibold text-slate-800">
+          <div class="pt-3 border-t border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-800">
             ${escapeHtml(l.source)}
           </div>
         </div>
@@ -763,17 +795,17 @@ function renderFinanceAndGovernance() {
             : 'bg-rose-700 text-white';
       const boxColor =
         g.tone === 'amber'
-          ? 'bg-amber-50 border-amber-200'
+          ? 'bg-amber-50/70 border-amber-200'
           : g.tone === 'teal'
-            ? 'bg-sky-50 border-sky-200'
-            : 'bg-rose-50 border-rose-200';
+            ? 'bg-sky-50/70 border-sky-200'
+            : 'bg-rose-50/70 border-rose-200';
       const titleColor =
         g.tone === 'amber' ? 'text-labAmber' : g.tone === 'teal' ? 'text-labTeal' : 'text-rose-800';
       return `
-        <div class="rounded-xl border ${boxColor} p-3.5 flex items-start gap-2.5">
-          <span class="w-7 h-7 rounded-lg ${badgeColor} flex items-center justify-center text-xs font-extrabold shrink-0">${escapeHtml(g.badge)}</span>
-          <div class="text-xs text-slate-700 leading-relaxed">
-            <strong class="${titleColor} block">${escapeHtml(g.title)}</strong>
+        <div class="rounded-2xl border ${boxColor} p-4 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-xl ${badgeColor} flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">${escapeHtml(g.badge)}</span>
+          <div class="text-sm text-slate-700 leading-relaxed">
+            <strong class="${titleColor} block mb-0.5">${escapeHtml(g.title)}</strong>
             ${escapeHtml(g.desc)}
           </div>
         </div>
@@ -786,12 +818,12 @@ function renderFinanceAndGovernance() {
     dGrid.innerHTML = DATA_TIERS.map((d) => {
       const tone = TONE_CLASSES[d.tone] || TONE_CLASSES.emerald;
       return `
-        <div class="rounded-xl border ${tone.card} p-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <strong class="text-xs font-extrabold ${tone.title}">${escapeHtml(d.title)}</strong>
-            <span class="text-[11px] ${tone.title} font-semibold">${escapeHtml(d.badge)}</span>
+        <div class="rounded-xl border ${tone.inset} p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-sm font-extrabold ${tone.title}">${escapeHtml(d.title)}</strong>
+            <span class="text-xs ${tone.title} font-semibold">${escapeHtml(d.badge)}</span>
           </div>
-          <p class="text-xs text-slate-600 mt-1">${escapeHtml(d.desc)}</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(d.desc)}</p>
         </div>
       `;
     }).join('');
@@ -802,12 +834,12 @@ function renderFinanceAndGovernance() {
     tGrid.innerHTML = TECH_TIERS.map((t) => {
       const tone = TONE_CLASSES[t.tone] || TONE_CLASSES.emerald;
       return `
-        <div class="rounded-xl border ${tone.card} bg-white p-3 flex items-start justify-between gap-3">
+        <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <div class="text-xs font-extrabold ${tone.title}">${escapeHtml(t.title)}</div>
-            <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(t.desc)}</p>
+            <div class="text-sm font-extrabold ${tone.title}">${escapeHtml(t.title)}</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(t.desc)}</p>
           </div>
-          <span class="shrink-0 rounded-lg ${tone.badge} px-2.5 py-1 text-[11px] font-bold">${escapeHtml(t.badge)}</span>
+          <span class="shrink-0 self-start rounded-lg ${tone.badge} px-3 py-1 text-xs font-bold">${escapeHtml(t.badge)}</span>
         </div>
       `;
     }).join('');
@@ -836,7 +868,7 @@ function updateFinancialSimulator() {
   }
   if (badge) {
     badge.textContent = `سهم غیرگرنتی: ${toPersianDigits(metrics.nonGrantPct)}٪`;
-    badge.className = `rounded-xl px-3 py-1 text-xs font-extrabold ${
+    badge.className = `rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold ${
       metrics.meetsGate ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
     }`;
   }
@@ -852,8 +884,8 @@ function filterRisks(cat) {
   document.querySelectorAll('.risk-cat-btn').forEach((btn) => {
     const isTarget = btn.dataset.riskcat === cat;
     btn.className = isTarget
-      ? 'risk-cat-btn bg-navy text-white rounded-xl px-3 py-1.5 text-xs font-bold transition'
-      : 'risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold transition';
+      ? 'risk-cat-btn bg-navy text-white rounded-xl px-3.5 py-2 text-xs font-bold transition'
+      : 'risk-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold transition';
   });
 
   const list = cat === 'all' ? RISKS_DATA : RISKS_DATA.filter((r) => r.category === cat);
@@ -863,18 +895,18 @@ function filterRisks(cat) {
   grid.innerHTML = list
     .map(
       (r) => `
-      <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-2.5">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-3.5">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-navy">${escapeHtml(r.category)}</span>
-            <span class="rounded-lg ${r.severity === 'بالا' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'} px-2.5 py-0.5 text-[11px] font-bold">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-xs font-bold text-navy">${escapeHtml(r.category)}</span>
+            <span class="rounded-lg ${r.severity === 'بالا' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'} px-2.5 py-1 text-xs font-bold">
               اثر: ${escapeHtml(r.severity)}
             </span>
           </div>
-          <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(r.title)}</h3>
-          <p class="text-[11px] text-slate-500 mt-1">منشأ: ${escapeHtml(r.origin)}</p>
+          <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(r.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">منشأ: ${escapeHtml(r.origin)}</p>
         </div>
-        <div class="rounded-xl bg-white border border-emerald-200 p-3 text-xs text-slate-700 leading-relaxed">
+        <div class="rounded-xl bg-white border border-emerald-200 p-3.5 text-sm text-slate-700 leading-relaxed">
           <strong class="text-labEmerald">کنترل تعبیه‌شده در الگو:</strong> ${escapeHtml(r.control)}
         </div>
       </div>
@@ -988,6 +1020,9 @@ function bindEvents() {
         renderScenario();
       } else if (act === 'toggle-theme') {
         applyTheme(!state.isDark);
+      } else if (act === 'toggle-font-scale') {
+        applyFontScale(!state.isLargeFont);
+        showToast(state.isLargeFont ? 'اندازه‌ی متن به حالت درشت تغییر یافت.' : 'اندازه‌ی متن به حالت استاندارد برگشت.');
       } else if (act === 'toggle-fullscreen') {
         toggleFullscreen();
       } else if (act === 'print-report') {
@@ -1068,14 +1103,17 @@ function bindEvents() {
 
 function bootstrap() {
   const savedTheme = readStorage(STORAGE_KEYS.theme, 'light');
+  const savedFont = readStorage(STORAGE_KEYS.fontScale, 'standard');
   const savedView = readStorage(STORAGE_KEYS.viewMode, 'grid');
   const savedMou = readStorage(STORAGE_KEYS.mouChecks, {});
 
   state.isDark = savedTheme === 'dark';
+  state.isLargeFont = savedFont === 'large';
   state.serviceViewMode = savedView === 'table' ? 'table' : 'grid';
   state.mouChecked = savedMou && typeof savedMou === 'object' ? savedMou : {};
 
   applyTheme(state.isDark);
+  applyFontScale(state.isLargeFont);
   renderPhaseSelector();
   renderFourSteps();
   initDashboardCharts({
