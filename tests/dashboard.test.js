@@ -10,6 +10,7 @@ import { SERVICES_DATA } from '../src/data/services.js';
 import { WORKFLOW_STEPS, FEEDBACK_LOOPS, SCENARIO_STAGES } from '../src/data/workflow.js';
 import { QUADRUPLE_HELIX, ORG_UNITS, MOU_CLAUSES } from '../src/data/governance.js';
 import { RISKS_DATA } from '../src/data/financeAndRisks.js';
+import { GLOSSARY_ITEMS } from '../src/data/glossary.js';
 import {
   escapeHtml,
   toPersianDigits,
@@ -34,6 +35,7 @@ test('domain datasets preserve complete research integrity', () => {
   assert.equal(Object.keys(ORG_UNITS).length, 10);
   assert.equal(MOU_CLAUSES.length, 8);
   assert.equal(RISKS_DATA.length, 8);
+  assert.ok(GLOSSARY_ITEMS.length >= 8);
 });
 
 test('all cross-tab service references resolve to valid entries in SERVICES_DATA', () => {
@@ -209,6 +211,7 @@ test('bundled script executes DOMContentLoaded and interactive state transitions
 
   assert.equal(elementsById.get('kpiServicesNum').textContent, '۵');
   assert.ok(elementsById.get('servicesGrid').innerHTML.includes('م۱'));
-  assert.ok(elementsById.get('mouClausesGrid').innerHTML.includes('۱. پهنه‌ی پایلوت'));
-  assert.ok(elementsById.get('riskMatrixGrid').innerHTML.includes('ایزوله‌ماندن از شهرداری'));
+  assert.ok(elementsById.get('mouClausesGrid').innerHTML.includes('۱. محدوده‌ی پایلوت'));
+  assert.ok(elementsById.get('riskMatrixGrid').innerHTML.includes('جدا افتادن از شهرداری'));
+  assert.ok(elementsById.get('glossaryList').innerHTML.includes('FTE'));
 });

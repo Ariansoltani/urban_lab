@@ -11,6 +11,7 @@ const MODULE_ORDER = [
   'src/data/workflow.js',
   'src/data/governance.js',
   'src/data/financeAndRisks.js',
+  'src/data/glossary.js',
   'src/utils/format.js',
   'src/charts/dashboardCharts.js',
   'src/app.js',

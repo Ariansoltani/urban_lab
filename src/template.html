@@ -5,11 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>داشبورد مدیریتی الگوی عملیاتی آزمایشگاه هوشمند شهری | فصل ۴</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -141,9 +138,14 @@
 
       <!-- ابزارهای خوانایی و نمایش -->
       <div class="p-4 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button type="button" data-action="open-glossary"
+          class="col-span-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 px-3 py-2 text-xs font-bold text-emerald-100 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          <span>راهنمای واژه‌ها و کدها</span>
+        </button>
         <button type="button" data-action="toggle-font-scale"
           class="col-span-2 rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition flex items-center justify-center gap-2">
-          <span class="font-extrabold text-sky-300">آ+</span>
+          <span class="font-bold text-sky-300">آ+</span>
           <span data-font-label>اندازه‌ی متن: استاندارد</span>
         </button>
         <button type="button" data-action="toggle-theme"
@@ -175,6 +177,7 @@
             <p class="text-xs text-slate-300">الگوی عملیاتی فصل ۴</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="open-glossary" class="rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 px-2.5 py-1.5 text-xs font-bold">راهنما</button>
             <button type="button" data-action="toggle-font-scale" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold" title="تغییر اندازه‌ی فونت">آ+</button>
             <button type="button" data-action="toggle-theme" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold">
               <span data-theme-label>حالت شب</span>
@@ -784,9 +787,30 @@
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
         <span class="text-slate-500">اصل حاکم: خروجی صرفاً پشتیبان تصمیم است و مداخله‌ی فیزیکی در دست شهرداری می‌ماند.</span>
         <button type="button" id="btnCloseModalBottom" data-action="close-modal" class="rounded-xl bg-navy hover:bg-navy-light text-white px-5 py-2 font-bold transition">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال راهنمای واژه‌ها و کدهای آزمایشگاه -->
+  <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
+      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
+        <div>
+          <h3 id="glossaryTitle" class="text-base sm:text-xl font-extrabold">راهنمای ساده واژه‌ها، کدها و مخفف‌ها</h3>
+          <p class="text-xs text-sky-200 mt-0.5">توضیح روشن اصطلاحات تخصصی به‌کاررفته در داشبورد آزمایشگاه هوشمند شهری</p>
+        </div>
+        <button type="button" id="btnCloseGlossaryTop" data-action="close-glossary" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-white transition" aria-label="بستن راهنما">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="glossaryList" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+        <button type="button" data-action="close-glossary" class="rounded-xl bg-navy hover:bg-navy-light text-white px-5 py-2 text-sm font-bold transition">بستن راهنما</button>
       </div>
     </div>
   </div>

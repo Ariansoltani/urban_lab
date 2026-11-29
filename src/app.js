@@ -9,6 +9,7 @@ import {
   TECH_TIERS,
   RISKS_DATA,
 } from './data/financeAndRisks.js';
+import { GLOSSARY_ITEMS } from './data/glossary.js';
 import {
   escapeHtml,
   toPersianDigits,
@@ -508,6 +509,41 @@ function closeServiceModal() {
   }
 }
 
+function renderGlossary() {
+  const list = document.getElementById('glossaryList');
+  if (!list) return;
+  list.innerHTML = GLOSSARY_ITEMS.map(
+    (item) => `
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-bold text-navy">${escapeHtml(item.term)}</span>
+        <span class="rounded-lg bg-sky-100 text-labTeal px-2.5 py-0.5 text-xs font-bold">${escapeHtml(item.category)}</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.meaning)}</p>
+    </div>
+  `,
+  ).join('');
+}
+
+function openGlossaryModal() {
+  state.lastFocusedBeforeModal = document.activeElement;
+  const modal = document.getElementById('glossaryModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.getElementById('btnCloseGlossaryTop')?.focus();
+}
+
+function closeGlossaryModal() {
+  const modal = document.getElementById('glossaryModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (state.lastFocusedBeforeModal && typeof state.lastFocusedBeforeModal.focus === 'function') {
+    state.lastFocusedBeforeModal.focus();
+  }
+}
+
 function renderWorkflow() {
   const container = document.getElementById('workflowStepsContainer');
   if (container) {
@@ -525,7 +561,7 @@ function renderWorkflow() {
               <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
                 ${escapeHtml(st.num)}
               </span>
-              ${st.hasGateAfter ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">دارای دروازه</span>` : ''}
+              ${st.hasGateAfter ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">ایستگاه کنترل</span>` : ''}
             </div>
             <div class="text-sm font-extrabold leading-snug">${escapeHtml(st.title)}</div>
             ${st.hasGateAfter ? `<div class="pt-2 border-t ${isActive ? 'border-white/15 text-amber-200' : 'border-slate-100 text-labAmber'} text-xs font-semibold">↳ ${escapeHtml(st.gateLabel)}</div>` : ''}
@@ -1029,6 +1065,10 @@ function bindEvents() {
         window.print();
       } else if (act === 'close-modal') {
         closeServiceModal();
+      } else if (act === 'open-glossary') {
+        openGlossaryModal();
+      } else if (act === 'close-glossary') {
+        closeGlossaryModal();
       } else if (act === 'reset-mou') {
         state.mouChecked = {};
         writeStorage(STORAGE_KEYS.mouChecks, {});
@@ -1040,6 +1080,8 @@ function bindEvents() {
 
     if (e.target.id === 'serviceModal') {
       closeServiceModal();
+    } else if (e.target.id === 'glossaryModal') {
+      closeGlossaryModal();
     }
   });
 
@@ -1074,6 +1116,7 @@ function bindEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeServiceModal();
+      closeGlossaryModal();
       return;
     }
     if (e.key === 'Enter' || e.key === ' ') {
@@ -1127,6 +1170,7 @@ function bootstrap() {
   renderScenario();
   renderGovernance();
   renderFinanceAndGovernance();
+  renderGlossary();
   bindEvents();
 
   const initialHash = window.location.hash.replace('#', '');

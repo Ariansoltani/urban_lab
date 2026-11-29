@@ -5,11 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>داشبورد مدیریتی الگوی عملیاتی آزمایشگاه هوشمند شهری | فصل ۴</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -45,18 +42,18 @@
   --surface-subtle: #f8fafc;
   --surface-muted: #f1f5f9;
   --surface-rail: #102442;
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text-primary: #0b1324;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
   --brand-navy: #1b365d;
   --brand-navy-dark: #122542;
   --brand-teal: #0e7490;
   --brand-emerald: #15803d;
   --brand-purple: #5b21b6;
   --brand-amber: #b45309;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -18px rgba(15, 23, 42, 0.14);
 }
 
 html.dark {
@@ -65,19 +62,18 @@ html.dark {
   --surface-subtle: #182235;
   --surface-muted: #1e293b;
   --surface-rail: #081226;
-  --border-subtle: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(148, 163, 184, 0.32);
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --shadow-card: 0 4px 24px -12px rgba(0, 0, 0, 0.7);
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.36);
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --shadow-card: 0 4px 24px -12px rgba(0, 0, 0, 0.72);
 }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 html.font-large {
@@ -90,16 +86,20 @@ body {
   color: var(--text-primary);
   overflow-x: hidden;
   letter-spacing: 0 !important;
+  word-spacing: 0.03em;
   font-feature-settings: 'tnum' on, 'lnum' on;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* Improved Persian reading rhythm */
+/* Crisp Persian reading rhythm and weight balance (avoid overly heavy blobby 800 on body/small headers) */
 p,
 li,
-dd {
-  line-height: 1.85;
+dd,
+td,
+label {
+  line-height: 1.9;
   letter-spacing: 0 !important;
+  word-spacing: 0.03em;
 }
 
 h1,
@@ -107,7 +107,29 @@ h2,
 h3,
 h4 {
   letter-spacing: 0 !important;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.font-extrabold {
+  font-weight: 700;
+}
+
+h1.font-extrabold,
+h2.font-extrabold {
+  font-weight: 800;
+}
+
+/* High-contrast slate ink in Light mode so words stay sharp and never look washed out */
+html:not(.dark) .text-slate-500 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-600 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-700 {
+  color: #0f172a !important;
 }
 
 /* Calm surface helpers */
@@ -123,6 +145,10 @@ h4 {
 }
 
 /* Dark theme harmonization */
+html.dark body {
+  -webkit-font-smoothing: antialiased;
+}
+
 html.dark .bg-white,
 html.dark .bg-gradient-to-l {
   background: var(--surface-card) !important;
@@ -141,7 +167,7 @@ html.dark .bg-slate-50\/90 {
 html.dark .bg-slate-100,
 html.dark .bg-slate-200 {
   background-color: var(--surface-muted) !important;
-  color: #e2e8f0 !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark .text-navy {
@@ -150,22 +176,23 @@ html.dark .text-navy {
 
 html.dark .text-slate-900,
 html.dark .text-slate-800 {
-  color: #f1f5f9 !important;
+  color: #f8fafc !important;
 }
 
 html.dark .text-slate-700,
 html.dark .text-slate-600 {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
-html.dark .text-slate-500 {
-  color: #94a3b8 !important;
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #cbd5e1 !important;
 }
 
 html.dark .bg-navy\/5,
 html.dark .bg-navy\/10,
 html.dark .bg-navy\/\[0\.03\] {
-  background-color: rgba(56, 189, 248, 0.12) !important;
+  background-color: rgba(56, 189, 248, 0.14) !important;
 }
 
 html.dark .bg-emerald-50,
@@ -173,11 +200,11 @@ html.dark .bg-emerald-50\/40,
 html.dark .bg-emerald-50\/50,
 html.dark .bg-emerald-50\/60,
 html.dark .bg-emerald-50\/70 {
-  background-color: rgba(21, 128, 61, 0.16) !important;
+  background-color: rgba(21, 128, 61, 0.18) !important;
 }
 
 html.dark .bg-emerald-100 {
-  background-color: rgba(21, 128, 61, 0.28) !important;
+  background-color: rgba(21, 128, 61, 0.32) !important;
   color: #86efac !important;
 }
 
@@ -186,11 +213,11 @@ html.dark .bg-sky-50\/40,
 html.dark .bg-sky-50\/50,
 html.dark .bg-sky-50\/60,
 html.dark .bg-sky-50\/70 {
-  background-color: rgba(14, 116, 144, 0.18) !important;
+  background-color: rgba(14, 116, 144, 0.2) !important;
 }
 
 html.dark .bg-sky-100 {
-  background-color: rgba(14, 116, 144, 0.3) !important;
+  background-color: rgba(14, 116, 144, 0.32) !important;
   color: #7dd3fc !important;
 }
 
@@ -200,11 +227,11 @@ html.dark .bg-amber-50\/50,
 html.dark .bg-amber-50\/60,
 html.dark .bg-amber-50\/70,
 html.dark .bg-amber-50\/80 {
-  background-color: rgba(180, 83, 9, 0.16) !important;
+  background-color: rgba(180, 83, 9, 0.18) !important;
 }
 
 html.dark .bg-amber-100 {
-  background-color: rgba(180, 83, 9, 0.3) !important;
+  background-color: rgba(180, 83, 9, 0.32) !important;
   color: #fcd34d !important;
 }
 
@@ -212,11 +239,11 @@ html.dark .bg-purple-50,
 html.dark .bg-purple-50\/40,
 html.dark .bg-purple-50\/50,
 html.dark .bg-purple-50\/70 {
-  background-color: rgba(139, 92, 246, 0.16) !important;
+  background-color: rgba(139, 92, 246, 0.18) !important;
 }
 
 html.dark .bg-purple-100 {
-  background-color: rgba(139, 92, 246, 0.28) !important;
+  background-color: rgba(139, 92, 246, 0.3) !important;
   color: #ddd6fe !important;
 }
 
@@ -224,11 +251,11 @@ html.dark .bg-rose-50,
 html.dark .bg-rose-50\/50,
 html.dark .bg-rose-50\/70,
 html.dark .bg-rose-50\/80 {
-  background-color: rgba(225, 29, 72, 0.16) !important;
+  background-color: rgba(225, 29, 72, 0.18) !important;
 }
 
 html.dark .bg-rose-100 {
-  background-color: rgba(225, 29, 72, 0.28) !important;
+  background-color: rgba(225, 29, 72, 0.32) !important;
   color: #fda4af !important;
 }
 
@@ -270,12 +297,12 @@ html.dark .border-slate-300 {
 html.dark .border-emerald-200,
 html.dark .border-emerald-200\/80,
 html.dark .border-emerald-300 {
-  border-color: rgba(52, 211, 153, 0.32) !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
 }
 
 html.dark .border-sky-200,
 html.dark .border-sky-200\/80 {
-  border-color: rgba(56, 189, 248, 0.32) !important;
+  border-color: rgba(56, 189, 248, 0.34) !important;
 }
 
 html.dark .border-amber-200,
@@ -283,12 +310,12 @@ html.dark .border-amber-200\/80,
 html.dark .border-amber-200\/90,
 html.dark .border-amber-300,
 html.dark .border-amber-300\/80 {
-  border-color: rgba(251, 191, 36, 0.32) !important;
+  border-color: rgba(251, 191, 36, 0.34) !important;
 }
 
 html.dark .border-purple-200,
 html.dark .border-purple-200\/80 {
-  border-color: rgba(167, 139, 250, 0.32) !important;
+  border-color: rgba(167, 139, 250, 0.34) !important;
 }
 
 html.dark .border-rose-200,
@@ -296,20 +323,20 @@ html.dark .border-rose-200\/70,
 html.dark .border-rose-300,
 html.dark .border-rose-400,
 html.dark .border-rose-500 {
-  border-color: rgba(251, 113, 133, 0.38) !important;
+  border-color: rgba(251, 113, 133, 0.4) !important;
 }
 
 html.dark .border-navy\/15,
 html.dark .border-navy\/20,
 html.dark .border-navy\/25 {
-  border-color: rgba(147, 197, 253, 0.32) !important;
+  border-color: rgba(147, 197, 253, 0.34) !important;
 }
 
 html.dark select,
 html.dark input[type="text"],
 html.dark input[type="search"] {
   background-color: #0f172a !important;
-  color: #f1f5f9 !important;
+  color: #f8fafc !important;
   border-color: var(--border-strong) !important;
 }
 
@@ -387,7 +414,8 @@ input:focus-visible {
   .mobile-topbar,
   .no-print,
   #toastMessage,
-  #serviceModal {
+  #serviceModal,
+  #glossaryModal {
     display: none !important;
   }
 
@@ -517,9 +545,14 @@ input:focus-visible {
 
       <!-- ابزارهای خوانایی و نمایش -->
       <div class="p-4 border-t border-white/10 grid grid-cols-2 gap-2">
+        <button type="button" data-action="open-glossary"
+          class="col-span-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 px-3 py-2 text-xs font-bold text-emerald-100 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          <span>راهنمای واژه‌ها و کدها</span>
+        </button>
         <button type="button" data-action="toggle-font-scale"
           class="col-span-2 rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-xs font-bold text-white transition flex items-center justify-center gap-2">
-          <span class="font-extrabold text-sky-300">آ+</span>
+          <span class="font-bold text-sky-300">آ+</span>
           <span data-font-label>اندازه‌ی متن: استاندارد</span>
         </button>
         <button type="button" data-action="toggle-theme"
@@ -551,6 +584,7 @@ input:focus-visible {
             <p class="text-xs text-slate-300">الگوی عملیاتی فصل ۴</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="open-glossary" class="rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 px-2.5 py-1.5 text-xs font-bold">راهنما</button>
             <button type="button" data-action="toggle-font-scale" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold" title="تغییر اندازه‌ی فونت">آ+</button>
             <button type="button" data-action="toggle-theme" class="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold">
               <span data-theme-label>حالت شب</span>
@@ -1160,9 +1194,30 @@ input:focus-visible {
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
         <span class="text-slate-500">اصل حاکم: خروجی صرفاً پشتیبان تصمیم است و مداخله‌ی فیزیکی در دست شهرداری می‌ماند.</span>
         <button type="button" id="btnCloseModalBottom" data-action="close-modal" class="rounded-xl bg-navy hover:bg-navy-light text-white px-5 py-2 font-bold transition">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال راهنمای واژه‌ها و کدهای آزمایشگاه -->
+  <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 fade-in">
+      <div class="sticky top-0 bg-navy text-white px-6 py-4 flex items-center justify-between gap-3 z-10">
+        <div>
+          <h3 id="glossaryTitle" class="text-base sm:text-xl font-extrabold">راهنمای ساده واژه‌ها، کدها و مخفف‌ها</h3>
+          <p class="text-xs text-sky-200 mt-0.5">توضیح روشن اصطلاحات تخصصی به‌کاررفته در داشبورد آزمایشگاه هوشمند شهری</p>
+        </div>
+        <button type="button" id="btnCloseGlossaryTop" data-action="close-glossary" class="rounded-xl bg-white/10 hover:bg-white/20 p-2 text-white transition" aria-label="بستن راهنما">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="glossaryList" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+        <button type="button" data-action="close-glossary" class="rounded-xl bg-navy hover:bg-navy-light text-white px-5 py-2 text-sm font-bold transition">بستن راهنما</button>
       </div>
     </div>
   </div>
@@ -1175,148 +1230,148 @@ input:focus-visible {
 const PHASES_DATA = [
   {
     id: 'p1',
-    shortTitle: 'فاز ۱: پایلوت کم‌ریسک',
-    horizon: 'تا ۱۴۰۷',
+    shortTitle: 'فاز ۱: شروع آزمایشی کم‌ریسک (پایلوت)',
+    horizon: 'تا سال ۱۴۰۷',
     serviceCount: 5,
     fteCount: 8.5,
-    services: '۵ خدمت (۳ تحلیلی + ۲ زیرساختی)',
-    servicesSub: 'شروع چابک و کم‌هزینه در یک پهنه‌ی محدود شهری',
-    fte: '۸.۵ نفر',
-    fteSub: 'هسته‌ی کوچک و چندکارکردی (در بازه‌ی ۵ تا ۱۵ نفر ادبیات)',
+    services: '۵ خدمت (۳ خدمت تحلیلی + ۲ خدمت زیرساختی)',
+    servicesSub: 'آغاز سبک و کم‌هزینه در یک محدوده‌ی کوچک و واقعی از شهر',
+    fte: '۸.۵ نفر معادل تمام‌وقت',
+    fteSub: 'یک تیم کوچک و چندتخصصی (متناسب با استاندارد ۵ تا ۱۵ نفر در پژوهش‌های جهانی)',
     agreements: 'فقط ۱ تفاهم‌نامه با شهرداری',
-    agreementsSub: 'تکیه بر ۶ نوع داده‌ی آماده (باز یا تولید خود آزمایشگاه)',
-    hardware: 'فقط سرور داخلی P0 + حسگر و دوربین',
-    hardwareSub: 'بدون نیاز به GPU، اتاق VR و ابررایانه (ریسک سرمایه‌ای حداقلی)',
+    agreementsSub: 'استفاده از ۶ نوع داده‌ی آماده (داده‌های عمومی یا تولیدیِ خود آزمایشگاه)',
+    hardware: 'فقط یک سرور داخلی پایه (P0) + حسگر و دوربین',
+    hardwareSub: 'بدون نیاز به کارت گرافیک گران (GPU)، اتاق واقعیت مجازی یا ابررایانه',
     addedServices: [
-      { code: 'م۱', label: 'م۱: پایش محیط (هوا و صوت)' },
-      { code: 'GVI', label: 'GVI: سنجش سبزینگی پیاده' },
-      { code: 'م۹', label: 'م۹: تحلیل داده‌ی مشارکتی' },
-      { code: 'م۶', label: 'م۶: پلتفرم داده (حداقلی)' },
-      { code: 'م۷-الف', label: 'م۷-الف: همزاد مقیاس محدود (ایستا)' }
+      { code: 'م۱', label: 'م۱: پایش آلودگی هوا و صدا' },
+      { code: 'GVI', label: 'GVI: سنجش فضای سبز از دید عابر پیاده' },
+      { code: 'م۹', label: 'م۹: تحلیل نظرات و داده‌های شهروندان' },
+      { code: 'م۶', label: 'م۶: سامانه‌ی یکپارچه‌ی داده (نسخه‌ی پایه)' },
+      { code: 'م۷-الف', label: 'م۷-الف: مدل سه‌بعدی محدود و ایستا' }
     ],
-    coreQuestion: 'پرسش محوری فاز ۱: آیا یک حلقه‌ی کوچک از داده‌ی خام تا بازخورد در یک پهنه‌ی محدود شهری به‌درستی کار می‌کند؟',
-    gateTitle: 'شرط گذار از فاز ۱ به فاز ۲ (دروازه‌ی تثبیت)',
+    coreQuestion: 'سؤال اصلی فاز ۱: آیا می‌توانیم در یک محدوده‌ی کوچک شهری، کل مسیر را از ثبت داده‌ی خام تا تحویل گزارش و گرفتن بازخورد با موفقیت اجرا کنیم؟',
+    gateTitle: 'شرط‌های ورود به فاز ۲ (ایستگاه تأیید و تثبیت)',
     gates: [
-      'اجرای کامل حداقل یک چرخه‌ی حلقه‌ی کوچک و جریان پایدار داده‌ی م۱',
-      'انجام ممیزی سوگیری و حریم خصوصی (تأیید واحد اخلاق پیش از م۹)',
-      'ارزیابی دوسحطی (ارزش‌افزوده‌ی مفهومی برای مدیر + کاربردپذیری فنی)',
-      'طراحی مدل مالی پایدار با هدف سهم ≥ ۳۰٪ منابع غیرگرنتی در پایان فاز ۲'
+      'اجرای کامل حداقل یک چرخه‌ی عملیاتی و رسیدن پایدار داده‌های پایش محیط (م۱)',
+      'بررسی و رفع سوگیری‌ها و خطرات حریم خصوصی (تأیید واحد اخلاق پیش از شروع کار با نظرات شهروندان در م۹)',
+      'ارزیابی دوجانبه: هم مفید بودن برای تصمیم مدیران شهری و هم کارایی فنی ابزارها',
+      'تدوین برنامه‌ی مالی پایدار به‌طوری که در پایان فاز ۲ حداقل ۳۰٪ بودجه از منابع پایدار (غیراز کمک‌هزینه‌های موقت) تأمین شود'
     ]
   },
   {
     id: 'p2a',
-    shortTitle: 'فاز ۲-الف: توسعه بدون توافق جدید',
-    horizon: '۱۴۰۸ تا ۱۴۰۹',
+    shortTitle: 'فاز ۲-الف: گسترش بدون نیاز به مجوز جدید',
+    horizon: 'سال‌های ۱۴۰۸ تا ۱۴۰۹',
     serviceCount: 11,
     fteCount: 14.5,
-    services: '۱۱ خدمت (+۶ خدمت جدید)',
-    servicesSub: 'بهره‌برداری از خط لوله‌ی تصاویر و خروجی‌های فاز ۱',
-    fte: '۱۴.۵ نفر',
-    fteSub: 'تبدیل بازوها به تیم‌های کوچک و افزودن مهندس ML و توسعه‌دهنده‌ی وب',
-    agreements: 'بدون نیاز به توافق جدید',
-    agreementsSub: 'تغذیه از داده‌های تولیدی فاز ۱، نحو فضا (مستقل) و سامانه‌ی میزبان',
-    hardware: 'اتصال به سامانه‌ی میزبان + افزایش ذخیره‌سازی',
-    hardwareSub: 'همچنان بار پردازشی سبک؛ بدون خرید ابررایانه یا تجهیزات گران',
+    services: '۱۱ خدمت (افزودن ۶ خدمت جدید)',
+    servicesSub: 'استفاده از داده‌ها و تصاویر جمع‌آوری‌شده در فاز ۱ برای ارائه‌ی خدمات بیشتر',
+    fte: '۱۴.۵ نفر معادل تمام‌وقت',
+    fteSub: 'تشکیل تیم‌های تخصصی کوچک‌تر و اضافه شدن مهندس یادگیری ماشین و برنامه‌نویس وب',
+    agreements: 'بدون نیاز به تفاهم‌نامه‌ی جدید',
+    agreementsSub: 'استفاده از تولیدات فاز ۱، تحلیل شبکه‌ی خیابان‌ها (نحو فضا) و داده‌های نهاد میزبان',
+    hardware: 'اتصال به سامانه‌های میزبان + افزایش فضای ذخیره',
+    hardwareSub: 'همچنان بدون نیاز به پردازنده‌های سنگین یا خرید تجهیزات پرهزینه',
     addedServices: [
-      { code: 'م۱۰', label: 'م۱۰: بستر مشارکت و روایت‌گری' },
-      { code: 'د-۱', label: 'داشبورد تصمیم‌یار بومی' },
-      { code: 'ط-۳', label: 'ادراک فضا با بینایی ماشین' },
-      { code: 'ط-۵', label: 'کیفیت کالبدی پیاده‌مداری' },
-      { code: 'م۵', label: 'م۵: مدیریت پیش‌بینانه‌ی دارایی' },
-      { code: 'م۴', label: 'م۴: تحلیل نحو فضا (نسخه‌ی پایه)' }
+      { code: 'م۱۰', label: 'م۱۰: سامانه‌ی مشارکت و نمایش نتیجه به مردم' },
+      { code: 'د-۱', label: 'د-۱: داشبورد یکپارچه‌ی کمک به تصمیم‌گیری' },
+      { code: 'ط-۳', label: 'ط-۳: سنجش احساس امنیت خیابان با بینایی ماشین' },
+      { code: 'ط-۵', label: 'ط-۵: ارزیابی کیفیت پیاده‌روها' },
+      { code: 'م۵', label: 'م۵: نگهداری پیش‌بینانه‌ی ساختمان و تأسیسات' },
+      { code: 'م۴', label: 'م۴: تحلیل حرکت و ترافیک (نسخه‌ی پایه با نحو فضا)' }
     ],
-    coreQuestion: 'پرسش محوری فاز ۲-الف: چگونه بدون گیر افتادن در توافق‌های بین‌سازمانی، ارزش خروجی‌ها را به سرعت برای شهردار و مردم ملموس کنیم؟',
-    gateTitle: 'شرط گذار از فاز ۲-الف به فاز ۲-ب',
+    coreQuestion: 'سؤال اصلی فاز ۲-الف: چطور بدون معطل شدن در امضای قراردادهای جدید بین سازمان‌ها، نتیجه‌ی ملموس و قابل‌فهمی به شهردار و شهروندان نشان دهیم؟',
+    gateTitle: 'شرط‌های ورود به فاز ۲-ب',
     gates: [
-      'تکمیل داشبورد تصمیم‌یار فارسی با نمایش بازه‌ی عدم‌قطعیت',
-      'جذب داوران محلی از طریق م۱۰ و ممیزی سوگیری شاخص ثروت در ادراک فضا',
-      'بسته‌شدن تفاهم‌نامه‌های داده‌ای فاز ۲-ب (انرژی، کاربری، جمعیت، هیدرولوژی)',
-      'تعیین تکلیف حقوقی نسبت آزمایشگاه با نظام پروانه‌دهی AISP'
+      'راه‌اندازی داشبورد فارسی تصمیم‌یار به‌همراه نمایش میزان خطا و عدم‌قطعیت مدل‌ها',
+      'جذب داوران محلی از طریق سامانه‌ی م۱۰ و بررسی سوگیری طبقاتی در برآورد امنیت خیابان‌ها',
+      'نهایی کردن قراردادهای تبادل داده برای فاز بعدی (انرژی، کاربری زمین، جمعیت و آب‌وهوا/سیلاب)',
+      'روشن کردن جایگاه حقوقی آزمایشگاه در نظام مجوزدهی خدمات هوش مصنوعی (AISP)'
     ]
   },
   {
     id: 'p2b',
-    shortTitle: 'فاز ۲-ب: تثبیت و تکمیل زنجیره',
-    horizon: 'تا ۱۴۱۰',
+    shortTitle: 'فاز ۲-ب: تثبیت و تکمیل کل زنجیره',
+    horizon: 'تا سال ۱۴۱۰',
     serviceCount: 17,
     fteCount: 19,
-    services: '۱۷ خدمت (پوشش هر ۴ بُعد)',
-    servicesSub: 'تکمیل زنجیره‌ی کلان به خرد و ورود طراحی زاینده (م۸)',
-    fte: '۱۹ نفر',
-    fteSub: 'سنگین‌ترین فاز رشد تیم؛ پوشش بخشی از نیرو با شریک دانشگاهی',
-    agreements: '۵ توافق جدید بین‌سازمانی',
-    agreementsSub: 'انرژی (تجمیعی/ناشناس)، کاربری زمین، جمعیت بلوکی، هیدرولوژی و ترافیک',
-    hardware: 'گره GPU (P1) + پردازش اشتراکی ملی (P2) + دیواره‌ی VR',
-    hardwareSub: 'بار سنگین CFD و یادگیری عمیق روی زیرساخت اشتراکی ملی/دانشگاهی',
+    services: '۱۷ خدمت (پوشش کامل هر ۴ حوزه‌ی شهری)',
+    servicesSub: 'اتصال کامل برنامه‌ریزی کلان شهر به طراحی محله و شروع طراحی هوشمند (م۸)',
+    fte: '۱۹ نفر معادل تمام‌وقت',
+    fteSub: 'بیشترین رشد تیم آزمایشگاه؛ تأمین بخشی از نیروها با همکاری دانشگاه',
+    agreements: '۵ قرارداد جدید بین‌سازمانی',
+    agreementsSub: 'دریافت داده‌های بی‌نام‌شده‌ی انرژی، کاربری زمین، جمعیت بلوک‌ها، سیلاب و ترافیک',
+    hardware: 'سرور گرافیکی محلی (P1) + پردازش اشتراکی ملی (P2) + دیواره‌ی نمایش سه‌بعدی',
+    hardwareSub: 'اجرای محاسبات سنگین هواشناسی شهری و هوش مصنوعی روی سرورهای اشتراکی ملی و دانشگاهی',
     addedServices: [
       { code: 'م۳', label: 'م۳: پیش‌بینی مصرف انرژی' },
-      { code: 'م۲', label: 'م۲: شبیه‌سازی اقلیم خرد (CFD)' },
-      { code: 'ب-۶', label: 'تحلیل دسترس‌پذیری و عدالت فضایی' },
-      { code: 'ب-۵', label: 'پیش‌بینی تغییر کاربری زمین' },
-      { code: 'ب-۷', label: 'مخاطرات اقلیمی (نقشه‌ی خطر)' },
-      { code: 'م۸', label: 'م۸: طراحی زاینده (نسخه‌ی ANN)' }
+      { code: 'م۲', label: 'م۲: شبیه‌سازی جریان باد و آلودگی در محله' },
+      { code: 'ب-۶', label: 'ب-۶: سنجش دسترسی عادلانه به خدمات شهری' },
+      { code: 'ب-۵', label: 'ب-۵: پیش‌بینی تغییر کاربری زمین و رشد شهر' },
+      { code: 'ب-۷', label: 'ب-۷: نقشه‌ی خطر سیلاب و گرمای شدید' },
+      { code: 'م۸', label: 'م۸: طراحی هوشمند گزینه‌های چیدمان محله' }
     ],
-    coreQuestion: 'پرسش محوری فاز ۲-ب: آیا زنجیره‌ی کامل برنامه‌ریزی کلان به طراحی خرد اجرا شده و مدل مالی از یک گرنت مستقل شده است؟',
-    gateTitle: 'شرط گذار از فاز ۲ به فاز ۳ (دروازه‌ی تعمیم)',
+    coreQuestion: 'سؤال اصلی فاز ۲-ب: آیا زنجیره‌ی کامل از تحلیل کلان تا طراحی محله کار می‌کند و آزمایشگاه از بودجه‌های موقت مستقل شده است؟',
+    gateTitle: 'شرط‌های ورود به فاز ۳ (ایستگاه تعمیم به سایر شهرها)',
     gates: [
-      'اجرای کامل زنجیره‌ی کلان به خرد و تحویل حداقل ۱ پروژه‌ی رسمی به شهرداری',
-      'اثبات استقلال مالی از یک گرنت (تحقق سهم ≥ ۳۰٪ منابع غیرگرنتی)',
-      'مستندسازی «فرایند پایه» و «نقاط تغییر» جهت انتقال به شهرهای دیگر',
-      'استقرار توافق چندسازمانی یا نهاد فرانهادی تبادل داده برای همزاد بلادرنگ'
+      'اجرای کامل مسیر اتصال مقیاس کلان به خرد و تحویل حداقل یک پروژه‌ی رسمی به شهرداری',
+      'اثبات استقلال مالی: تأمین حداقل ۳۰٪ بودجه از منابع پایدار (غیراز کمک‌هزینه‌های موقت)',
+      'نوشتن راهنمای استاندارد کار و مشخص کردن بخش‌های نیازمند بومی‌سازی برای انتقال به شهرهای دیگر',
+      'ایجاد سازوکار تبادل آنلاین و امن داده میان سازمان‌ها برای راه‌اندازی مدل زنده‌ی شهر'
     ]
   },
   {
     id: 'p3',
-    shortTitle: 'فاز ۳: تعمیم و شبکه‌سازی',
-    horizon: 'تا ۱۴۱۲',
+    shortTitle: 'فاز ۳: انتقال به شهرهای دیگر و شبکه‌سازی',
+    horizon: 'تا سال ۱۴۱۲',
     serviceCount: 19,
     fteCount: 23,
-    services: '۱۹ خدمت + نسخه‌های پیشرفته',
-    servicesSub: 'فعال‌سازی ۲ خدمت دروازه‌بسته و اتصال به شبکه‌ی ملی آزمایشگاه‌ها',
-    fte: '۲۳ نفر',
-    fteSub: 'ساختار بالغ با هیئت شبکه‌ی آزمایشگاهی میان‌شهری',
-    agreements: 'جریان بلادرنگ چندسازمانی و داده‌ی ملکی',
-    agreementsSub: 'استقرار کانکتورهای IDS برای حفظ حاکمیت داده‌ی هر سازمان',
-    hardware: 'گره‌های لبه (E) + همزاد بلادرنگ + P2 گسترده',
-    hardwareSub: 'پردازش لبه‌ای ترافیک بدون ردیابی فردی؛ دسترسی اختیاری به CAVE شریک',
+    services: 'همه‌ی ۱۹ خدمت + نسخه‌های پیشرفته',
+    servicesSub: 'فعال شدن ۲ خدمت حساس باقی‌مانده و پیوستن به شبکه‌ی ملی آزمایشگاه‌ها',
+    fte: '۲۳ نفر معادل تمام‌وقت',
+    fteSub: 'ساختار بالغ همراه با همکاری و تبادل تجربه میان آزمایشگاه‌های چند شهر',
+    agreements: 'جریان داده‌ی زنده بین سازمان‌ها و داده‌ی معاملات ملکی',
+    agreementsSub: 'استفاده از درگاه‌های امن تبادل داده (IDS) تا مالکیت داده‌ی هر سازمان حفظ شود',
+    hardware: 'پردازش محلی کنار حسگرها (لبه) + همزاد زنده + پردازش اشتراکی گسترده',
+    hardwareSub: 'پردازش تصویر ترافیک در محل نصب دوربین بدون ردیابی افراد؛ استفاده از اتاق VR دانشگاه همکار در صورت نیاز',
     addedServices: [
-      { code: 'م۷-ب', label: 'م۷-ب: همزاد بلادرنگ شهری' },
-      { code: 'ب-۸', label: 'ارزش‌گذاری خودکار املاک' },
-      { code: 'م۴', label: 'ترافیک زنده (م۴ پیشرفته)' },
-      { code: 'ب-۷', label: 'هشدار زودهنگام سیلاب (GNN)' },
-      { code: 'م۸', label: 'طراحی زاینده‌ی پیشرفته (یادگیری تقویتی)' }
+      { code: 'م۷-ب', label: 'م۷-ب: مدل سه‌بعدی زنده و متصل به داده‌های شهری' },
+      { code: 'ب-۸', label: 'ب-۸: برآورد خودکار ارزش املاک' },
+      { code: 'م۴', label: 'م۴: تحلیل زنده‌ی ترافیک (نسخه‌ی پیشرفته)' },
+      { code: 'ب-۷', label: 'ب-۷: هشدار زودهنگام سیلاب (نسخه‌ی پیشرفته)' },
+      { code: 'م۸', label: 'م۸: طراحی هوشمند پیشرفته با یادگیری تقویتی' }
     ],
-    coreQuestion: 'پرسش محوری فاز ۳: آیا الگوی آزموده‌شده قابل بافت‌زدایی، تکثیر در شهرهای دیگر و پیوستن به شبکه‌ی ملی است؟',
+    coreQuestion: 'سؤال اصلی فاز ۳: آیا این الگوی آزمایش‌شده آن‌قدر شفاف و استاندارد است که بتوان آن را در شهرهای دیگر هم راه‌اندازی کرد؟',
     gateTitle: 'معیارهای پایداری و بلوغ شبکه‌ای (افق ۱۴۱۲)',
     gates: [
-      'دستیابی به سطح بلوغ ۴ در چهار جنبه‌ی استاندارد ISO 37153',
-      'انتقال بسته‌ی تکرار به حداقل ۲ شهر همتا با سفیر محلی',
-      'عضویت رسمی در شبکه‌ی ملی آزمایشگاه‌های هوش مصنوعی (متالب)',
-      'استمرار ممیزی ۶ماهه‌ی مخاطره و بازنگری سالانه‌ی شناسنامه‌ی ابزارها'
+      'رسیدن به سطح بلوغ ۴ در چهار معیار استاندارد بین‌المللی شهر هوشمند (ISO 37153)',
+      'انتقال موفق بسته‌ی راهنمای راه‌اندازی به حداقل ۲ شهر دیگر با همکاری رابط بومی',
+      'عضویت رسمی در شبکه‌ی ملی آزمایشگاه‌های هوش مصنوعی کشور',
+      'ادامه‌ی بازبینی‌های ۶ماهه‌ی ریسک و به‌روزرسانی سالانه‌ی ابزارهای متن‌باز'
     ]
   }
 ];
 
 const FOUR_CHAPTER_STEPS = [
   {
-    step: 'گام ۱ | تحلیل تطبیقی و شکاف (۴-۲)',
+    step: 'گام ۱ | بررسی ۱۰ آزمایشگاه برتر جهان و شرایط ایران (بخش ۴-۲)',
     tone: 'teal',
-    desc: 'مقایسه‌ی ۱۰ آزمایشگاه مرجع، استخراج ۱۰ خدمت پایه و عبور از ۴ فیلتر ایران (داده، حقوقی، نهادی، ظرفیت).'
+    desc: 'استخراج ۱۰ خدمت اصلی از تجربه‌ی جهانی و عبور دادن آن‌ها از ۴ فیلتر بومی ایران: دسترسی به داده، قوانین، ساختار مدیریتی و توان فنی.'
   },
   {
-    step: 'گام ۲ | سبد ۱۹ خدمتی و فازبندی (۴-۳)',
+    step: 'گام ۲ | سبد ۱۹ خدمتی و زمان‌بندی ۳ مرحله‌ای (بخش ۴-۳)',
     tone: 'emerald',
-    desc: 'امتیازدهی با ۴ معیار (آمادگی ۰ تا ۶)، همگرایی دو مقیاس کلان و خرد و زمان‌بندی ۳ فاز تا ۱۴۱۲.'
+    desc: 'امتیازدهی آمادگی از ۰ تا ۶ با ۴ معیار روشن، اتصال برنامه‌ریزی کلان به طراحی خرد و زمان‌بندی اجرا از فاز ۱ تا سال ۱۴۱۲.'
   },
   {
-    step: 'گام ۳ | مشخصات فنی و باز (۴-۴)',
+    step: 'گام ۳ | شناسنامه‌ی فنی و ابزارهای متن‌باز (بخش ۴-۴)',
     tone: 'purple',
-    desc: 'شناسنامه‌ی ۱۵ فیلدی، ۱۶ نوع داده، پشته‌ی متن‌باز، ۴ رده‌ی سخت‌افزار و چک‌لیست انطباق ۸گانه.'
+    desc: 'تدوین شناسنامه‌ی ۱۵ بخشی برای هر خدمت، دسته‌بندی ۱۶ نوع داده، جایگزینی ابزارهای تجاری با متن‌باز و چک‌لیست ۸گانه‌ی انطباق.'
   },
   {
-    step: 'گام ۴ | حکمرانی، گردش کار و مالی (۴-۵)',
+    step: 'گام ۴ | ساختار ۷ واحدی، گردش کار و مدل مالی (بخش ۴-۵)',
     tone: 'amber',
-    desc: 'ساختار ۷ واحدی با اخلاق مستقل، گردش کار ۸ مرحله‌ای (۴ دروازه)، شیوه‌نامه‌ی م۱ و م۸ و مدل مالی سه‌لایه.'
+    desc: 'طراحی چارت ۷ واحدی با واحد اخلاق مستقل، مراحل ۸گانه‌ی اجرا (با ۴ ایستگاه کنترل) و مدل مالی ۳لایه برای بقای آزمایشگاه.'
   }
 ];
 
@@ -1324,345 +1379,345 @@ const FOUR_CHAPTER_STEPS = [
 const SERVICES_DATA = [
   {
     code: 'م۱',
-    title: 'پایش هوشمند کیفیت محیط (هوا و صوت)',
+    title: 'پایش هوشمند کیفیت محیط (هوا و صدا)',
     branch: 'برنامه‌ریزی',
-    dim: 'زیست‌محیطی (اجتماعی)',
+    dim: 'زیست‌محیطی و اجتماعی',
     readiness: 6,
     phase: 'فاز ۱',
-    phaseLabel: 'فاز ۱ (پایلوت)',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    phaseLabel: 'فاز ۱ (شروع آزمایشی)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'یادگیری ماشین',
     risk: 'پایین',
-    riskCode: 'پایین (نظارت C)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-1 (نقشه‌ی پایه)، L2-1 (سنجش محیطی)',
+    riskCode: 'پایین (نظارت دوره‌ای C)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'نقشه‌ی پایه‌ی شهر (L1-1) و حسگرهای محیطی (L2-1)',
     tools: 'LoRaWAN, FROST (SensorThings), scikit-learn, GeoPandas',
-    problem: 'نبود داده‌ی مکانی-زمانی دقیق از آلودگی هوا و صوت برای سیاست‌گذاری و پیشنهاد هدایت ترافیک.',
-    note: 'بالاترین شاخص آمادگی (۶ از ۶) و نقطه‌ی شروع پایلوت؛ حسگر صوتی صرفاً تراز صدا را ثبت می‌کند (بدون ضبط صوت)؛ ممیزی پوشش عادلانه‌ی محلات کم‌درآمد الزامی است.'
+    problem: 'نبود نقشه‌ی دقیق و به‌روز از میزان آلودگی هوا و صدا در محله‌ها برای تصمیم‌گیری درباره‌ی ترافیک و سلامت.',
+    note: 'آماده‌ترین خدمت برای شروع فاز ۱ (امتیاز ۶ از ۶). دستگاه‌های صوتی فقط شدت صدا (دسی‌بل) را اندازه می‌گیرند و هیچ صدایی ضبط نمی‌شود. باید مطمئن شد حسگرها در محله‌های کم‌برخوردار هم نصب شوند.'
   },
   {
     code: 'م۳',
     title: 'پیش‌بینی و بهینه‌سازی مصرف انرژی',
     branch: 'برنامه‌ریزی',
-    dim: 'اقتصادی (زیست‌محیطی)',
+    dim: 'اقتصادی و زیست‌محیطی',
     readiness: 5,
     phase: 'فاز ۲-ب',
     phaseLabel: 'فاز ۲-ب',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'یادگیری ماشین',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L2-1 (هواشناسی)، L2-2 (کنتور و شبکه‌ی انرژی)',
-    tools: 'scikit-learn (پیشرفته: LSTM و یادگیری فدرال)',
-    problem: 'ناهمخوانی زمان و مکان تولید انرژی با الگوی مصرف و هدررفت سرمایه‌گذاری زیرساختی.',
-    note: 'تنها خدمت اقتصادی قابل اجرا تا پایان فاز ۲؛ برای حفظ حریم خصوصی صرفاً از داده‌ی تجمیعی و ناشناس (حداقل ۱۰ خانوار در هر سلول) استفاده می‌شود.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'داده‌های هواشناسی (L2-1) و مصرف انرژی تجمیعی (L2-2)',
+    tools: 'scikit-learn (نسخه‌ی پیشرفته: شبکه‌ی LSTM و یادگیری فدرال)',
+    problem: 'هماهنگ نبودن زمان و محل تولید انرژی با میزان مصرف واقعی و هدررفت سرمایه‌گذاری‌های زیرساختی.',
+    note: 'تنها خدمت اقتصادی قابل اجرا تا پایان فاز ۲. برای حفظ کامل حریم خصوصی خانوارها، داده‌ها فقط به‌صورت تجمیعی و بی‌نام (حداقل ۱۰ خانوار در هر سلول) استفاده می‌شوند.'
   },
   {
     code: 'م۴',
-    title: 'تحلیل و پیش‌بینی تحرک و ترافیک',
+    title: 'تحلیل و پیش‌بینی حرکت و ترافیک',
     branch: 'برنامه‌ریزی',
-    dim: 'کالبدی (اقتصادی)',
+    dim: 'کالبدی و اقتصادی',
     readiness: 4,
     phase: 'فاز ۲-الف',
-    phaseLabel: 'فاز ۲-الف (نحو فضا) ← فاز ۳ (زنده)',
-    loc: 'نیازمند بومی‌سازی (زیاد)',
+    phaseLabel: 'فاز ۲-الف (نحو فضا) ← فاز ۳ (ترافیک زنده)',
+    loc: 'نیازمند تنظیم بومی (زیاد)',
     method: 'تحلیل کلاسیک',
     risk: 'پایین',
-    riskCode: 'پایین (فاز ۲) ← متوسط (فاز ۳)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-1 (شبکه‌ی معابر)، L3-1 (ترافیک)، L3-4 (جمعیت)',
-    tools: 'depthmapX, QGIS (پیشرفته: SUMO, GNN)',
-    problem: 'تصمیم‌گیری درباره‌ی اصلاح شبکه‌ی معابر و حمل‌ونقل بدون پیش‌بینی جریان حرکت پیاده و سواره.',
-    note: 'شروع هوشمندانه با تحلیل «نحو فضا» که مستقل از داده‌ی سازمان‌های دیگر است؛ در فاز ۳ شمارش ترافیک صرفاً تجمیعی و در لبه انجام می‌شود (بدون ردیابی فردی).'
+    riskCode: 'پایین در فاز ۲ ← متوسط در فاز ۳',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'شبکه‌ی معابر (L1-1)، داده‌ی ترافیک (L3-1) و جمعیت (L3-4)',
+    tools: 'depthmapX, QGIS (نسخه‌ی پیشرفته: شبیه‌ساز SUMO و شبکه‌ی GNN)',
+    problem: 'اصلاح خیابان‌ها و خطوط حمل‌ونقل بدون دانستن اینکه جریان حرکت عابران پیاده و خودروها چطور تغییر می‌کند.',
+    note: 'شروع هوشمندانه با روش «نحو فضا» انجام می‌شود که به داده‌ی سازمان‌های دیگر وابسته نیست. در فاز ۳ شمارش خودروها بدون ردیابی افراد و فقط به‌صورت آماری در محل دوربین انجام می‌شود.'
   },
   {
     code: 'م۵',
-    title: 'مدیریت پیش‌بینانه‌ی دارایی و زیرساخت',
+    title: 'مدیریت و نگهداری پیش‌بینانه‌ی ساختمان‌ها و تأسیسات',
     branch: 'برنامه‌ریزی',
-    dim: 'کالبدی (اقتصادی)',
+    dim: 'کالبدی و اقتصادی',
     readiness: 5,
     phase: 'فاز ۲-الف',
     phaseLabel: 'فاز ۲-الف',
-    loc: 'قابل انتقال مستقیم (مقیاس میزبان)',
+    loc: 'قابل اجرا بدون تغییر بزرگ (در ساختمان‌های میزبان)',
     method: 'ترکیبی',
     risk: 'پایین',
-    riskCode: 'پایین (نظارت C)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-3 (مدل BIM/IFC)، L2-4 (تجهیزات BMS)، L3-2 (گزارش کاربر)',
-    tools: 'Python (الگوریتم CUSUM)، ابزار متن‌باز IFC، فرم QR',
-    problem: 'هزینه‌ی سنگین نگهداری تأسیسات و تأخیر در تعمیرات به دلیل نبود اولویت‌بندی پیش‌بینانه.',
-    note: 'آغاز در مقیاس ساختمان‌های نهاد میزبان؛ پایگاه ابری خارجی مرجع (AWS DynamoDB) با PostgreSQL/PostGIS داخلی جایگزین شده است.'
+    riskCode: 'پایین (نظارت دوره‌ای C)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'مدل سه‌بعدی ساختمان BIM/IFC (L1-3)، حسگر تأسیسات (L2-4) و گزارش کاربران (L3-2)',
+    tools: 'Python (تشخیص تغییر روند CUSUM)، ابزار متن‌باز IFC و فرم QR',
+    problem: 'هزینه‌ی بالای تعمیرات ناگهانی و خرابی تأسیسات به‌دلیل نبود پیش‌بینی زمان استهلاک.',
+    note: 'ابتدا در ساختمان‌های نهاد میزبان اجرا می‌شود. به‌جای سرورهای ابری خارجی (مانند آمازون)، از پایگاه داده‌ی داخلی PostgreSQL/PostGIS استفاده می‌شود.'
   },
   {
     code: 'ب-۵',
-    title: 'پیش‌بینی تغییر کاربری و رشد شهری',
+    title: 'پیش‌بینی تغییر کاربری زمین و رشد شهر',
     branch: 'برنامه‌ریزی',
-    dim: 'کالبدی (اقتصادی، محیطی)',
+    dim: 'کالبدی، اقتصادی و محیطی',
     readiness: 4,
     phase: 'فاز ۲-ب',
     phaseLabel: 'فاز ۲-ب',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'ترکیبی',
     risk: 'پایین',
-    riskCode: 'پایین (نظارت C)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-1، L1-4 (کاربری و مجوز)، L1-6 (سنجش از دور)، L3-4',
-    tools: 'اتوماتای سلولی در پایتون، GDAL، QGIS',
-    problem: 'ناتوانی در پیش‌بینی گسترش فضایی شهر، هدایت بازار زمین و مهار پراکنده‌رویی پیش از وقوع.',
-    note: 'ترکیب تصاویر ماهواره‌ای باز با لایه‌ی کاربری زمین شهرداری (نیازمند توافق در فاز ۲-ب).'
+    riskCode: 'پایین (نظارت دوره‌ای C)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'نقشه‌ی پایه (L1-1)، کاربری زمین و مجوزها (L1-4)، تصاویر ماهواره‌ای (L1-6) و جمعیت (L3-4)',
+    tools: 'مدل اتوماتای سلولی در پایتون، GDAL و QGIS',
+    problem: 'ناتوانی در پیش‌بینی جهت گسترش شهر و جلوگیری از رشد بی‌رویه و پراکنده پیش از وقوع.',
+    note: 'ترکیب تصاویر ماهواره‌ای رایگان با نقشه‌ی کاربری زمین شهرداری (اجرای آن به تفاهم‌نامه‌ی داده‌ای فاز ۲-ب نیاز دارد).'
   },
   {
     code: 'ب-۶',
-    title: 'تحلیل دسترس‌پذیری و عدالت فضایی',
+    title: 'تحلیل دسترسی عادلانه به خدمات شهری',
     branch: 'برنامه‌ریزی',
     dim: 'اجتماعی',
     readiness: 4,
     phase: 'فاز ۲-ب',
     phaseLabel: 'فاز ۲-ب',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'تحلیل کلاسیک',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-1 (شبکه‌ی معابر)، L3-2 (تجربه‌ی کیفی)، L3-4 (جمعیت)',
-    tools: 'ur-scape, PySAL (خوشه‌بندی SKATER), QGIS',
-    problem: 'توزیع نابرابر خدمات شهری و دشواری دسترسی گروه‌های آسیب‌پذیر مانند سالمندان و ناتوانی در مرئی‌کردن این نابرابری.',
-    note: 'پرکننده‌ی خلأ اجتماعی شاخه‌ی برنامه‌ریزی و هم‌راستا با هدف عدالت اجتماعی سند ملی؛ ترکیب تحلیل شبکه با داده‌ی کیفی موانع کالبدی.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'شبکه‌ی معابر (L1-1)، گزارش موانع پیاده (L3-2) و جمعیت (L3-4)',
+    tools: 'ur-scape، بسته‌ی PySAL (خوشه‌بندی مکانی) و QGIS',
+    problem: 'توزیع نابرابر پارک، درمانگاه و ایستگاه حمل‌ونقل برای گروه‌های آسیب‌پذیر مثل سالمندان و کم‌توانان و دیده‌نشدن این شکاف در تصمیم‌ها.',
+    note: 'خلأ اجتماعی برنامه‌ریزی شهری را پر می‌کند و مسیرهای واقعی پیاده‌روی را با گزارش شهروندان درباره‌ی موانع فیزیکی خیابان ترکیب می‌کند.'
   },
   {
     code: 'ب-۷',
-    title: 'پیش‌بینی مخاطرات اقلیمی (سیلاب و گرما)',
+    title: 'پیش‌بینی خطر سیلاب و جزیره‌ی گرمایی',
     branch: 'برنامه‌ریزی',
     dim: 'زیست‌محیطی',
     readiness: 3,
     phase: 'فاز ۲-ب',
-    phaseLabel: 'فاز ۲-ب (نقشه‌ی خطر) ← فاز ۳ (هشدار)',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    phaseLabel: 'فاز ۲-ب (نقشه‌ی خطر) ← فاز ۳ (هشدار زودهنگام)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'ترکیبی',
     risk: 'پایین',
-    riskCode: 'پایین (فاز ۲) ← متوسط (فاز ۳)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-2 (مدل ارتفاع)، L1-6 (دمای سطح)، L2-3 (هیدرولوژی)',
-    tools: 'QGIS، همپوشانی مکانی و پایتون (پیشرفته: GNN و شبکه‌ی بیزی)',
-    problem: 'خسارت سنگین به زیرساخت‌ها در اثر سیلاب ناگهانی و تشدید جزیره‌ی حرارتی در پهنه‌های بحرانی.',
-    note: 'گام اول مبتنی بر داده‌ی تاریخی و سنجش از دور؛ پهنه‌های بحرانی شناسایی‌شده مستقیماً به خدمت م۲ می‌روند تا مداخله‌ی طراحی آزمون شود.'
+    riskCode: 'پایین در فاز ۲ ← متوسط در فاز ۳',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'مدل ارتفاع زمین (L1-2)، دمای سطح ماهواره‌ای (L1-6) و داده‌ی آب‌وهوا/هیدرولوژی (L2-3)',
+    tools: 'QGIS، همپوشانی مکانی در پایتون (نسخه‌ی پیشرفته: شبکه‌ی GNN)',
+    problem: 'خسارت‌های سنگین سیلاب‌های ناگهانی و گرمای شدید تابستان در نقطه‌های آسیب‌پذیر شهر.',
+    note: 'ابتدا با داده‌های تاریخی و ماهواره‌ای، نقاط پرخطر شناسایی می‌شوند و سپس این نقاط به خدمت م۲ فرستاده می‌شوند تا راه‌حل طراحی محله آزمایش شود.'
   },
   {
     code: 'ب-۸',
-    title: 'ارزش‌گذاری خودکار املاک',
+    title: 'برآورد خودکار ارزش املاک',
     branch: 'برنامه‌ریزی',
     dim: 'اقتصادی',
     readiness: 3,
     phase: 'فاز ۳',
-    phaseLabel: 'فاز ۳ (دروازه‌بسته)',
-    loc: 'فاقد زمینه‌ی فعلی',
+    phaseLabel: 'فاز ۳ (مشروط به آماده شدن قانون و داده)',
+    loc: 'در شرایط فعلی داده‌ی باز وجود ندارد',
     method: 'یادگیری ماشین',
     risk: 'بالا',
-    riskCode: 'بالا (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی برنامه‌ریزی شهری',
-    data: 'L1-5 (کاداستر و معاملات ملکی)، L3-3 (نمای خیابان)، L3-4',
-    tools: 'scikit-learn (رگرسیون هدونیک + استخراج ویژگی بصری)',
-    problem: 'هزینه‌بر و ناکارآمد بودن ممیزی سنتی املاک و نبود کیفیت بصری محیط در مدل‌های قیمت‌گذاری.',
-    note: 'به دلیل نبود زیست‌بوم داده‌ی باز مبادلات ملکی (L1-5) در کشور، بدون حذف از سبد، به فاز ۳ موکول و مشروط به تأیید حقوقی شده است.'
+    riskCode: 'بالا (نیاز به تأیید اجباری اخلاق G)',
+    owner: 'واحد برنامه‌ریزی شهری',
+    data: 'نقشه‌ی ثبتی و معاملات ملکی (L1-5)، تصاویر خیابان (L3-3) و جمعیت (L3-4)',
+    tools: 'scikit-learn (مدل قیمت‌گذاری هدونیک + تحلیل تصویر خیابان)',
+    problem: 'کند و پرهزینه بودن ارزش‌گذاری سنتی املاک و نادیده گرفتن کیفیت بصری محله در برآورد قیمت.',
+    note: 'چون داده‌ی باز و رسمی معاملات ملکی (L1-5) در دسترس نیست، بدون حذف شدن از برنامه، به فاز ۳ و پس از تأیید حقوقی موکول شده است.'
   },
   {
     code: 'م۲',
-    title: 'شبیه‌سازی اقلیم خرد (باد و آلاینده)',
+    title: 'شبیه‌سازی جریان باد، آلاینده و آسایش حرارتی محله',
     branch: 'طراحی',
-    dim: 'زیست‌محیطی (کالبدی)',
+    dim: 'زیست‌محیطی و کالبدی',
     readiness: 4,
     phase: 'فاز ۲-ب',
     phaseLabel: 'فاز ۲-ب',
-    loc: 'قابل انتقال مستقیم',
+    loc: 'قابل اجرا بدون تغییر بزرگ',
     method: 'تحلیل کلاسیک',
     risk: 'پایین',
-    riskCode: 'پایین (نظارت C)',
-    owner: 'بازوی طراحی شهری',
-    data: 'L1-1، L1-2 (مدل سه‌بعدی)، L1-3، L2-1 (هواشناسی)',
-    tools: 'OpenFOAM (CFD)، OpenCOVER (پیشرفته: مدل جایگزین یادگیرنده)',
-    problem: 'ارزیابی میکروکلیمای باد، ذرات و آسایش حرارتی در طرح‌های توسعه‌ی خرد که با ابزار ایستای دوبعدی ممکن نیست.',
-    note: 'به دلیل نیاز به پردازش سنگین، به جای خرید ابررایانه در آزمایشگاه، روی زیرساخت پردازش اشتراکی ملی یا شریک دانشگاهی (P2) اجرا می‌شود.'
+    riskCode: 'پایین (نظارت دوره‌ای C)',
+    owner: 'واحد طراحی شهری',
+    data: 'نقشه‌ی پایه (L1-1)، مدل سه‌بعدی ساختمان (L1-2/L1-3) و داده‌ی باد و هوا (L2-1)',
+    tools: 'OpenFOAM (شبیه‌سازی جریان سیالات) و OpenCOVER',
+    problem: 'نیاز به پیش‌بینی جریان باد، تجمع دود و گرمای بین ساختمان‌ها پیش از ساخت، که با نقشه‌های دوبعدی ممکن نیست.',
+    note: 'چون محاسبات بسیار سنگین است، به‌جای خرید ابررایانه، از ظرفیت سرورهای اشتراکی ملی و دانشگاهی (P2) استفاده می‌شود.'
   },
   {
     code: 'م۸',
-    title: 'طراحی زاینده‌ی چیدمان محله',
+    title: 'طراحی هوشمند گزینه‌های چیدمان محله (طراحی زاینده)',
     branch: 'طراحی',
-    dim: 'کالبدی (اجتماعی و محیطی فرعی)',
+    dim: 'کالبدی (با اثر اجتماعی و محیطی)',
     readiness: 3,
     phase: 'فاز ۲-ب',
-    phaseLabel: 'فاز ۲-ب (ANN) ← فاز ۳ (یادگیری تقویتی)',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    phaseLabel: 'فاز ۲-ب (شبکه‌ی عصبی) ← فاز ۳ (یادگیری تقویتی)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'یادگیری ماشین',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی طراحی شهری',
-    data: 'L1-1، L1-4 (کاربری)، L3-1 (شدت ترافیک)، L3-4',
-    tools: 'PyTorch, GeoPandas, OpenStreetMap (پیشرفته: GNN/PPO, cGAN)',
-    problem: 'محدودیت شناختی طراح انسانی در سنجش هم‌زمان ده‌ها متغیر کاربری، دسترسی، فرم شهری و پوشش سبز.',
-    note: 'خروجی صرفاً «گزینه‌ی مرجع» است نه تصمیم نهایی؛ مدل حتماً روی بافت شهری ایران آموزش می‌بیند و از نظر بازتولید نابرابری بافت موجود ممیزی می‌شود.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد طراحی شهری',
+    data: 'نقشه‌ی معابر (L1-1)، کاربری زمین (L1-4)، ترافیک (L3-1) و جمعیت (L3-4)',
+    tools: 'PyTorch, GeoPandas, OpenStreetMap (پیشرفته: GNN و cGAN)',
+    problem: 'دشواری در نظر گرفتن هم‌زمان ده‌ها عامل (دسترسی، فضای سبز، کاربری، تراکم) برای طراح انسانی هنگام چیدمان محله.',
+    note: 'خروجی هوش مصنوعی فقط «پیشنهاد اولیه برای بررسی طراح و شهردار» است و تصمیم نهایی نیست. مدل حتماً روی بافت شهرهای ایران آموزش می‌بیند تا نابرابری‌های فعلی را تکرار نکند.'
   },
   {
     code: 'ط-۳',
-    title: 'ادراک فضا با بینایی ماشین (ایمنی درک‌شده)',
+    title: 'سنجش احساس امنیت و زیبایی خیابان با بینایی ماشین',
     branch: 'طراحی',
-    dim: 'اجتماعی (کالبدی)',
+    dim: 'اجتماعی و کالبدی',
     readiness: 5,
     phase: 'فاز ۲-الف',
     phaseLabel: 'فاز ۲-الف',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'یادگیری ماشین',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی طراحی شهری',
-    data: 'L3-2 (مقایسه‌ی زوجی داوران)، L3-3 (تصاویر سطح خیابان)',
-    tools: 'TrueSkill و v-SVR در پایتون (پیشرفته: CNN با PyTorch)',
-    problem: 'نبود امکان سنجش کمی و ریزمقیاس ایمنی درک‌شده توسط شهروندان در کل شبکه‌ی خیابان‌ها با پیمایش دستی.',
-    note: 'داوران حتماً محلی‌اند (از راه م۱۰)؛ چهره و پلاک در ورودی محرمانه‌سازی می‌شود؛ خروجی باید به عنوان «ابزار تشخیص مسئله» تفسیر شود نه «رتبه‌بندی محلات».'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد طراحی شهری',
+    data: 'امتیازدهی داوران محلی (L3-2) و تصاویر سطح خیابان (L3-3)',
+    tools: 'الگوریتم رتبه‌بندی TrueSkill و SVR در پایتون (پیشرفته: شبکه‌ی CNN با PyTorch)',
+    problem: 'امکان‌نداشتن بررسی میدانی و دستیِ همه‌ی خیابان‌های شهر برای سنجش احساس امنیت یا سرزندگی از دید شهروندان.',
+    note: 'داوران حتماً از ساکنان بومی انتخاب می‌شوند (از مسیر م۱۰) و چهره‌ها و پلاک‌ها در لحظه‌ی ورود تصویر محو می‌شوند. خروجی برای حل مشکل محله است، نه برچسب زدن یا رتبه‌بندی منفی محلات.'
   },
   {
     code: 'GVI',
-    title: 'سنجش سبزینگی پیاده (نمایه منظر سبز)',
+    title: 'سنجش سبزینگی خیابان از نگاه عابر پیاده',
     branch: 'طراحی',
     dim: 'زیست‌محیطی',
     readiness: 5,
     phase: 'فاز ۱',
-    phaseLabel: 'فاز ۱ (پایلوت)',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    phaseLabel: 'فاز ۱ (شروع آزمایشی)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'ترکیبی',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی طراحی شهری',
-    data: 'L1-1 (شبکه‌ی معابر)، L3-3 (تصاویر پانورامای خیابان)',
-    tools: 'OpenCV (تقطیع رنگی HSV)، GeoPandas (پیشرفته: تقطیع معنایی)',
-    problem: 'سنجش ماهواره‌ای فقط تاج درختان را از بالا می‌بیند، نه سبزینگی واقعی تجربه‌شده از دید عابر پیاده.',
-    note: 'کم‌ریسک‌ترین نماینده‌ی شاخه‌ی طراحی در فاز ۱؛ خط لوله‌ی واحد تصویربرداری و محرمانه‌سازی در منبع را برای خدمات فاز ۲ آماده می‌کند.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد طراحی شهری',
+    data: 'شبکه‌ی خیابان‌ها (L1-1) و تصاویر پانورامای پیاده‌رو (L3-3)',
+    tools: 'OpenCV (تشخیص رنگ سبز گیاهان) و GeoPandas',
+    problem: 'عکس‌های ماهواره‌ای فقط سقف درختان را از بالا می‌بینند، نه میزان فضای سبز واقعی که عابر پیاده در خیابان تجربه می‌کند.',
+    note: 'کم‌ریسک‌ترین خدمت طراحی برای شروع در فاز ۱ است. زیرساخت عکسبرداری و محوسازی چهره و پلاک را برای خدمات فاز ۲ هم آماده می‌کند.'
   },
   {
     code: 'ط-۵',
-    title: 'سنجش کیفیت کالبدی پیاده‌مداری',
+    title: 'ارزیابی کیفیت کالبدی پیاده‌روها',
     branch: 'طراحی',
     dim: 'کالبدی',
     readiness: 5,
     phase: 'فاز ۲-الف',
     phaseLabel: 'فاز ۲-الف',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'یادگیری ماشین',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'بازوی طراحی شهری',
-    data: 'L3-3 (تصاویر سطح خیابان از خط لوله‌ی GVI)',
-    tools: 'OpenCV, scikit-learn (ماشین بردار پشتیبان SVM؛ پیشرفته: CNN)',
-    problem: 'شاخص‌های رایج مثل Walk Score فقط فاصله به مقصد را می‌سنجند و کیفیت مسیر پیاده (روشنایی، جدول، مانع) را نمی‌بینند.',
-    note: 'بدون پرداخت هزینه‌ی مجدد داده، از همان خط لوله‌ی واحد تصاویر سطح خیابان GVI تغذیه می‌شود.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد طراحی شهری',
+    data: 'تصاویر سطح خیابان از خط تصویربرداری خدمت GVI (L3-3)',
+    tools: 'OpenCV و scikit-learn (ماشین بردار پشتیبان SVM؛ پیشرفته: CNN)',
+    problem: 'شاخص‌های معمولی فقط فاصله تا مقصد را می‌سنجند و نمی‌بینند آیا پیاده‌رو روشنایی، عرض مناسب و کف‌سازی سالم دارد یا نه.',
+    note: 'بدون نیاز به عکسبرداری مجدد و هزینه‌ی اضافه، از همان تصاویر پاک‌سازی‌شده‌ی خدمت GVI استفاده می‌کند.'
   },
   {
     code: 'م۶',
-    title: 'پلتفرم داده‌ی یکپارچه و محیط آزمون',
+    title: 'پلتفرم یکپارچه‌ی داده و محیط آزمایش امن (Sandbox)',
     branch: 'مشترک',
-    dim: 'زیرساختی (همه‌ی ابعاد)',
+    dim: 'زیرساختی (پشتیبان همه‌ی بخش‌ها)',
     readiness: 3,
     phase: 'فاز ۱',
-    phaseLabel: 'فاز ۱ (حداقلی) ← فاز ۲ (گسترش)',
-    loc: 'نیازمند بومی‌سازی (زیاد)',
+    phaseLabel: 'فاز ۱ (نسخه‌ی پایه) ← فاز ۲ (گسترش کامل)',
+    loc: 'نیازمند تنظیم بومی (زیاد)',
     method: 'پلتفرمی',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
     owner: 'واحد داده',
-    data: 'پذیرنده‌ی همه‌ی ۱۶ نوع داده در سه لایه',
-    tools: 'PostgreSQL/PostGIS, FROST, IAM, ذخیره‌ساز شیء (فاز ۳: IDS، گراف دانش)',
-    problem: 'سیلوهای داده‌ی پراکنده، نبود زبان مشترک بین سازمان‌ها و نبود محیط امن برای آزمون مداخله پیش از تعمیم.',
-    note: 'با وجود شاخص ۳، به دلیل «استثنای وابستگی» در فاز ۱ با هسته‌ی حداقلی راه‌اندازی می‌شود؛ منطبق با کارکرد «محیط آزمون تنظیم‌گری (Sandbox)» در سند ملی.'
+    data: 'میزبان هر ۱۶ نوع داده در سه سطح دسترسی (باز، اشتراکی، حساس)',
+    tools: 'PostgreSQL/PostGIS, FROST، سامانه‌ی مدیریت دسترسی (IAM) و ذخیره‌ساز فایل',
+    problem: 'پراکندگی داده‌ها در سازمان‌های مختلف و نبود یک زبان مشترک و محیط امن برای آزمایش طرح‌ها پیش از اجرا.',
+    note: 'با وجود امتیاز آمادگی ۳، چون بقیه‌ی خدمات به آن وابسته‌اند در فاز ۱ با نسخه‌ی سبک راه‌اندازی می‌شود و نقش محیط امن آزمون مقررات را دارد.'
   },
   {
     code: 'م۷-الف',
-    title: 'همزاد دیجیتال مقیاس محدود (و سناریوسازی)',
+    title: 'مدل سه‌بعدی محدود شهر (همزاد دیجیتال ایستا و سناریوسازی)',
     branch: 'مشترک',
-    dim: 'کالبدی (اجتماعی)',
+    dim: 'کالبدی و اجتماعی',
     readiness: 4,
     phase: 'فاز ۱',
-    phaseLabel: 'فاز ۱ (ایستا) ← فاز ۲ (نیمه‌بلادرنگ)',
-    loc: 'نیازمند بومی‌سازی (متوسط)',
+    phaseLabel: 'فاز ۱ (ایستا) ← فاز ۲ (نیمه‌زنده)',
+    loc: 'نیازمند تنظیم بومی (متوسط)',
     method: 'تحلیل کلاسیک',
     risk: 'پایین',
-    riskCode: 'پایین (نظارت C)',
-    owner: 'واحد همزاد و بصری‌سازی',
-    data: 'L1-1، L1-2، L1-3 + خروجی سایر خدمات',
-    tools: '3DCityDB, CesiumJS, QGIS (فاز ۲-ب: OpenCOVER؛ فاز ۳: CityScope)',
-    problem: 'ناتوانی در سنجش پیامد مداخله پیش از صرف بودجه و نامفهوم‌بودن جداول فنی برای مدیران و شهروندان.',
-    note: 'حلقه‌ی اصلی اتصال کلان به خرد و بستر اجرای سناریوهای «چه می‌شود اگر»؛ در فاز ۱ کاملاً وب‌محور و بدون نیاز به سخت‌افزار VR.'
+    riskCode: 'پایین (نظارت دوره‌ای C)',
+    owner: 'واحد همزاد دیجیتال و بصری‌سازی',
+    data: 'نقشه‌ی پایه (L1-1)، مدل سه‌بعدی (L1-2/L1-3) و خروجی خدمات دیگر',
+    tools: '3DCityDB, CesiumJS, QGIS (در فاز ۲-ب: OpenCOVER؛ در فاز ۳: CityScope)',
+    problem: 'دشواری درک جدول‌ها و اعداد خشک فنی برای مدیران و شهروندان و ناتوانی در دیدن نتیجه‌ی طرح پیش از ساخت.',
+    note: 'پل ارتباطی کلان به خرد است و سناریوهای «اگر این تغییر را بدهیم چه می‌شود؟» را در وب بدون نیاز به عینک VR نمایش می‌دهد.'
   },
   {
     code: 'م۷-ب',
-    title: 'همزاد بلادرنگ شهری (اتصال دوطرفه)',
+    title: 'مدل سه‌بعدی زنده و دوطرفه‌ی شهر (همزاد بلادرنگ)',
     branch: 'مشترک',
     dim: 'کالبدی',
     readiness: 3,
     phase: 'فاز ۳',
-    phaseLabel: 'فاز ۳ (دروازه‌بسته)',
-    loc: 'فاقد زمینه‌ی فعلی',
+    phaseLabel: 'فاز ۳ (مشروط به آمادگی زیرساخت ملی)',
+    loc: 'در شرایط فعلی داده‌ی زنده بین‌سازمانی وجود ندارد',
     method: 'تحلیل کلاسیک',
     risk: 'بالا',
-    riskCode: 'بالا (دروازه‌ی اخلاقی G)',
-    owner: 'واحد همزاد و بصری‌سازی',
-    data: 'جریان بلادرنگ چندسازمانی (L1-7، L2-1..4، L3-1)',
-    tools: 'AgentTorch، گراف دانش، کانکتورهای IDS، یادگیری فدرال',
-    problem: 'نبود آگاهی لحظه‌ای از وضعیت کلان‌شهر و اثر آبشاری خرابی یک زیرساخت بر سایر شبکه‌ها.',
-    note: 'وابسته به استقرار نهاد فرانهادی تبادل داده در کشور؛ حتی در فاز ۳ کارکرد اعمال خودکار فیزیکی (اجرا) عمداً غیرفعال نگه داشته می‌شود.'
+    riskCode: 'بالا (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد همزاد دیجیتال و بصری‌سازی',
+    data: 'جریان داده‌ی لحظه‌ای بین‌سازمانی (ترافیک، آب، برق، محیط زیست)',
+    tools: 'AgentTorch، گراف دانش، درگاه‌های امن IDS و یادگیری فدرال',
+    problem: 'نبود تصویر لحظه‌ای از وضعیت کل شهر و ناتوانی در پیش‌بینی اثر زنجیره‌ای اختلال یک شبکه روی شبکه‌های دیگر.',
+    note: 'وابسته به ایجاد مرکز تبادل داده‌ی بین‌سازمانی در کشور است. حتی در فاز ۳ هم، قابلیت اعمال دستور خودکار روی شهر عمداً غیرفعال است تا کنترل در دست انسان بماند.'
   },
   {
     code: 'م۹',
-    title: 'تحلیل داده‌ی مشارکتی شهروندان',
+    title: 'تحلیل نظرات و داده‌های مشارکتی شهروندان',
     branch: 'مشترک',
-    dim: 'اجتماعی (کالبدی)',
+    dim: 'اجتماعی و کالبدی',
     readiness: 5,
     phase: 'فاز ۱',
-    phaseLabel: 'فاز ۱ (پایلوت)',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    phaseLabel: 'فاز ۱ (شروع آزمایشی)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'تحلیل کلاسیک',
     risk: 'بالا',
-    riskCode: 'بالا (تأیید الزامی اخلاق G)',
+    riskCode: 'بالا (تأیید الزامی واحد اخلاق پیش از اجرا G)',
     owner: 'واحد مشارکت و آزمایشگاه زنده',
-    data: 'L1-1، L3-2 (داده‌ی مکانی داوطلبانه VGI و تجربه‌ی کیفی)',
-    tools: 'اپ/فرم مشارکتی بومی، QGIS، آمار مکانی (پیشرفته: پردازش متن فارسی)',
-    problem: 'غیبت داده‌ی کیفی و تجربه‌ی زیسته‌ی شهروندان در تحلیل‌های عددی و نادیده‌ماندن گروه‌های کم‌صدا.',
-    note: 'واحد اخلاق باید پیش از فعال‌سازی آن در فاز ۱ تشکیل شود؛ رضایت‌گیری آگاهانه الزامی است و پایش رفتار فردی به‌طور کامل حذف شده است.'
+    data: 'نقشه‌ی پایه (L1-1) و گزارش‌های داوطلبانه‌ی شهروندان روی نقشه (L3-2)',
+    tools: 'اپلیکیشن و فرم مشارکتی بومی، QGIS و تحلیل آماری مکانی',
+    problem: 'نادیده گرفته شدن تجربه‌ی واقعی زندگی مردم در تصمیم‌گیری‌های عددی و کم‌صدا ماندن محله‌های کمتر برخوردار.',
+    note: 'واحد اخلاق حتماً باید پیش از شروع این خدمت تشکیل شود. گرفتن رضایت آگاهانه الزامی است و هرگونه ردیابی رفتار فردی کاملاً حذف شده است.'
   },
   {
     code: 'م۱۰',
-    title: 'بستر مشارکت شهروندی و روایت‌گری داده',
+    title: 'سامانه‌ی مشارکت شهروندی و نمایش شفاف نتایج',
     branch: 'مشترک',
     dim: 'اجتماعی',
     readiness: 5,
     phase: 'فاز ۲-الف',
     phaseLabel: 'فاز ۲-الف',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'پلتفرمی',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
     owner: 'واحد مشارکت و آزمایشگاه زنده',
-    data: 'L1-1، L3-2 (ایده‌ها، لایه‌های مکانی و متن توصیفی)',
-    tools: 'وب‌اپ بومی مشارکت و روایت‌گری (جایگزین ابزارهای ابری خارجی)',
-    problem: 'فاصله‌ی ارتباطی میان شهروند و مدیریت شهری و بروز «خستگی مدنی» هنگام بی‌بازخورد ماندن مشارکت.',
-    note: 'پس از تولید نخستین خروجی‌های فاز ۱ (م۱ و GVI) فعال می‌شود تا کانال دوسویه‌ی بازگرداندن نتایج ملموس به محله برقرار گردد.'
+    data: 'نقشه‌ی پایه (L1-1)، ایده‌های شهروندان و نظرات متنی و مکانی (L3-2)',
+    tools: 'وب‌اپلیکیشن بومی مشارکت و روایت‌گری (جایگزین سرویس‌های ابری خارجی)',
+    problem: 'فاصله میان شهروند و مدیریت شهری و دلسرد شدن مردم وقتی نتیجه‌ی نظرهایشان را در شهر نمی‌بینند.',
+    note: 'پس از آماده شدن اولین نتایج فاز ۱ (م۱ و GVI) فعال می‌شود تا به شهروندان نشان دهد نظرشان دقیقاً چه تغییری ایجاد کرده است.'
   },
   {
     code: 'د-۱',
-    title: 'داشبورد تصمیم‌یار یکپارچه',
+    title: 'داشبورد یکپارچه‌ی کمک به تصمیم‌گیری مدیران',
     branch: 'مشترک',
-    dim: 'همه‌ی ابعاد',
+    dim: 'پوشش‌دهنده‌ی همه‌ی ابعاد',
     readiness: 5,
     phase: 'فاز ۲-الف',
     phaseLabel: 'فاز ۲-الف',
-    loc: 'نیازمند بومی‌سازی (کم)',
+    loc: 'نیازمند تنظیم بومی (کم)',
     method: 'پلتفرمی',
     risk: 'متوسط',
-    riskCode: 'متوسط (دروازه‌ی اخلاقی G)',
-    owner: 'واحد همزاد و بصری‌سازی',
-    data: 'L1-1 + خروجی و شاخص‌های عملکرد سایر خدمات',
-    tools: 'داشبورد وب متن‌باز بومی (پشتیبانی کامل فارسی، تقویم جلالی و نمایش عدم‌قطعیت)',
-    problem: 'پراکندگی خروجی خدمات و دشواری تصمیم‌گیری مدیر شهری از روی داده‌های خام و نامتجانس.',
-    note: 'مقایسه‌ی کنارهمِ پیامد سناریوها همراه با بازه‌ی خطا و توضیح‌پذیری مدل؛ پیشگیری از تفسیر رتبه‌بندی‌گونه‌ی ناعادلانه از محلات.'
+    riskCode: 'متوسط (نیاز به تأیید اخلاقی G)',
+    owner: 'واحد همزاد دیجیتال و بصری‌سازی',
+    data: 'نقشه‌ی پایه (L1-1) + خروجی و شاخص‌های عملکرد سایر خدمات',
+    tools: 'داشبورد وب متن‌باز بومی (با پشتیبانی کامل فارسی، تقویم شمسی و نمایش خطا)',
+    problem: 'پراکنده بودن نتایج مدل‌های مختلف و سختی تصمیم‌گیری شهردار از روی فایل‌ها و جدول‌های پیچیده‌ی فنی.',
+    note: 'گزینه‌های مختلف را کنار هم با میزان خطا و دلیل منطقی مدل مقایسه می‌کند و از رتبه‌بندی ناعادلانه‌ی محله‌ها جلوگیری می‌کند.'
   }
 ];
 
@@ -1670,156 +1725,156 @@ const SERVICES_DATA = [
 const WORKFLOW_STEPS = [
   {
     num: '۱',
-    title: 'دریافت مسئله و تریاژ ۴گانه',
-    lead: 'واحد مالک خدمت (ثبت و هماهنگی: هسته‌ی اجرایی)',
-    input: 'درخواست شهرداری، یافته‌ی پایش داخلی (مثلاً م۱) یا بازخورد شهروند (م۱۰)',
-    output: 'شناسه‌ی پرونده، برگه‌ی مسئله (مسئله، تصمیم، تصمیم‌گیر، مهلت) و مسیر تریاژ',
-    gate: 'بدون دروازه‌ی رسمی؛ غربال اخلاقی اولیه (رد فوری موارد ممنوع مانند رخ‌نگاری یا اجرای فیزیکی)',
-    municipalityRole: 'طرح مسئله‌ی واقعی و مشخص‌کردن تصمیم رسمی که خروجی باید از آن پشتیبانی کند.',
-    extra: 'مسیرهای تریاژ: الف) اجرای خدمت موجود | ب) زنجیره‌ی چندخدمتی | ج) نامزد جدید (تصمیم کمیته) | د) خارج از دامنه و رد مکتوب.',
+    title: 'ثبت مسئله و دسته‌بندی ۴گانه',
+    lead: 'واحد مسئول خدمت (ثبت و هماهنگی: تیم اجرایی)',
+    input: 'درخواست شهرداری، هشدار پایش محیطی (مثلاً م۱) یا گزارش شهروندان (م۱۰)',
+    output: 'ثبت شناسه‌ی پرونده، مشخص شدن مسئله، تصمیم‌گیرنده، مهلت و نوع مسیر اجرا',
+    gate: 'بدون ایستگاه رسمی؛ بررسی سریع اخلاقی برای رد فوری موارد ممنوع (مثل ردیابی افراد یا اجرای فیزیکی)',
+    municipalityRole: 'بیان روشن مسئله‌ی شهری و مشخص کردن اینکه خروجی قرار است کدام تصمیم رسمی را پشتیبانی کند.',
+    extra: 'چهار مسیر ممکن: ۱) اجرای خدمت آماده | ۲) ترکیب چند خدمت | ۳) پیشنهاد خدمت جدید (تصمیم کمیته) | ۴) خارج از حدود و پاسخ مکتوب.',
     hasGateAfter: false
   },
   {
     num: '۲',
-    title: 'تعریف دامنه و سطح ریسک',
-    lead: 'واحد مالک خدمت (با مشاوره‌ی اخلاق، حقوقی و شهرداری)',
-    input: 'برگه‌ی مسئله و شناسنامه‌ی ۱۵ فیلدی خدمت',
-    output: 'قرارداد دامنه (پهنه، خدمت، نسخه‌ی الگوریتم، کد داده‌های L، سطح ریسک، شاخص‌ها)',
-    gate: 'دروازه‌ی ۱ (پذیرش دامنه): بررسی نبود مانع بنیادی (✕)، تأمین داده، و «تأیید اخلاقی نخست» پیش از گردآوری داده‌ی ریسک بالا (مثل م۹).',
-    municipalityRole: 'تأیید پهنه‌ی هدف و توافق داده‌ی اشتراکی لازم.',
-    extra: 'تأیید اخلاقی پیش از گردآوری داده مانع هدررفت هزینه و نقض حریم در مرحله‌ی بعد می‌شود.',
+    title: 'تعیین محدوده، داده‌ها و سطح ریسک',
+    lead: 'واحد مسئول خدمت (با مشورت اخلاق، حقوقی و شهرداری)',
+    input: 'برگه‌ی مسئله و شناسنامه‌ی ۱۵ بخشی خدمت',
+    output: 'قرارداد محدوده‌ی کار (محله‌ی هدف، خدمت، کد داده‌ها، سطح ریسک و شاخص‌های سنجش)',
+    gate: 'ایستگاه ۱ (تأیید محدوده): نبود مانع قانونی، در دسترس بودن داده و «تأیید اخلاقی اول» پیش از جمع‌آوری داده‌های حساس (مثل م۹).',
+    municipalityRole: 'تأیید محدوده‌ی جغرافیایی هدف و فراهم کردن مجوز داده‌های اشتراکی.',
+    extra: 'تأیید اخلاقی پیش از جمع‌آوری داده جلوی هزینه‌ی اضافی و نقض حریم خصوصی در مراحل بعدی را می‌گیرد.',
     hasGateAfter: true,
-    gateLabel: 'دروازه‌ی ۱: پذیرش دامنه + تأیید اخلاقی ۱'
+    gateLabel: 'ایستگاه ۱: تأیید محدوده + مجوز اخلاقی اول'
   },
   {
     num: '۳',
-    title: 'گردآوری و پاک‌سازی داده',
-    lead: 'واحد داده (با مشارکت واحد مشارکت برای داده‌ی کیفی)',
-    input: 'قرارداد دامنه',
-    output: 'مجموعه‌داده‌ی طبقه‌بندی‌شده (باز/اشتراکی/حساس)، گزارش کیفیت و پوشش فضایی',
-    gate: 'دروازه‌ی ۲ (کیفیت داده): ثبت طبقه و مجوز، فراداده‌ی کامل، محرمانه‌سازی در منبع (چهره و پلاک) و ممیزی پوشش فضایی (تأیید داده‌بان + اخلاق برای داده‌ی حساس).',
-    municipalityRole: 'تحویل داده‌ی اشتراکی طبق تفاهم‌نامه و تسهیل مجوز نصب حسگر یا تصویربرداری.',
-    extra: 'محرمانه‌سازی در دستگاه ثبت یا بلافاصله در ورودی انجام می‌شود تا تصویر خام وارد ناحیه‌ی عمومی نشود.',
+    title: 'جمع‌آوری و پاک‌سازی داده‌ها',
+    lead: 'واحد داده (با همکاری واحد مشارکت برای نظرات مردمی)',
+    input: 'قرارداد محدوده‌ی کار',
+    output: 'مجموعه‌داده‌ی دسته‌بندی‌شده (باز، اشتراکی یا حساس)، گزارش کیفیت و بررسی پوشش عادلانه در محله‌ها',
+    gate: 'ایستگاه ۲ (کیفیت داده): ثبت مجوز استفاده، مشخصات کامل داده، محوسازی فوری چهره و پلاک و کنترل پوشش مکانی عادلانه.',
+    municipalityRole: 'تحویل داده‌های اشتراکی طبق تفاهم‌نامه و صدور مجوز نصب حسگر یا عکسبرداری در خیابان.',
+    extra: 'چهره‌ها و پلاک‌ها در همان لحظه‌ی ثبت یا ورود محو می‌شوند تا هیچ تصویر خامی وارد بخش عمومی نشود.',
     hasGateAfter: true,
-    gateLabel: 'دروازه‌ی ۲: کیفیت و پوشش داده'
+    gateLabel: 'ایستگاه ۲: کیفیت و پوشش داده‌ها'
   },
   {
     num: '۴',
-    title: 'مدل‌سازی و اعتبارسنجی فنی',
-    lead: 'هسته‌ی تحلیل و هوش مصنوعی (تفسیر: واحد مالک)',
-    input: 'داده‌ی پاک و پایگاه مدل',
-    output: 'مدل نسخه‌دار، گزارش اعتبارسنجی مکانی، بازه‌ی عدم‌قطعیت و گزارش ممیزی سوگیری',
-    gate: 'دروازه‌ی ۳ (پذیرش مدل): برتری معنادار نسبت به مدل پایه، اعتبارسنجی مکانی (حذف پهنه‌ی کامل در آزمون، آستانه‌ی اولیه‌ی ۸۰٪)، ثبت عدم‌قطعیت و توضیح‌پذیری.',
-    municipalityRole: 'در این مرحله فنی دخالت اجرایی ندارد تا استقلال علمی ارزیابی حفظ شود.',
-    extra: 'اگر مدل پیچیده‌ی یادگیری ماشین نسبت به مدل ساده‌ی کلاسیک ارزش افزوده نشان ندهد، مدل ساده حفظ می‌شود.',
+    title: 'ساخت مدل و بررسی دقت فنی',
+    lead: 'هسته‌ی تحلیل و هوش مصنوعی (تفسیر نتیجه: واحد مسئول خدمت)',
+    input: 'داده‌ی پاک‌سازی‌شده و پایگاه مدل‌های قبلی',
+    output: 'مدل نسخه‌دار، گزارش دقت در محله‌های آزمون‌نشده، بازه‌ی خطا و بررسی سوگیری',
+    gate: 'ایستگاه ۳ (پذیرش فنی): برتری واقعی نسبت به روش ساده، آزمون مکانی (حداقل دقت ۸۰٪ در محدوده‌ی جدید)، ثبت عدم‌قطعیت و شفافیت دلیل خروجی.',
+    municipalityRole: 'در این مرحله برای حفظ بی‌طرفی علمی، شهرداری مداخله‌ی اجرایی ندارد.',
+    extra: 'اگر مدل پیچیده‌ی هوش مصنوعی نسبت به یک روش کلاسیک ساده برتری واقعی نداشته باشد، همان روش ساده انتخاب می‌شود.',
     hasGateAfter: true,
-    gateLabel: 'دروازه‌ی ۳: پذیرش فنی مدل'
+    gateLabel: 'ایستگاه ۳: تأیید فنی و دقت مدل'
   },
   {
     num: '۵',
-    title: 'سناریوسازی و مرور مقیاس‌گذر',
-    lead: 'واحد همزاد و بصری‌سازی (با دو بازوی برنامه‌ریزی و طراحی)',
-    input: 'مدل پذیرفته‌شده، مدل سه‌بعدی پهنه و خروجی سایر خدمات',
-    output: 'مجموعه‌ی سناریوهای «چه می‌شود اگر» همراه با شاخص‌های پیامد هر گزینه',
-    gate: 'بدون دروازه‌ی رسمی؛ اما در پرونده‌های دو‌مقیاسی، برگزاری نشست مشترک «مرور مقیاس‌گذر» الزامی است.',
-    municipalityRole: 'ارائه‌ی گزینه‌های واقعی سیاست‌گذاری یا پروژه‌های مدنظر برای آزمون مجازی پیش از هزینه.',
-    extra: 'قلب همگرایی سازمانی: دو بازوی برنامه‌ریزی و طراحی کنار هم اثر طرح خرد را بر شاخص کلان می‌سنجند.',
+    title: 'ساخت سناریوها و جلسه‌ی اتصال کلان به خرد',
+    lead: 'واحد همزاد دیجیتال (همراه با واحدهای برنامه‌ریزی و طراحی)',
+    input: 'مدل تأییدشده، نقشه‌ی سه‌بعدی محدوده و نتایج سایر خدمات',
+    output: 'مجموعه‌ای از سناریوهای «اگر این تغییر را بدهیم چه می‌شود؟» همراه با اعداد پیامد هر گزینه',
+    gate: 'بدون ایستگاه رسمی؛ اما در پروژه‌های دومقیاسی، برگزاری جلسه‌ی مشترک «مرور اتصال کلان به خرد» اجباری است.',
+    municipalityRole: 'پیشنهاد دادن پروژه‌ها و سیاست‌های واقعی مدنظر مدیران برای آزمایش مجازی پیش از صرف بودجه.',
+    extra: 'قلب همکاری آزمایشگاه: تیم برنامه‌ریزی کلان و تیم طراحی محله کنار هم اثر هر طرح کوچک را روی کل منطقه می‌سنجند.',
     hasGateAfter: false
   },
   {
     num: '۶',
-    title: 'اعتبارسنجی با ذی‌نفعان',
-    lead: 'واحد مالک خدمت (همراه با واحد مشارکت و همزاد)',
-    input: 'سناریوها و تجسم سه‌بعدی/بصری',
+    title: 'بررسی مشترک با ذی‌نفعان و شهروندان',
+    lead: 'واحد مسئول خدمت (همراه با واحدهای مشارکت و همزاد)',
+    input: 'سناریوها و تصویرسازی سه‌بعدی قابل‌فهم',
     output: 'صورت‌جلسه‌ی کارگاه، ثبت شفاف اختلاف‌نظرها و نسخه‌ی اصلاح‌شده‌ی گزینه‌ها',
-    gate: 'دروازه‌ی ۴ (اخلاق و پذیرش نهایی): تأیید فهم‌پذیری توسط ذی‌نفعان، ثبت بیانیه‌ی «انسان در حلقه»، بازبینی بازشناسی‌پذیری و «تأیید اخلاقی دوم» پیش از انتشار (با حق توقف فوری واحد اخلاق).',
-    municipalityRole: 'حضور کارشناسان و مدیران شهرداری در کارگاه برای راستی‌آزمایی اجرایی و انطباق با ضوابط.',
-    extra: 'اختلاف‌نظر میان ذی‌نفعان پنهان نمی‌شود بلکه به عنوان بخشی از شواهد تصمیم در پرونده ثبت می‌گردد.',
+    gate: 'ایستگاه ۴ (تأیید اخلاقی و نهایی): اطمینان از قابل‌فهم بودن برای افراد غیرفنی، تعهد «انسان در حلقه» و «تأیید اخلاقی دوم» با حق توقف فوری واحد اخلاق.',
+    municipalityRole: 'حضور کارشناسان و مدیران شهرداری در جلسه برای بررسی امکان اجرای واقعی طرح و هماهنگی با ضوابط شهری.',
+    extra: 'اختلاف‌نظرها پنهان نمی‌شوند بلکه به‌عنوان بخشی از شواهد شفاف تصمیم‌گیری در پرونده ثبت می‌گردند.',
     hasGateAfter: true,
-    gateLabel: 'دروازه‌ی ۴: اخلاق و پذیرش نهایی'
+    gateLabel: 'ایستگاه ۴: تأیید اخلاقی دوم و پذیرش نهایی'
   },
   {
     num: '۷',
-    title: 'خروجی تصمیم‌یار (تحویل پیشنهاد)',
-    lead: 'واحد مالک خدمت (داشبورد: واحد همزاد)',
-    input: 'سناریوهای تأییدشده در دروازه‌ی ۴',
-    output: 'گزارش نسخه‌دار، داشبورد تصمیم‌یار با بازه‌ی عدم‌قطعیت و ثبت تصمیم رسمی شهرداری',
-    gate: 'حق بازبینی شهرداری پیش از انتشار عمومی (مطابق تفاهم‌نامه‌ی پایلوت)',
-    municipalityRole: 'تصمیم‌گیر نهایی و مجری مطلق مداخله‌ی فیزیکی (آزمایشگاه هیچ اقدام اجرایی انجام نمی‌دهد).',
-    extra: 'همه‌ی خروجی‌ها با برچسب صریح «پیشنهاد» تحویل می‌شوند تا پیشنهاد به حکم تبدیل نشود.',
+    title: 'تحویل پیشنهاد در داشبورد تصمیم‌یار',
+    lead: 'واحد مسئول خدمت (تنظیم داشبورد: واحد همزاد)',
+    input: 'سناریوهای تأییدشده در ایستگاه ۴',
+    output: 'گزارش رسمی نسخه‌دار، نمایش در داشبورد همراه با بازه‌ی خطا و ثبت تصمیم نهایی شهرداری',
+    gate: 'حق بازبینی شهرداری پیش از انتشار عمومی گزارش‌ها (طبق بندهای تفاهم‌نامه)',
+    municipalityRole: 'تصمیم‌گیرنده‌ی نهایی و تنها مجری تغییرات فیزیکی در شهر (آزمایشگاه هیچ اقدام عمرانی یا پلیسی انجام نمی‌دهد).',
+    extra: 'روی تمام خروجی‌ها برچسب روشن «پیشنهاد کارشناسی» درج می‌شود تا توصیه‌ی مدل به دستور خودکار تبدیل نشود.',
     hasGateAfter: false
   },
   {
     num: '۸',
-    title: 'پایش پس از اقدام و بازخورد',
-    lead: 'واحد مالک خدمت (با واحد داده، تحلیل و مشارکت)',
-    input: 'تصمیم یا اقدام اجراشده‌ی شهرداری + جریان پایش مجدد',
-    output: 'گزارش پایش اثر (پیش و پس)، تصمیم بازآموزی یا بستن پرونده، ثبت دانش در مخزن',
-    gate: 'در صورت اقدام‌نکردن شهرداری، پرونده با وضعیت شفاف «بدون اقدام» و دلیل آن ثبت می‌شود.',
-    municipalityRole: 'اطلاع‌رسانی زمان اجرای مداخله برای سنجش اثر واقعی و تداوم پایش.',
-    extra: 'حلقه‌ی سایبری-فیزیکی صرفاً از طریق اقدام شهرداری و پایش مجدد آزمایشگاه بسته می‌شود (۶ حلقه‌ی بازخورد).',
+    title: 'پایش نتیجه‌ی اجرا و بازخورد (بستن حلقه)',
+    lead: 'واحد مسئول خدمت (با همکاری واحدهای داده، تحلیل و مشارکت)',
+    input: 'تصمیم یا اجرای عملی شهرداری + داده‌های جدید حسگرها',
+    output: 'گزارش مقایسه‌ی قبل و بعد از اقدام، تصمیم برای به‌روزرسانی مدل و ثبت تجربه‌ها',
+    gate: 'اگر شهرداری اقدامی نکرد، پرونده به‌صورت شفاف با وضعیت «بدون اقدام» و علت آن بایگانی می‌شود.',
+    municipalityRole: 'اعلام زمان دقیق اجرای پروژه در سطح شهر تا آزمایشگاه اثر واقعی آن را اندازه‌گیری کند.',
+    extra: 'حلقه‌ی کامل آزمایشگاه فقط با اقدام واقعی شهرداری و سنجش مجدد اثر در شهر بسته می‌شود (با ۶ مسیر بازخورد).',
     hasGateAfter: false
   }
 ];
 
 const FEEDBACK_LOOPS = [
-  { code: 'ح۱. مدل (۸ ← ۴)', desc: 'بازآموزی هنگام رانش یا خطای پیش‌بینی', tone: 'sky' },
-  { code: 'ح۲. داده (۸ ← ۳)', desc: 'اصلاح پوشش یا خرابی حسگر', tone: 'sky' },
-  { code: 'ح۳. مسئله (۸ ← ۱)', desc: 'بازگشایی پرونده در صورت حل‌نشدن', tone: 'amber' },
-  { code: 'ح۴. اعتبارسنجی (۶ ← ۲/۵)', desc: 'بازتعریف دامنه یا سناریو', tone: 'purple' },
-  { code: 'ح۵. شهروند (۷/۸ ← م۱۰)', desc: 'بازگشت نتیجه برای رفع خستگی مدنی', tone: 'emerald' },
-  { code: 'ح۶. دانش (۸ ← مخزن)', desc: 'ثبت درس‌آموخته برای تکثیر فاز ۳', tone: 'slate' }
+  { code: 'ح۱. اصلاح مدل (۸ ← ۴)', desc: 'آموزش مجدد مدل در صورت افت دقت یا تغییر شرایط شهر', tone: 'sky' },
+  { code: 'ح۲. اصلاح داده (۸ ← ۳)', desc: 'رفع نقص پوشش مکانی یا خرابی حسگرهای محیطی', tone: 'sky' },
+  { code: 'ح۳. بازتعریف مسئله (۸ ← ۱)', desc: 'باز کردن دوباره‌ی پرونده اگر مشکل شهر حل نشده باشد', tone: 'amber' },
+  { code: 'ح۴. اصلاح سناریو (۶ ← ۲ یا ۵)', desc: 'تغییر محدوده یا ساخت گزینه‌های جدید پس از جلسه‌ی ذی‌نفعان', tone: 'purple' },
+  { code: 'ح۵. پاسخ به شهروند (۷/۸ ← م۱۰)', desc: 'نمایش نتیجه‌ی نهایی به مردم برای جلوگیری از دلسردی مدنی', tone: 'emerald' },
+  { code: 'ح۶. ثبت دانش (۸ ← مخزن تجربه)', desc: 'ذخیره‌ی درس‌آموخته‌ها برای انتقال به شهرهای دیگر در فاز ۳', tone: 'slate' }
 ];
 
 const SCENARIO_STAGES = [
   {
     step: 'گام ۱',
-    tag: 'مقیاس کلان | برنامه‌ریزی',
+    tag: 'مقیاس کلان | برنامه‌ریزی شهری',
     service: 'م۱ (پایش محیط) ← م۶ (پلتفرم داده)',
     relatedCodes: ['م۱', 'م۶'],
-    title: 'شناسایی پهنه‌های بحرانی آلودگی هوا و صوت',
-    desc: 'حسگرهای کم‌هزینه‌ی LoRaWAN در پهنه‌ی پایلوت، غلظت آلاینده و تراز صوت را برداشت کرده، پس از واسنجی با ایستگاه مرجع و ممیزی پوشش عادلانه، نقشه‌ی پهنه‌های اولویت‌دار را وارد مخزن یکپارچه‌ی م۶ می‌کنند.',
-    flow: 'خروجی کلان: شناسه‌ی پهنه‌ها و بلوک‌های بحرانی با برچسب عدم‌قطعیت',
+    title: 'شناسایی نقاط بحرانی آلودگی هوا و صدا',
+    desc: 'حسگرهای کم‌هزینه‌ی نصب‌شده در محله‌ی پایلوت، میزان آلاینده‌ها و شدت صدا را ثبت می‌کنند. پس از کالیبره شدن با ایستگاه رسمی و بررسی پوشش عادلانه‌ی محله‌ها، نقشه‌ی نقاط پرآلودگی در مخزن یکپارچه‌ی داده (م۶) ذخیره می‌شود.',
+    flow: 'نتیجه‌ی کلان: فهرست بلوک‌ها و معابر پرخطر همراه با درصد خطای برآورد',
     color: 'emerald'
   },
   {
     step: 'گام ۲',
-    tag: 'لایه‌ی مشترک | اتصال دو شاخه',
-    service: 'م۶ + بازوی طراحی (مرور مقیاس‌گذر)',
+    tag: 'لایه‌ی اتصال | پیوند برنامه‌ریزی و طراحی',
+    service: 'م۶ + واحد طراحی شهری',
     relatedCodes: ['م۶', 'م۸'],
-    title: 'تبدیل یافته‌ی کلان به قید طراحی محله',
-    desc: 'به جای ارسال گزارش متنی مجزا، لایه‌ی پهنه‌های پرآلودگی با شناسه‌ی یکتای قطعه و معبر از م۶ خوانده شده و در نشست مشترک «مرور مقیاس‌گذر» به عنوان قید طراحی (ضرورت فضای باز، سبز و تعدیل توده در سلول‌های مجاور) وارد مدل م۸ می‌شود.',
-    flow: 'قاعده‌ی اتصال: برنامه‌ریزی شرایط مرزی و قید می‌دهد، نه طرح قطعی',
+    title: 'تبدیل یافته‌ی کلان به شرط و قید طراحی محله',
+    desc: 'به‌جای ارسال یک گزارش متنی جداگانه، لایه‌ی نقاط آلوده با کد یکتای هر قطعه و خیابان از م۶ خوانده می‌شود و در جلسه‌ی مشترک «مرور اتصال کلان به خرد» به‌عنوان قید طراحی (نیاز به فضای باز، نوار سبز و اصلاح فرم ساختمان‌ها) وارد مدل م۸ می‌شود.',
+    flow: 'قاعده‌ی اتصال: برنامه‌ریزی شرط‌ها و اولویت‌ها را می‌دهد، نه نقشه‌ی قطعی طراحی را',
     color: 'teal'
   },
   {
     step: 'گام ۳',
-    tag: 'مقیاس خرد | طراحی زاینده و شبیه‌سازی',
-    service: 'م۸ (طراحی زاینده) + م۲ (CFD) + م۷-الف',
+    tag: 'مقیاس خرد | طراحی هوشمند و شبیه‌سازی',
+    service: 'م۸ (طراحی هوشمند) + م۲ (جریان باد) + م۷-الف',
     relatedCodes: ['م۸', 'م۲', 'م۷-الف'],
-    title: 'تولید گزینه‌های چیدمان و آزمون باد و آلاینده پیش از ساخت',
-    desc: 'شبکه‌ی عصبی همسایگی م۸ (آموزش‌دیده روی بافت شهری ایران) چندین گزینه‌ی مرجع چیدمان کاربری و فرم تولید می‌کند. اثر جریان باد و تهویه‌ی آلاینده‌ی گزینه‌های برتر در م۲ (OpenFOAM) سنجیده شده و روی همزاد سه‌بعدی م۷-الف تجسم می‌یابد.',
-    flow: 'خروجی خرد: بسته‌ی گزینه‌های مرجع همراه با اثر اقلیمی و شاخص دسترسی',
+    title: 'تولید گزینه‌های چیدمان و آزمایش باد پیش از ساخت',
+    desc: 'هوش مصنوعی طراحی محله (م۸) چند گزینه‌ی پیشنهادی برای چیدمان فضاهای سبز و ساختمان‌ها تولید می‌کند. اثر هر گزینه بر جریان باد و خروج دود در شبیه‌ساز م۲ بررسی می‌شود و روی مدل سه‌بعدی م۷-الف به‌نمایش درمی‌آید.',
+    flow: 'نتیجه‌ی خرد: چند گزینه‌ی قابل مقایسه همراه با اثر بر هوا، دما و دسترسی پیاده',
     color: 'purple'
   },
   {
     step: 'گام ۴',
-    tag: 'لایه‌ی مشارکتی | مشروعیت مدنی',
-    service: 'م۹ (داده‌ی مشارکتی) + م۱۰ (بستر مشارکت)',
+    tag: 'لایه‌ی مردمی | مشارکت و تأیید محلی',
+    service: 'م۹ (تحلیل نظرات) + م۱۰ (سامانه‌ی مشارکت)',
     relatedCodes: ['م۹', 'م۱۰'],
-    title: 'دریافت بازخورد ساکنان محله و تبدیل به قید اصلاحی',
-    desc: 'گزینه‌های سه‌بعدی در کارگاه هم‌آفرینی با کارشناسان شهرداری و نمایندگان محله نمایش داده می‌شوند. نقاط ناایمن، نیازهای روزمره و دیدگاه ساکنان از طریق م۹ و م۱۰ جمع‌آوری و به عنوان قید تعدیل طرح و ملاحظات اخلاقی (دروازه‌ی ۴) اعمال می‌شوند.',
-    flow: 'پاسخ به خستگی مدنی: شهروند اثر مستقیم نظر خود را در اصلاح گزینه می‌بیند',
+    title: 'دریافت نظر ساکنان محله و اصلاح گزینه‌ها',
+    desc: 'مدل‌های سه‌بعدی در جلسه‌ی هم‌اندیشی به کارشناسان شهرداری و نمایندگان محله نشان داده می‌شوند. نقاط ناایمن، نیازهای روزمره و نظر ساکنان از طریق م۹ و م۱۰ ثبت شده و برای اصلاح طرح و تأیید نهایی واحد اخلاق (ایستگاه ۴) اعمال می‌شوند.',
+    flow: 'جلوگیری از بی‌اعتمادی: شهروندان به‌چشم می‌بینند نظرشان چطور طرح را تغییر داده است',
     color: 'amber'
   },
   {
     step: 'گام ۵',
     tag: 'تصمیم مدیریت شهری | انسان در حلقه',
-    service: 'داشبورد تصمیم‌یار ← شهردار / شورای تصمیم‌گیر',
+    service: 'داشبورد تصمیم‌یار (د-۱) ← شهردار / شورا',
     relatedCodes: ['د-۱', 'م۱'],
-    title: 'مقایسه‌ی شفاف گزینه‌ها و تصمیم نهایی توسط شهرداری',
-    desc: 'داشبورد تصمیم‌یار پیامد هر گزینه را روی شاخص‌های کلان (کاهش مواجهه با آلودگی، دسترسی پیاده، سرانه‌ی سبز) کنار هم همراه با بازه‌ی خطا نمایش می‌دهد. تصمیم نهایی و اجرای فیزیکی کاملاً در اختیار شهرداری می‌ماند و پس از اجرا، م۱ اثر واقعی را مجدداً پایش می‌کند.',
-    flow: 'نتیجه‌ی مدیریتی: کاهش ریسک هزینه‌زایی عمرانی پیش از کلنگ‌زنی',
+    title: 'مقایسه‌ی شفاف گزینه‌ها و تصمیم نهایی شهرداری',
+    desc: 'داشبورد تصمیم‌یار نتیجه‌ی هر گزینه را روی شاخص‌های اصلی (کاهش آلودگی، دسترسی پیاده، سرانه‌ی فضای سبز) همراه با بازه‌ی خطا کنار هم نشان می‌دهد. تصمیم و اجرای عمرانی کاملاً با شهرداری است و بعد از اجرا، حسگرهای م۱ اثر واقعی را در شهر می‌سنجند.',
+    flow: 'نتیجه‌ی مدیریتی: کاهش خطا و جلوگیری از هزینه‌های عمرانی اشتباه پیش از کلنگ‌زنی',
     color: 'navy'
   }
 ];
@@ -1829,284 +1884,328 @@ const QUADRUPLE_HELIX = [
   {
     id: 'academia',
     title: '۱. دانشگاه و نهاد پژوهشی',
-    badge: 'دانشی-پژوهشی',
+    badge: 'دانشی و علمی',
     tone: 'teal',
-    role: 'رهبری علمی، روش، اعتبارسنجی و آموزش نیرو',
-    contribution: 'تخصص داده و شهرسازی، دسترسی به پردازش اشتراکی',
-    expectation: 'پروژه، مقاله و حل مسئله‌ی واقعی شهر',
-    absenceImpact: 'فناوری‌زدگی و ضعف اعتبار علمی'
+    role: 'هدایت علمی، طراحی روش‌ها، سنجش دقت مدل‌ها و تربیت نیروی متخصص',
+    contribution: 'تخصص علم داده و شهرسازی + دسترسی به سرورهای پردازش دانشگاهی',
+    expectation: 'انجام پروژه‌ی واقعی شهری، تولید پژوهش کاربردی و حل چالش‌های شهر',
+    absenceImpact: 'فاصله گرفتن از دقت علمی و افتادن در دام ابزارزدگی نمایشی'
   },
   {
     id: 'municipality',
     title: '۲. مدیریت شهری (شهرداری)',
-    badge: 'عمومی (Public)',
+    badge: 'بخش عمومی (Public)',
     tone: 'emerald',
-    role: 'شریک مکانی، مالک تصمیم و تأمین‌کننده‌ی داده‌ی اشتراکی',
-    contribution: 'پهنه‌ی پایلوت، مدل ساختمانی، لایه‌ی کاربری، مجوز میدانی',
-    expectation: 'شواهد و پیشنهادهای قابل‌استفاده در تصمیم رسمی',
-    absenceImpact: 'ایزوله‌ماندن آزمایشگاه و نبود داده/مجوز'
+    role: 'تأمین محدوده‌ی آزمایشی، مالکیت تصمیم نهایی و تحویل داده‌های اشتراکی',
+    contribution: 'محدوده‌ی پایلوت، نقشه‌ی ساختمان‌ها و کاربری زمین + مجوزهای میدانی',
+    expectation: 'دریافت پیشنهادهای مستند و قابل‌استفاده در تصمیم‌های رسمی شورا و شهردار',
+    absenceImpact: 'منزوی شدن آزمایشگاه و نبود داده و مجوز برای اجرای واقعی'
   },
   {
     id: 'industry',
-    title: '۳. صنعت دانش‌بنیان',
-    badge: 'خصوصی (Private)',
+    title: '۳. شرکت‌های دانش‌بنیان و صنعت',
+    badge: 'بخش خصوصی (Private)',
     tone: 'purple',
-    role: 'توسعه‌ی ابزار، نگهداری فنی و تجاری‌سازی خروجی‌ها',
-    contribution: 'مهندسی نرم‌افزار و حسگر، سرمایه‌ی مشترک، ابزار بومی',
-    expectation: 'بازار، اعتبار مالیاتی و دسترسی به مسائل واقعی',
-    absenceImpact: 'کندی فنی و ضعف بقای مالی بلندمدت'
+    role: 'توسعه‌ی نرم‌افزار، نگهداری فنی سیستم‌ها و تجاری‌سازی ابزارهای بومی',
+    contribution: 'مهندسی نرم‌افزار و ساخت حسگر + سرمایه‌گذاری مشترک',
+    expectation: 'بازار پایدار، استفاده از مشوق‌های مالیاتی و حل مسائل واقعی',
+    absenceImpact: 'کندی پیاده‌سازی فنی و مشکل در ماندگاری مالی بلندمدت'
   },
   {
     id: 'civil',
-    title: '۴. جامعه‌ی نخبگانی و مدنی',
-    badge: 'مردمی (People)',
+    title: '۴. جامعه‌ی مدنی و نخبگان محلی',
+    badge: 'مردم و محله (People)',
     tone: 'amber',
-    role: 'مشروعیت‌بخشی، بازخورد و مشارکت در داوری محلی',
-    contribution: 'داده‌ی کیفی تجربه‌ی زیسته و نمایندگی محلات',
-    expectation: 'شفافیت و اثر قابل‌مشاهده‌ی مشارکت در محله',
-    absenceImpact: 'خستگی مدنی و بی‌اعتمادی اجتماعی'
+    role: 'اعتباربخشی اجتماعی، انتقال تجربه‌ی زیسته‌ی روزمره و داوری محلی',
+    contribution: 'نظرات کیفی، شناسایی نقاط ناایمن و نمایندگی واقعی محله‌ها',
+    expectation: 'شفافیت کامل و دیدن نتیجه‌ی ملموس مشارکت در بهبود محله',
+    absenceImpact: 'بی‌اعتمادی شهروندان و دلسردی از مشارکت (خستگی مدنی)'
   }
 ];
 
 const ORG_UNITS = {
   steering: {
-    name: 'کمیته‌ی راهبری (لایه حاکمیتی)',
-    reportTo: 'نهادهای شریک (دانشگاه، شهرداری، صنعت، جامعه مدنی + ناظر سازمان ملی)',
-    mission: 'سیاست‌گذاری کلان آزمایشگاه، انتخاب پهنه‌ی پایلوت، تصویب خدمات، نظارت بر مدل مالی و اتصال به ره‌نگاشت ملی هوش مصنوعی.',
-    roles: 'نمایندگان ارشد ۴ رکن مارپیچ چهارگانه با حق رأی + ناظر ملی',
-    owned: 'تصمیم‌گیر نهایی درباره‌ی پهنه‌ی پایلوت، گسترش خدمات و ورود شریک جدید',
-    staffing: 'فاز ۱: کمیته‌ی کوچک (۴ نماینده + ناظر) | فاز ۲: تکمیل با صنعت و مدنی با حق رأی | فاز ۳: هیئت شبکه‌ی آزمایشگاهی',
+    name: 'کمیته‌ی راهبری (بالاترین مرجع تصمیم‌گیری آزمایشگاه)',
+    reportTo: '۴ نهاد شریک (دانشگاه، شهرداری، صنعت، جامعه‌ی مدنی) + ناظر ملی',
+    mission: 'تصمیم‌گیری کلان، انتخاب محدوده‌ی پایلوت، تصویب خدمات جدید، نظارت بر بودجه و اتصال به برنامه‌ی ملی هوش مصنوعی.',
+    roles: 'نمایندگان ارشد ۴ شریک با حق رأی + ناظر سازمان ملی هوش مصنوعی',
+    owned: 'تصمیم‌گیرنده‌ی نهایی درباره‌ی انتخاب محدوده‌ی کار، گسترش خدمات و پذیرش شرکای جدید',
+    staffing: 'فاز ۱: کمیته‌ی کوچک (۴ نماینده + ناظر) | فاز ۲: تکمیل حق رأی صنعت و جامعه مدنی | فاز ۳: شورای شبکه‌ی میان‌شهری',
     serviceCodes: []
   },
   experts: {
-    name: 'پنل خبرگان / هیئت علمی مشورتی',
+    name: 'هیئت علمی و پنل خبرگان مشورتی',
     reportTo: 'کمیته‌ی راهبری',
-    mission: 'اعتبارسنجی علمی الگو، تعیین آستانه‌های عددی (مانند دقت اولیه‌ی ۸۰٪ و سهم ۳۰٪ غیرگرنتی)، و رصد سالانه‌ی فناوری و سیاست.',
-    roles: 'خبرگان دانشگاهی، شهرسازی، هوش مصنوعی، حقوق فناوری و مدیریت شهری',
-    owned: 'نقش مشورتی و داوری مستقل (بدون درگیری اجرایی)',
-    staffing: 'جلسات فصلی و بازبینی سالانه‌ی شناسنامه‌ها و پشته‌ی نرم‌افزاری',
+    mission: 'تضمین کیفیت علمی مدل‌ها، تعیین عددهای آستانه (مثل حداقل ۸۰٪ دقت و حداقل ۳۰٪ بودجه‌ی پایدار) و بازبینی سالانه‌ی ابزارها.',
+    roles: 'استادان و متخصصان شهرسازی، هوش مصنوعی، حقوق فناوری و مدیریت شهری',
+    owned: 'نقش داوری و مشاوره‌ی مستقل (بدون دخالت در اجرای روزمره)',
+    staffing: 'جلسات فصلی و بررسی سالانه‌ی شناسنامه‌ی خدمات و ابزارهای متن‌باز',
     serviceCodes: []
   },
   ethics: {
-    name: 'واحد ۷: اخلاق و کیفیت (مستقل)',
-    reportTo: 'مستقیماً به کمیته‌ی راهبری (نه مدیر آزمایشگاه)',
-    mission: 'ممیزی مستقل، حفاظت از حقوق شهروندان، ارزیابی اثر بر حریم خصوصی (DPIA)، ممیزی سوگیری سه‌گانه و مدیریت رخداد امنیتی.',
-    roles: 'مسئول اخلاق و حریم خصوصی (اصلی/مستقل)، مشاور حقوقی، عضو بیرونی غیرمجری',
-    owned: 'مالک هیچ خدمتی نیست؛ اما در ۱۲ خدمت دروازه‌ی اجباری (G) و در همه‌ی ۱۹ خدمت «اختیار توقف فوری» دارد.',
-    staffing: 'فاز ۱: ۰.۵ معادل تمام‌وقت (پیش از فعال‌سازی م۹ جذب می‌شود) ← فاز ۲ و ۳: ۱ تمام‌وقت + مشاوران',
+    name: 'واحد ۷: اخلاق، حریم خصوصی و کیفیت (مستقل)',
+    reportTo: 'مستقیماً زیر نظر کمیته‌ی راهبری (کاملاً مستقل از مدیر آزمایشگاه)',
+    mission: 'نظارت مستقل، حفاظت از حریم خصوصی شهروندان، بررسی اثر بر حریم خصوصی (DPIA)، کشف سوگیری مدل‌ها و مدیریت حوادث امنیتی.',
+    roles: 'مسئول مستقل اخلاق و حریم خصوصی، مشاور حقوقی و یک عضو ناظر بیرونی',
+    owned: 'مالک هیچ خدمتی نیست؛ اما در ۱۲ خدمت تأییدش اجباری است و در همه‌ی ۱۹ خدمت «حق توقف فوری کار» دارد.',
+    staffing: 'فاز ۱: ۰.۵ نفر تمام‌وقت (حتماً پیش از شروع م۹ جذب می‌شود) ← فاز ۲ و ۳: ۱ نفر تمام‌وقت + مشاوران',
     serviceCodes: []
   },
   exec: {
-    name: 'مدیر آزمایشگاه و هسته‌ی اجرایی',
+    name: 'مدیر آزمایشگاه و تیم هماهنگی اجرایی',
     reportTo: 'کمیته‌ی راهبری',
-    mission: 'هماهنگی روزمره، زمان‌بندی فازها و شروط عبور، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایند پایه.',
-    roles: 'مدیر آزمایشگاه، کارشناس اجرایی/مالی/مستندسازی، رابط ثابت شهرداری (سفیر)',
-    owned: 'قاعده‌ی کلیدی: مدیر آزمایشگاه مالک هیچ خدمت فنی نیست و بر واحد اخلاق اختیار اداری ندارد.',
-    staffing: 'فاز ۱: ۱.۵ نفر (+ سفیر شهرداری) ← فاز ۳: ۳ نفر (+ سفیران شهرهای همتا)',
+    mission: 'مدیریت روزمره، زمان‌بندی فازها، امور مالی و قراردادها، پیگیری مجوزهای شهرداری و مستندسازی فرایندهای کاری برای انتقال به شهرهای دیگر.',
+    roles: 'مدیر آزمایشگاه، کارشناس مالی و مستندسازی، و رابط ثابت شهرداری (سفیر)',
+    owned: 'قاعده‌ی مهم: مدیر آزمایشگاه مالک هیچ خدمت فنی نیست و حق دخالت یا دستور اداری به واحد اخلاق را ندارد.',
+    staffing: 'فاز ۱: ۱.۵ نفر (+ سفیر شهرداری) ← فاز ۳: ۳ نفر (+ رابطان شهرهای همتا)',
     serviceCodes: []
   },
   data: {
-    name: 'واحد ۱: واحد داده (موتور مشترک)',
+    name: 'واحد ۱: واحد داده (موتور مشترک آزمایشگاه)',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'تأمین، حکمرانی، طبقه‌بندی (باز/اشتراکی/حساس)، کنترل کیفیت ورودی، نگهداری شبکه‌ی حسگر، پشته‌ی فنی و ارتباط با پردازش اشتراکی.',
-    roles: 'داده‌بان، مهندس حسگر و اینترنت اشیا، مدیر پایگاه و زیرساخت، مشاور امنیت اطلاعات',
-    owned: 'مالک م۶ (پلتفرم داده)؛ مجری پشتیبان در ۱۷ از ۱۹ خدمت (گلوگاه اصلی بار آزمایشگاه؛ جانشین داده‌بان الزامی است).',
+    mission: 'تأمین، کنترل کیفیت و طبقه‌بندی داده‌ها (باز، اشتراکی، حساس)، نگهداری شبکه‌ی حسگرها و ارتباط با سرورهای پردازش اشتراکی.',
+    roles: 'مدیر داده (داده‌بان)، مهندس حسگر و اینترنت اشیا، مدیر پایگاه داده و مشاور امنیت اطلاعات',
+    owned: 'مالک پلتفرم یکپارچه‌ی داده (م۶)؛ پشتیبان اجرایی در ۱۷ از ۱۹ خدمت (مهم‌ترین بخش فنی؛ داشتن جانشین برای داده‌بان اجباری است).',
     staffing: 'فاز ۱: ۱.۵ نفر ← فاز ۲-الف: ۲.۵ نفر ← فاز ۲-ب و ۳: ۳ نفر',
     serviceCodes: ['م۶']
   },
   ai: {
     name: 'واحد ۲: هسته‌ی تحلیل و هوش مصنوعی (موتور مشترک)',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'انتخاب و آموزش الگوریتم، مقایسه با مدل پایه، اعتبارسنجی مکانی، سنجش عدم‌قطعیت، توضیح‌پذیری، پایش رانش و ثبت نسخه‌ی مدل.',
-    roles: 'دانشمند داده، مهندس یادگیری ماشین، تحلیلگر مکانی (GIS/ژئوانفورماتیک)',
-    owned: 'مالک مستقل خدمت نیست؛ مدل‌های تحلیلی همه‌ی بازوها را می‌سازد (حضور در ۱۵ خدمت).',
+    mission: 'انتخاب و آموزش مدل‌های یادگیری ماشین، مقایسه با روش‌های ساده، آزمایش دقت روی محله‌های جدید، ثبت خطا و پایش افت مدل.',
+    roles: 'دانشمند داده، مهندس یادگیری ماشین و تحلیلگر داده‌های مکانی (GIS)',
+    owned: 'مالک مستقیم خدمت خاصی نیست؛ بلکه موتور تحلیلی بقیه‌ی واحدها را می‌سازد (مشارکت در ۱۵ خدمت).',
     staffing: 'فاز ۱: ۱ نفر ← فاز ۲-الف و ۲-ب: ۳ نفر ← فاز ۳: ۴ نفر',
     serviceCodes: []
   },
   planning: {
-    name: 'واحد ۳: بازوی برنامه‌ریزی شهری (مقیاس کلان)',
+    name: 'واحد ۳: بازوی برنامه‌ریزی شهری (مقیاس کلان شهر)',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'تعریف مسائل مقیاس شهر و منطقه، تفسیر خروجی مدل‌ها برای مدیران شهرداری و هماهنگی در نشست‌های مرور مقیاس‌گذر.',
-    roles: 'شهرساز و برنامه‌ریز شهری، مشاور محیط‌زیست شهری، مشاور حمل‌ونقل و انرژی',
-    owned: 'مالک ۸ خدمت: م۱، م۳، م۴، م۵، تغییر کاربری، عدالت فضایی، مخاطرات اقلیمی و ارزش‌گذاری املاک.',
-    staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۲ نفر تمام‌وقت + مشاوران بخشی',
+    mission: 'تعریف مسائل کلان شهر و منطقه، ترجمه‌ی خروجی مدل‌ها به زبان تصمیم مدیریتی و شرکت در جلسات اتصال کلان به خرد.',
+    roles: 'برنامه‌ریز شهری، مشاور محیط‌زیست شهری و مشاور حمل‌ونقل و انرژی',
+    owned: 'مسئول ۸ خدمت کلان: پایش محیط (م۱)، انرژی (م۳)، ترافیک (م۴)، نگهداری دارایی (م۵)، تغییر کاربری، عدالت فضایی، مخاطرات و املاک.',
+    staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۲ نفر تمام‌وقت + مشاوران تخصصی',
     serviceCodes: ['م۱', 'م۳', 'م۴', 'م۵', 'ب-۵', 'ب-۶', 'ب-۷', 'ب-۸']
   },
   design: {
-    name: 'واحد ۴: بازوی طراحی شهری (مقیاس خرد)',
+    name: 'واحد ۴: بازوی طراحی شهری (مقیاس بلوک و خیابان)',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'تعریف قیود و تابع هدف طراحی، ارزیابی کیفی و تعدیل گزینه‌های طراحی زاینده (م۸) و تفسیر سنجش‌های تصویری در مقیاس بلوک و خیابان.',
-    roles: 'طراح شهری، معمار منظر (مشاور)، کارشناس اقلیم و شبیه‌سازی محیطی (CFD)',
-    owned: 'مالک ۵ خدمت: م۲، م۸، ادراک فضا، سنجش سبزینگی پیاده (GVI) و کیفیت کالبدی پیاده‌مداری.',
-    staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۳ نفر (شامل کارشناس اقلیم با مشارکت دانشگاه)',
+    mission: 'تعیین شرط‌های طراحی محله، ارزیابی گزینه‌های طراحی هوشمند (م۸) و تفسیر تحلیل‌های تصویری در مقیاس پیاده‌رو و خیابان.',
+    roles: 'طراح شهری، معمار منظر و کارشناس اقلیم محلی و جریان باد (CFD)',
+    owned: 'مسئول ۵ خدمت خرد: اقلیم محله (م۲)، طراحی هوشمند (م۸)، امنیت ادراک‌شده (ط-۳)، سبزینگی پیاده (GVI) و کیفیت پیاده‌رو (ط-۵).',
+    staffing: 'فاز ۱: ۱ نفر ← فاز ۲-ب و ۳: ۳ نفر (با مشارکت دانشگاه برای شبیه‌سازی اقلیم)',
     serviceCodes: ['م۲', 'م۸', 'ط-۳', 'GVI', 'ط-۵']
   },
   twin: {
-    name: 'واحد ۵: واحد همزاد دیجیتال و بصری‌سازی',
+    name: 'واحد ۵: همزاد دیجیتال و داشبوردهای بصری',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'ساخت مدل سه‌بعدی پهنه، تجسم لایه‌های خروجی، مدیریت محیط سناریوهای «چه می‌شود اگر»، توسعه‌ی داشبورد تصمیم‌یار و تجربه‌ی VR.',
-    roles: 'مدل‌ساز سه‌بعدی و GIS، توسعه‌دهنده‌ی داشبورد و وب، طراح تجربه‌ی بصری و VR',
-    owned: 'مالک ۳ خدمت مشترک: م۷-الف (همزاد محدود)، م۷-ب (همزاد بلادرنگ) و داشبورد تصمیم‌یار.',
+    mission: 'ساخت مدل سه‌بعدی محدوده، نمایش سناریوها روی نقشه، توسعه‌ی داشبورد تصمیم‌یار فارسی و آماده‌سازی نمایش سه‌بعدی.',
+    roles: 'مدل‌ساز سه‌بعدی و GIS، برنامه‌نویس داشبورد وب و طراح بصری',
+    owned: 'مسئول ۳ خدمت مشترک: همزاد محدود (م۷-الف)، همزاد زنده (م۷-ب) و داشبورد یکپارچه‌ی تصمیم‌یار (د-۱).',
     staffing: 'فاز ۱: ۱ نفر ← فاز ۲-الف: ۲ نفر ← فاز ۲-ب: ۳ نفر ← فاز ۳: ۴ نفر',
     serviceCodes: ['م۷-الف', 'م۷-ب', 'د-۱']
   },
   livinglab: {
-    name: 'واحد ۶: واحد مشارکت و آزمایشگاه زنده',
+    name: 'واحد ۶: مشارکت مردمی و آزمایشگاه زنده',
     reportTo: 'مدیر آزمایشگاه',
-    mission: 'طراحی و اجرای کارگاه‌های هم‌آفرینی، مدیریت اپ مشارکتی و رضایت‌گیری، راهبری شبکه‌ی داوران محلی و بازگرداندن بازخورد به شهروندان.',
-    roles: 'تسهیل‌گر اجتماعی، تحلیلگر داده‌ی کیفی، رابط محله',
-    owned: 'مالک ۲ خدمت مشترک: م۹ (تحلیل داده‌ی مشارکتی) و م۱۰ (بستر مشارکت و روایت‌گری).',
-    staffing: 'فاز ۱: ۱ نفر (پس از استقرار واحد اخلاق) ← فاز ۲: ۲ نفر ← فاز ۳: ۳ نفر',
+    mission: 'برگزاری کارگاه‌های هم‌آفرینی با ساکنان، مدیریت فرم‌ها و اپ مشارکتی، هماهنگی داوران محلی و بازگرداندن گزارش نتیجه به مردم.',
+    roles: 'تسهیل‌گر اجتماعی، تحلیلگر داده‌های کیفی و رابط محله‌ها',
+    owned: 'مسئول ۲ خدمت مشارکتی: تحلیل نظرات مردمی (م۹) و سامانه‌ی مشارکت و نمایش نتیجه (م۱۰).',
+    staffing: 'فاز ۱: ۱ نفر (پس از تشکیل واحد اخلاق) ← فاز ۲: ۲ نفر ← فاز ۳: ۳ نفر',
     serviceCodes: ['م۹', 'م۱۰']
   }
 };
 
 const MOU_CLAUSES = [
-  { id: 'mou1', title: '۱. پهنه‌ی پایلوت', highlight: 'default', desc: 'تعیین مرز پهنه‌ی محدود و واقعی (دارای چالش ملموس و نمایندگی) و حق استفاده‌ی مکتوب برای جلوگیری از بازپس‌گیری ناگهانی.' },
-  { id: 'mou2', title: '۲. داده‌ی اشتراکی', highlight: 'default', desc: 'فهرست شفاف مدل ساختمانی و نقشه‌ی پایه‌ی پهنه، طبقه، مدت نگهداری، حدود استفاده و اجازه‌ی پردازش بیرونی داده‌ی غیرحساس.' },
-  { id: 'mou3', title: '۳. مجوز میدانی', highlight: 'default', desc: 'استعلام و تسهیل مجوز نصب حسگر محیطی، تصویربرداری سطح خیابان و پرواز پهپاد (در صورت نیاز) پیش از آغاز عملیات.' },
-  { id: 'mou4', title: '۴. مالکیت کامل تصمیم', highlight: 'emerald', desc: 'شهرداری مالک مطلق تصمیم و اجرای فیزیکی باقی می‌ماند؛ خروجی آزمایشگاه صرفاً «پیشنهاد مستند» است.' },
-  { id: 'mou5', title: '۵. مالکیت خروجی و ابزار', highlight: 'default', desc: 'شفافیت مالکیت فکری مدل‌ها و ابزارهای متن‌باز، حق استفاده‌ی رسمی شهرداری و حق انتشار علمی-آماری بی‌خطر.' },
-  { id: 'mou6', title: '۶. اخلاق و حریم خصوصی', highlight: 'rose', desc: 'تبعیت کامل از طبقه‌ی داده‌ی «حساس»، چک‌لیست انطباق ۸گانه و حق بازبینی شهرداری پیش از انتشار عمومی هر خروجی.' },
-  { id: 'mou7', title: '۷. تحویل و شاخص اثر', highlight: 'default', desc: 'تعریف «پروژه‌های تحویل‌شده به شهرداری» و «تصمیم رسمی دارای استناد به خروجی» به عنوان معیار اصلی ارزیابی آزمایشگاه.' },
-  { id: 'mou8', title: '۸. رابط/سفیر ثابت', highlight: 'default', desc: 'تعیین رابط اجرایی ثابت با جانشین در هر دو طرف، جلسه‌ی دوره‌ای و سازوکار شفاف حل اختلاف.' }
+  { id: 'mou1', title: '۱. محدوده‌ی پایلوت و حق استفاده', highlight: 'default', desc: 'مشخص کردن مرز یک محله یا محدوده‌ی واقعی با چالش ملموس و تعهد کتبی برای جلوگیری از لغو ناگهانی مجوز کار در آن محدوده.' },
+  { id: 'mou2', title: '۲. فهرست داده‌های اشتراکی', highlight: 'default', desc: 'مشخص بودن دقیق نقشه‌ها و مدل ساختمان‌هایی که شهرداری در اختیار آزمایشگاه می‌گذارد، زمان نگهداری و حدود مجاز استفاده از آن‌ها.' },
+  { id: 'mou3', title: '۳. مجوز نصب حسگر و برداشت میدانی', highlight: 'default', desc: 'هماهنگی و تسهیل مجوز نصب حسگرهای محیطی، عکسبرداری سطح خیابان و پرواز پهپاد (در صورت نیاز) پیش از شروع عملیات.' },
+  { id: 'mou4', title: '۴. مالکیت کامل تصمیم با شهرداری', highlight: 'emerald', desc: 'شهرداری مالک قطعی تصمیم‌گیری و اجرای فیزیکی در شهر باقی می‌ماند؛ خروجی آزمایشگاه فقط «پیشنهاد مستند کارشناسی» است.' },
+  { id: 'mou5', title: '۵. مالکیت مدل‌ها و ابزارهای ساخته‌شده', highlight: 'default', desc: 'شفافیت مالکیت فکری ابزارهای متن‌باز، حق استفاده‌ی رسمی شهرداری و اجازه‌ی انتشار مقاله‌های علمی بی‌ضرر.' },
+  { id: 'mou6', title: '۶. تضمین اخلاق و حریم خصوصی', highlight: 'rose', desc: 'پایبندی کامل به حفاظت از داده‌های حساس، رعایت چک‌لیست ۸گانه‌ی حریم خصوصی و حق بازبینی شهرداری پیش از انتشار عمومی.' },
+  { id: 'mou7', title: '۷. شاخص ارزیابی و تحویل پروژه', highlight: 'default', desc: 'مبنای موفقیت آزمایشگاه، تعداد «پروژه‌های تحویل‌شده به شهرداری» و «تصمیم‌های رسمی گرفته‌شده بر اساس شواهد آزمایشگاه» است.' },
+  { id: 'mou8', title: '۸. تعیین رابط ثابت (سفیر) و جانشین', highlight: 'default', desc: 'معرفی یک رابط اجرایی ثابت همراه با جانشین از هر دو طرف، برگزاری جلسات منظم و روش روشن برای حل اختلاف‌ها.' }
 ];
 
 // --- src/data/financeAndRisks.js ---
 const FINANCIAL_LAYERS = [
   {
     badge: 'لایه‌ی ۱ | هسته‌ی دائمی (تضمین بقا)',
-    title: 'پوشش نقش‌های کلیدی چندساله',
-    desc: 'شامل مدیر آزمایشگاه، داده‌بان، دانشمند داده و مسئول مستقل اخلاق. این لایه نباید هرگز به یک گرنت موقت وابسته باشد.',
-    source: 'منبع: نهاد میزبان (غیرنقدی/نقدی)، شهرداری و ردیف پایدار',
+    title: 'تأمین حقوق نقش‌های کلیدی چندساله',
+    desc: 'شامل مدیر آزمایشگاه، داده‌بان، دانشمند داده و مسئول مستقل اخلاق. حقوق این تیم اصلی هرگز نباید به پروژه‌های موقت وابسته باشد.',
+    source: 'منبع: بودجه‌ی ثابت نهاد میزبان، شهرداری و ردیف پایدار',
     tone: 'navy'
   },
   {
-    badge: 'لایه‌ی ۲ | نیروی پروژه‌ای (انعطاف‌پذیر)',
-    title: 'متناسب با حجم خدمات و پروژه‌ها',
-    desc: 'تأمین تیم‌های تخصصی بازوها و دانشجویان/پژوهشگران همکار برای اجرای خدمات جدید؛ با پایان هر پروژه قابل تعدیل است.',
-    source: 'منبع: گرنت رقابتی، قرارداد خدمت شهرداری (پس از شفافیت AISP) و هم‌سرمایه‌گذاری دانش‌بنیان',
+    badge: 'لایه‌ی ۲ | تیم‌های پروژه‌ای (منعطف)',
+    title: 'افزایش یا کاهش نیرو متناسب با پروژه‌ها',
+    desc: 'تأمین پژوهشگران و تیم‌های تخصصی بازوها برای اجرای خدمات هر پروژه؛ پس از پایان هر پروژه بدون فشار مالی قابل تنظیم است.',
+    source: 'منبع: قرارداد خدمت شهرداری، کمک‌هزینه‌های رقابتی و سرمایه‌گذاری شرکت‌های دانش‌بنیان',
     tone: 'emerald'
   },
   {
-    badge: 'لایه‌ی ۳ | رشد و زیرساخت سنگین',
-    title: 'بهره‌گیری از ظرفیت قانون ملی ۱۴۰۵',
-    desc: 'استفاده از زیرساخت پردازش اشتراکی ملی (P2)، صندوق ملی توسعه‌ی هوش مصنوعی (ماده‌ی ۱۱) و معافیت گمرکی سخت‌افزار اختصاصی (ماده‌ی ۱۲).',
-    source: 'منبع: صندوق ملی (ماده‌ی ۱۱)، اعتبار مالیاتی بخش خصوصی و پردازش اشتراکی',
+    badge: 'لایه‌ی ۳ | توسعه و تجهیزات سنگین',
+    title: 'استفاده از حمایت‌های قانون ملی هوش مصنوعی',
+    desc: 'استفاده از سرورهای اشتراکی ملی (P2)، صندوق ملی توسعه‌ی هوش مصنوعی (ماده‌ی ۱۱) و معافیت گمرکی برای تجهیزات ضروری (ماده‌ی ۱۲).',
+    source: 'منبع: صندوق ملی توسعه‌ی هوش مصنوعی، اعتبار مالیاتی بخش خصوصی و پردازش اشتراکی',
     tone: 'purple'
   }
 ];
 
 const FINANCIAL_GUARANTEES = [
-  { badge: '٪۳۰', title: 'شرط گذار به فاز ۲:', desc: 'دست‌کم ۳۰ درصد بودجه‌ی پایدار در پایان فاز ۲ باید از منابع غیرگرنتی تأمین شود (تأییدشده در نظرسنجی خبرگان).', tone: 'amber' },
-  { badge: 'P2', title: 'اجاره و اشتراک به جای خرید:', desc: 'اسکنر لیزری، اتاق CAVE و GPU سنگین خریداری نمی‌شوند؛ از طریق شریک دانشگاهی یا پردازش اشتراکی تأمین می‌شوند.', tone: 'teal' },
-  { badge: '✕', title: 'منع مطلق فروش داده‌ی شهروندی:', desc: 'داده‌ی شهروندی در هیچ سازوکار درآمدی فروخته نمی‌شود (اجماع ۱۰۰٪ خبرگان در فصل ۵).', tone: 'rose' }
+  { badge: '٪۳۰', title: 'شرط ورود به فاز بعدی:', desc: 'حداقل ۳۰ درصد بودجه‌ی آزمایشگاه در پایان فاز ۲ باید از منابع پایدار (غیراز کمک‌هزینه‌های موقت) تأمین شود.', tone: 'amber' },
+  { badge: 'P2', title: 'اجاره و اشتراک به‌جای خرید گران:', desc: 'تجهیزات بسیار گران مثل اسکنر لیزری، اتاق واقعیت مجازی و کارت‌های گرافیک سنگین خریداری نمی‌شوند؛ از طریق دانشگاه یا شبکه‌ی ملی به‌اشتراک گذاشته می‌شوند.', tone: 'teal' },
+  { badge: '✕', title: 'ممنوعیت کامل فروش داده‌ی مردم:', desc: 'فروش یا معامله‌ی داده‌های شهروندان برای کسب درآمد مطلقاً ممنوع است (تأیید ۱۰۰٪ خبرگان).', tone: 'rose' }
 ];
 
 const DATA_TIERS = [
   {
-    title: '۱. داده‌ی باز (۶ نوع آماده‌ی فاز ۱)',
-    badge: 'مجوز باز / تولید آزمایشگاه',
-    desc: 'نقشه‌ی پایه (OSM)، سنجش از دور، مدل ارتفاع جهانی، حسگر محیطی و داده‌ی غیرشخصی. ثبت مجوز، فراداده و نسخه‌گذاری الزامی است.',
+    title: '۱. داده‌ی باز (۶ نوع آماده‌ی شروع در فاز ۱)',
+    badge: 'دسترسی آزاد / تولید آزمایشگاه',
+    desc: 'نقشه‌ی پایه‌ی شهری (OSM)، تصاویر ماهواره‌ای، مدل ارتفاع زمین و حسگرهای محیطی غیرشخصی. ثبت منبع، مجوز و نسخه‌ی داده الزامی است.',
     tone: 'emerald'
   },
   {
-    title: '۲. داده‌ی اشتراکی (۷ نوع نیازمند توافق)',
-    badge: 'قرارداد تبادل رسمی',
-    desc: 'مدل ساختمانی، کاربری زمین، مصرف انرژی تجمیعی و جمعیت بلوکی. تابع قرارداد تبادل با حدود استفاده، مدت نگهداری و دسترسی کنترل‌شده.',
+    title: '۲. داده‌ی اشتراکی (۷ نوع نیازمند تفاهم‌نامه)',
+    badge: 'قرارداد رسمی تبادل بین سازمان‌ها',
+    desc: 'مدل سه‌بعدی ساختمان‌ها، کاربری زمین، مصرف انرژی تجمیعی و جمعیت بلوک‌ها. فقط طبق قرارداد با مدت نگهداری و دسترسی کنترل‌شده استفاده می‌شود.',
     tone: 'amber'
   },
   {
-    title: '۳. داده‌ی حساس (پیشنهاد حفاظتی الگو)',
-    badge: 'منع خروج از کشور / ابر خارجی',
-    desc: 'تصاویر خیابان پیش از محرمانه‌سازی چهره و پلاک و گزارش‌های فردی. نگهداری در ناحیه‌ی شبکه‌ی جداگانه، رضایت‌گیری آگاهانه و حذف پس از محرمانه‌سازی.',
+    title: '۳. داده‌ی حساس (حفاظت ویژه)',
+    badge: 'ممنوعیت خروج از کشور یا ابر خارجی',
+    desc: 'تصاویر خیابان پیش از محو شدن چهره و پلاک و گزارش‌های فردی. در شبکه‌ی جداگانه نگهداری شده و پس از بی‌نام‌سازی فوری، نسخه‌ی خام پاک می‌شود.',
     tone: 'rose'
   }
 ];
 
 const TECH_TIERS = [
   {
-    title: 'رده‌ی ۱: متن‌باز و مستقر در داخل (بدون اتصال بیرونی)',
+    title: 'رده‌ی ۱: متن‌باز و کاملاً نصب‌شده در داخل (بدون اینترنت خارجی)',
     badge: 'مجاز از فاز ۱',
-    desc: 'نمونه: PostgreSQL/PostGIS، QGIS، OpenFOAM، SUMO، FROST',
+    desc: 'نمونه: PostgreSQL/PostGIS، QGIS، OpenFOAM، SUMO و FROST',
     tone: 'emerald'
   },
   {
-    title: 'رده‌ی ۲: متن‌باز با وابستگی بیرونی (کتابخانه/وزن مدل)',
-    badge: 'مشروط به آینه‌ی محلی',
-    desc: 'نمونه: کتابخانه‌های پایتون، PyTorch، کاشی‌های نمایشی CesiumJS',
+    title: 'رده‌ی ۲: متن‌باز با کتابخانه یا مدل‌های آماده',
+    badge: 'مشروط به کپی امن روی سرور داخلی',
+    desc: 'نمونه: کتابخانه‌های پایتون، PyTorch و نقشه‌های نمایشی CesiumJS',
     tone: 'teal'
   },
   {
-    title: 'رده‌ی ۳: تجاری بدون جایگزین بالغ',
-    badge: 'از فاز ۲ (محدود)',
-    desc: 'فقط در مسیر غیربحرانی و صرفاً اتصال از طریق قالب باز (مانند خواندن IFC از سامانه‌ی میزبان)',
+    title: 'رده‌ی ۳: نرم‌افزار تجاری (فقط در نبود جایگزین متن‌باز)',
+    badge: 'فقط از فاز ۲ و در بخش غیرحساس',
+    desc: 'صرفاً اتصال از طریق فایل‌های استاندارد باز (مثل خواندن فایل‌های IFC از سامانه‌ی میزبان)',
     tone: 'amber'
   },
   {
-    title: 'رده‌ی ۴: سرویس ابری خارجی (خروج داده از کشور)',
-    badge: 'ممنوع برای اشتراکی/حساس',
-    desc: 'نمونه: پایگاه‌های ابری تجاری (AWS DynamoDB) و فرم‌های رأی‌گیری ابری خارجی',
+    title: 'رده‌ی ۴: سرویس‌های ابری خارجی (خروج داده از کشور)',
+    badge: 'ممنوع برای داده‌های اشتراکی و حساس',
+    desc: 'نمونه: پایگاه‌های ابری تجاری خارجی (مثل AWS DynamoDB) و فرم‌سازهای آنلاین خارجی',
     tone: 'rose'
   }
 ];
 
 const RISKS_DATA = [
   {
-    title: 'ایزوله‌ماندن از شهرداری و نبود اثر عملی',
+    title: 'جدا افتادن از شهرداری و نداشتن اثر واقعی در شهر',
     category: 'نهادی و مدیریتی',
     severity: 'بالا',
-    origin: 'مانع ۲ ادبیات؛ فیلتر ف۳ (تمرکزگرایی و سیلوها)',
-    control: 'تفاهم‌نامه‌ی پایلوت نهادی، عضویت رسمی شهرداری در کمیته‌ی راهبری، تعیین «سفیر ثابت» از بدنه‌ی شهرداری و شاخص «تصمیم رسمی دارای استناد».'
+    origin: 'بی‌توجهی به نیاز واقعی مدیران و کار کردن جزیره‌ای بخش‌ها',
+    control: 'امضای تفاهم‌نامه‌ی پایلوت با خود نهاد شهرداری، حضور نماینده‌ی شهرداری در کمیته‌ی راهبری، داشتن رابط ثابت و سنجش موفقیت با تصمیم‌های رسمی.'
   },
   {
-    title: 'تغییر مدیران شهری و گسست پروژه',
+    title: 'تغییر مدیران شهری و متوقف شدن پروژه‌ها',
     category: 'نهادی و مدیریتی',
     severity: 'بالا',
-    origin: 'انتصاب سیاسی و جابه‌جایی مدیران در کلان‌شهرها',
-    control: 'انعقاد تفاهم‌نامه‌ی چندساله‌ی نهادی (نه شخصی)، تعیین جانشین برای رابط، مستندسازی فرایند پایه و تعریف مکتوب حق استفاده‌ی پهنه.'
+    origin: 'تغییرات مدیریتی و جابه‌جایی مدیران در شهرداری‌ها',
+    control: 'بستن قرارداد چندساله با خود سازمان (نه یک شخص)، تعیین جانشین برای رابط شهرداری و نوشتن راهنمای کامل مراحل کار.'
   },
   {
-    title: 'تمرکز دانش و سیلوی بین‌سازمانی داده',
+    title: 'انحصار دانش و در اختیار نگذاشتن داده توسط سازمان‌ها',
     category: 'نهادی و مدیریتی',
     severity: 'بالا',
-    origin: 'نگاه قدرت‌محور به داده (آسیب‌شناسی ایران)',
-    control: 'فاز ۱ فقط با یک تفاهم‌نامه و ۶ داده‌ی آماده؛ قرارداد تبادل با حدود شفاف؛ شناسنامه‌ی ۱۵ فیلدی و جانشین الزامی برای داده‌بان.'
+    origin: 'نگاه انحصاری به داده به‌عنوان ابزار قدرت در برخی سازمان‌ها',
+    control: 'شروع فاز ۱ فقط با یک تفاهم‌نامه و ۶ داده‌ی آماده؛ قرارداد روشن با حدود استفاده از داده و اجباری بودن جانشین برای داده‌بان.'
   },
   {
-    title: 'انحراف نقش آزمایشگاه به «مجری» یا فشار برای دور زدن دروازه‌ها',
+    title: 'تبدیل آزمایشگاه به مجری یا فشار برای دور زدن بررسی‌ها',
     category: 'حقوقی و اخلاقی',
     severity: 'متوسط تا بالا',
-    origin: 'تقاضای شتاب‌زده‌ی اجرایی در بستر شهرداری',
-    control: 'قید صریح «پشتیبان تصمیم» در تفاهم‌نامه، حذف کارکرد اجرا از همه‌ی شناسنامه‌ها، و اختیار توقف فوری واحد مستقل اخلاق (گزارش به کمیته).'
+    origin: 'درخواست‌های عجولانه‌ی اجرایی در محیط مدیریت شهری',
+    control: 'تأکید صریح در تفاهم‌نامه که آزمایشگاه فقط «پیشنهاد کارشناسی» می‌دهد، حذف کارکرد اجرایی و دادن حق توقف فوری به واحد مستقل اخلاق.'
   },
   {
-    title: 'خستگی مدنی، بی‌اعتمادی و نقض حریم خصوصی',
+    title: 'بی‌اعتمادی مردم و نقض حریم خصوصی',
     category: 'حقوقی و اخلاقی',
     severity: 'بالا',
-    origin: 'نگرانی از پایش فردی و بی‌بازخوردی مشارکت',
-    control: 'حذف کامل L3-5 و دوربین مداربسته، محرمانه‌سازی چهره و پلاک در منبع، منع فروش داده‌ی شهروندی، و حلقه‌ی بازخورد م۱۰ به محله.'
+    origin: 'نگرانی شهروندان از رصد رفتار فردی یا بی‌نتیجه ماندن نظراتشان',
+    control: 'حذف کامل دوربین مداربسته و ردیابی افراد (کد L3-5)، محوسازی فوری چهره و پلاک، ممنوعیت فروش داده و بازگرداندن نتیجه به محله.'
   },
   {
-    title: 'تحریم، نوسان ارز و دشواری تأمین سخت‌افزار و ابزار',
+    title: 'تحریم، نوسان قیمت ارز و سختی تأمین سخت‌افزار',
     category: 'فنی و تحریم',
     severity: 'بالا',
-    origin: 'فیلتر ف۴ (محدیت واردات GPU، حسگر و VR)',
-    control: 'فاز ۱ بدون GPU و VR؛ رده‌بندی استقلال ابزار و آینه‌ی محلی؛ مونتاژ داخلی حسگر + قطعه‌ی یدکی؛ سپردن بار سنگین به P2 ملی و معافیت ماده‌ی ۱۲.'
+    origin: 'محدودیت واردات سرورهای گرافیکی، حسگرها و ابزارهای تجاری',
+    control: 'شروع فاز ۱ بدون نیاز به GPU و VR، استفاده از ابزارهای متن‌باز با کپی داخلی، مونتاژ بومی حسگرها و تکیه بر سرورهای اشتراکی ملی.'
   },
   {
-    title: 'وابستگی به یک گرنت و توقف مالی پس از پایلوت',
+    title: 'وابستگی به یک بودجه‌ی موقت و تعطیلی پس از پایان پایلوت',
     category: 'مالی',
     severity: 'بالا',
-    origin: 'مانع ۳ ادبیات (تجربه‌ی ۶ از ۱۰ آزمایشگاه مرجع)',
-    control: 'مدل مالی سه‌لایه (تفکیک هسته‌ی دائمی چندساله از لایه‌ی پروژه‌ای)، بهره‌گیری از صندوق ماده‌ی ۱۱، و شرط گذار سهم ≥ ۳۰٪ غیرگرنتی.'
+    origin: 'اتکای کامل به یک کمک‌هزینه‌ی پروژه‌ای (علت شکست ۶ از ۱۰ آزمایشگاه مرجع)',
+    control: 'جداسازی بودجه‌ی هسته‌ی دائمی از تیم‌های پروژه‌ای، استفاده از صندوق ملی ماده‌ی ۱۱ و شرط تأمین حداقل ۳۰٪ بودجه از منابع پایدار.'
   },
   {
-    title: 'تعارض منافع بخش خصوصی با خیر عمومی و شهروند',
+    title: 'تعارض منافع شرکت‌های خصوصی با منافع عمومی شهر',
     category: 'مالی',
     severity: 'متوسط',
-    origin: 'مشارکت شرکت‌های دانش‌بنیان و تجاری‌سازی',
-    control: 'شفافیت مالکیت فکری از ابتدا در قرارداد، حق رأی واحد اخلاق در تعارض منافع، تحویل خروجی با قالب باز و منع مطلق فروش داده‌ی شهروندی.'
+    origin: 'ورود شرکت‌های تجاری با انگیزه‌ی سود کوتاه‌مدت',
+    control: 'تعیین دقیق مالکیت فکری در قرارداد اولیه، حق رأی واحد اخلاق در تعارض منافع، تحویل خروجی با فایل‌های باز و ممنوعیت فروش داده‌ی شهروندی.'
+  }
+];
+
+// --- src/data/glossary.js ---
+const GLOSSARY_ITEMS = [
+  {
+    term: 'FTE (معادل تمام‌وقت)',
+    category: 'مدیریتی',
+    meaning: 'تعداد نیروی انسانی بر مبنای کار تمام‌وقت. مثلاً ۲ نفر که هرکدام نیمه‌وقت کار می‌کنند، ۱ نفر تمام‌وقت (1 FTE) حساب می‌شوند.'
+  },
+  {
+    term: 'کدهای م۱ تا م۱۰، ب، ط، د-۱',
+    category: 'خدمات آزمایشگاه',
+    meaning: 'کدهای ۱۹ خدمت آزمایشگاه: «م» خدمات مشترک/محوری استخراج‌شده از جهان، «ب» خدمات تخصصی برنامه‌ریزی شهری، «ط» خدمات طراحی شهری، «GVI» سنجش فضای سبز خیابان، و «د-۱» داشبورد تصمیم‌یار.'
+  },
+  {
+    term: 'لایه‌های داده‌ی L1 تا L3-5',
+    category: 'داده و حریم خصوصی',
+    meaning: 'کدبندی ۱۶ نوع داده‌ی شهری: لایه‌ی L1 داده‌های پایه و نقشه، L2 حسگرها و محیط زیست، و L3 داده‌های رفتاری و انسانی. داده‌های فردی و رخ‌نگاری (کد L3-5) به‌طور کامل ممنوع و حذف شده‌اند.'
+  },
+  {
+    term: 'رده سخت‌افزاری P0، P1، P2 و لبه (E)',
+    category: 'زیرساخت فنی',
+    meaning: 'P0 سرور داخلی ساده (فاز ۱)، P1 سرور دارای پردازشگر گرافیکی محلی، P2 ابرپردازش اشتراکی دانشگاهی/ملی برای شبیه‌سازی‌های سنگین، و E پردازش در محل دوربین بدون ارسال تصویر خام.'
+  },
+  {
+    term: 'نظارت C در برابر تأیید اخلاقی G',
+    category: 'اخلاق و کنترل',
+    meaning: 'در خدمات کم‌ریسک (C) فقط نظارت دوره‌ای انجام می‌شود؛ اما در خدمات حساس (G) شروع یا انتشار خروجی بدون تأیید کتبی واحد مستقل اخلاق مجاز نیست.'
+  },
+  {
+    term: 'ایستگاه کنترل (دروازه / Gate)',
+    category: 'گردش کار',
+    meaning: '۴ نقطه‌ی توقف و ارزیابی در مسیر اجرای پروژه که تا شرط‌های فنی یا اخلاقی آن برآورده نشود، پروژه وارد مرحله‌ی بعد نمی‌شود.'
+  },
+  {
+    term: 'AISP، DPIA و IDS',
+    category: 'حقوقی و استاندارد',
+    meaning: 'AISP نظام صدور مجوز خدمات هوش مصنوعی، DPIA ارزیابی اثر پروژه بر حریم خصوصی شهروندان، و IDS درگاه امن تبادل داده بدون از دست رفتن مالکیت سازمان‌ها.'
+  },
+  {
+    term: 'CFD، CUSUM و نحو فضا (Space Syntax)',
+    category: 'روش‌های علمی',
+    meaning: 'روش‌های تحلیلی آزمون‌پس‌داده: CFD برای شبیه‌سازی جریان باد و آلودگی، CUSUM برای تشخیص زودهنگام خرابی تأسیسات، و نحو فضا برای تحلیل حرکت در شبکه‌ی خیابان‌ها.'
   }
 ];
 
@@ -2982,6 +3081,41 @@ function closeServiceModal() {
   }
 }
 
+function renderGlossary() {
+  const list = document.getElementById('glossaryList');
+  if (!list) return;
+  list.innerHTML = GLOSSARY_ITEMS.map(
+    (item) => `
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-bold text-navy">${escapeHtml(item.term)}</span>
+        <span class="rounded-lg bg-sky-100 text-labTeal px-2.5 py-0.5 text-xs font-bold">${escapeHtml(item.category)}</span>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.meaning)}</p>
+    </div>
+  `,
+  ).join('');
+}
+
+function openGlossaryModal() {
+  state.lastFocusedBeforeModal = document.activeElement;
+  const modal = document.getElementById('glossaryModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.getElementById('btnCloseGlossaryTop')?.focus();
+}
+
+function closeGlossaryModal() {
+  const modal = document.getElementById('glossaryModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (state.lastFocusedBeforeModal && typeof state.lastFocusedBeforeModal.focus === 'function') {
+    state.lastFocusedBeforeModal.focus();
+  }
+}
+
 function renderWorkflow() {
   const container = document.getElementById('workflowStepsContainer');
   if (container) {
@@ -2999,7 +3133,7 @@ function renderWorkflow() {
               <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-navy'}">
                 ${escapeHtml(st.num)}
               </span>
-              ${st.hasGateAfter ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">دارای دروازه</span>` : ''}
+              ${st.hasGateAfter ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${isActive ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-labAmber'}">ایستگاه کنترل</span>` : ''}
             </div>
             <div class="text-sm font-extrabold leading-snug">${escapeHtml(st.title)}</div>
             ${st.hasGateAfter ? `<div class="pt-2 border-t ${isActive ? 'border-white/15 text-amber-200' : 'border-slate-100 text-labAmber'} text-xs font-semibold">↳ ${escapeHtml(st.gateLabel)}</div>` : ''}
@@ -3503,6 +3637,10 @@ function bindEvents() {
         window.print();
       } else if (act === 'close-modal') {
         closeServiceModal();
+      } else if (act === 'open-glossary') {
+        openGlossaryModal();
+      } else if (act === 'close-glossary') {
+        closeGlossaryModal();
       } else if (act === 'reset-mou') {
         state.mouChecked = {};
         writeStorage(STORAGE_KEYS.mouChecks, {});
@@ -3514,6 +3652,8 @@ function bindEvents() {
 
     if (e.target.id === 'serviceModal') {
       closeServiceModal();
+    } else if (e.target.id === 'glossaryModal') {
+      closeGlossaryModal();
     }
   });
 
@@ -3548,6 +3688,7 @@ function bindEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeServiceModal();
+      closeGlossaryModal();
       return;
     }
     if (e.key === 'Enter' || e.key === ' ') {
@@ -3601,6 +3742,7 @@ function bootstrap() {
   renderScenario();
   renderGovernance();
   renderFinanceAndGovernance();
+  renderGlossary();
   bindEvents();
 
   const initialHash = window.location.hash.replace('#', '');
